@@ -4435,13 +4435,18 @@ Yerpedu Village, Tirupati Dist.</textarea>
               </label>
               <label class="flex flex-col gap-1">
                 <span class="text-label-md text-on-surface" data-design-text-token="label-md">Role *</span>
-                <select id="new-user-role" class="w-full bg-surface-container-lowest text-on-surface border border-outline-variant rounded px-2.5 py-1.5 text-body-sm focus:border-primary focus:ring-0">
-                  <option value="HO">HO (Head Office)</option>
-                  <option value="Site Engineer">Site Engineer</option>
-                  <option value="Procurement Officer">Procurement Officer</option>
-                  <option value="Accounts Manager">Accounts Manager</option>
-                  <option value="Managing Director">Managing Director</option>
-                </select>
+                <input id="new-user-role" type="text" list="role-suggestions" required placeholder="Type role, e.g. Site Engineer" class="w-full bg-surface-container-lowest text-on-surface border border-outline-variant rounded px-2.5 py-1.5 text-body-sm focus:border-primary focus:ring-0">
+                <datalist id="role-suggestions">
+                  <option value="HO"></option>
+                  <option value="Site Engineer"></option>
+                  <option value="Procurement Officer"></option>
+                  <option value="Accounts Manager"></option>
+                  <option value="Managing Director"></option>
+                  <option value="Project Manager"></option>
+                  <option value="Store Incharge"></option>
+                  <option value="Auditor"></option>
+                  <option value="Viewer"></option>
+                </datalist>
               </label>
               <label class="flex flex-col gap-1">
                 <span class="text-label-md text-on-surface" data-design-text-token="label-md">Assigned Project</span>
@@ -7155,6 +7160,7 @@ Yerpedu Village, Tirupati Dist.</textarea>
       cancelEditAdminUser();
       filterAdminUsers();
       saveAdminUsersToStorage();
+      if (typeof refreshPermissionsRoleDropdown === 'function') refreshPermissionsRoleDropdown();
     }
 
     function saveAdminUsersToStorage() {
@@ -7769,6 +7775,59 @@ Yerpedu Village, Tirupati Dist.</textarea>
       'Site Engineer': 'SITE_ENGINEER'
     };
 
+    // ---- Dynamic roles for the Permissions panel (added) ----
+    // Permission roles are derived from the roles actually used in
+    // Admin -> Users, so any custom/manual role entered there automatically
+    // appears here and can be given its own permissions matrix.
+    const roleKeyLabels = {};
+    function getPermissionRoleKey(roleLabel) {
+      var label = String(roleLabel || '').trim();
+      if (roleLabelToKey[label]) return roleLabelToKey[label];
+      var key = label.toUpperCase().replace(/[^A-Z0-9]+/g, '_').replace(/^_+|_+$/g, '');
+      return key || 'USER';
+    }
+    function ensurePermissionRole(roleLabel) {
+      var key = getPermissionRoleKey(roleLabel);
+      var label = String(roleLabel || '').trim();
+      if (label) roleKeyLabels[key] = label;
+      if (!rolePermissionsStore[key] && rolePermissionsStore['SITE_ENGINEER']) {
+        var copy = {};
+        Object.keys(rolePermissionsStore['SITE_ENGINEER']).forEach(function (m) {
+          copy[m] = rolePermissionsStore['SITE_ENGINEER'][m].slice();
+        });
+        rolePermissionsStore[key] = copy;
+      }
+      return key;
+    }
+    function refreshPermissionsRoleDropdown() {
+      var sel = document.getElementById('perms-role-select');
+      if (!sel) return;
+      var roles = [], seen = {};
+      document.querySelectorAll('#admin-users-tbody tr').forEach(function (tr) {
+        var role = (tr.dataset.role || '').trim();
+        if (!role) { var tds = tr.querySelectorAll('td'); role = tds[3] ? tds[3].textContent.trim() : ''; }
+        if (role && !seen[role]) { seen[role] = 1; roles.push(role); }
+      });
+      var current = sel.value;
+      var inverse = {};
+      Object.keys(roleLabelToKey).forEach(function (label) { inverse[roleLabelToKey[label]] = label; });
+      var opts = [], optSeen = {};
+      function addOpt(key, label) {
+        if (!optSeen[key]) { optSeen[key] = 1; opts.push({ key: key, label: label || key }); }
+      }
+      roles.forEach(function (r) { addOpt(ensurePermissionRole(r), r); });
+      Object.keys(rolePermissionsStore).forEach(function (k) {
+        addOpt(k, roleKeyLabels[k] || inverse[k] || k);
+      });
+      sel.innerHTML = opts.map(function (o) {
+        return '<option value="' + o.key.replace(/"/g, '&quot;') + '">' +
+          o.label.replace(/</g, '&lt;') + '</option>';
+      }).join('');
+      if (opts.some(function (o) { return o.key === current; })) sel.value = current;
+      else if (opts.length) sel.value = opts[0].key;
+    }
+    refreshPermissionsRoleDropdown();
+
     const modToPermModule = {
       'dash': 'Dashboard',
       'inbox': 'Approval Inbox',
@@ -7906,7 +7965,7 @@ Yerpedu Village, Tirupati Dist.</textarea>
       const fullName = cells[2]?.textContent.trim() || uname;
       const role = matched.dataset.role || cells[3]?.textContent.trim() || 'User';
       const assignedProject = (matched.dataset.project || cells[4]?.textContent || 'All Projects').trim();
-      const mappedKey = roleLabelToKey[role] || 'SITE_ENGINEER';
+      const mappedKey = ensurePermissionRole(role);
 
       const activeNameEl = document.getElementById('active-user-name');
       const activeRoleEl = document.getElementById('active-user-role');

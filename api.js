@@ -152,6 +152,12 @@
   var cache = {};        // entity -> { keyStr -> record }
   var cacheSettings = {};
   var pdfIdByName = {};  // pdf file name -> Drive fileId (this session)
+  // Files chosen in a form are NOT uploaded on select — only when the user
+  // presses that section's Save/Commit button (save-on-button-press only).
+  var pendingPortalLogoFile = null;
+  var pendingReceiptLogoFile = null;
+  var pendingReceiptSignFile = null;
+  var pendingBulkPdfFiles = {}; // invoice bulk-import PDFs, by file name
   var lastUploadedPdfKey = '';
 
   function normVal(v) { return String(v === undefined || v === null ? '' : v).trim(); }
@@ -260,6 +266,16 @@
         record: { key: key, valueJson: JSON.stringify(value) }
       }, { label: 'Saving settings…' });
     }).catch(function (err) { toast('Settings sync failed: ' + err.message, true); });
+  }
+
+  // Persist the role-label registry (permission key -> display label) whenever
+  // a new/custom role appears in Admin -> Users, so it shows correctly in
+  // Admin -> Permissions on every device. No-op when unchanged.
+  function persistRoleLabelsIfChanged() {
+    var current;
+    try { current = JSON.parse(JSON.stringify(roleKeyLabels)); } catch (e) { return Promise.resolve(); }
+    if (JSON.stringify(current) === JSON.stringify(cacheSettings.roleLabels || {})) return Promise.resolve();
+    return setSetting('roleLabels', current);
   }
 
   /* ============================ SCRAPERS ============================= */
@@ -608,6 +624,8 @@
         '<td class="border-r border-outline-variant px-3 py-2 whitespace-nowrap">' + badge + '</td>' +
         '<td class="px-3 py-2 text-right whitespace-nowrap"><button type="button" onclick="editAdminUser(this)" class="text-primary p-1 rounded hover:bg-surface-container-high" aria-label="Edit ' + esc(u.name) + '"><span class="material-symbols-outlined text-[15px]" aria-hidden="true">edit</span></button></td></tr>';
     }).join('');
+    // Keep Admin -> Permissions roles in sync with the roles in Users.
+    safeCall('refreshPermissionsRoleDropdown');
   }
   function renderAudit(records) {
     var tb = $('audit-logs-tbody'); if (!tb) return;
@@ -737,18 +755,49 @@
       img.src = dataUrl;
     });
   }
+  var MAX_UPLOAD_BYTES = 60 * 1024 * 1024;    // 60 MB hard limit
+  var SINGLE_UPLOAD_LIMIT = 8 * 1024 * 1024;   // <= 8 MB: one request
+  var UPLOAD_CHUNK_BYTES = 3 * 1024 * 1024;    // larger: resumable chunks
   function uploadFile(file, folder, linkedEntity, linkedId) {
     if (!file) return Promise.resolve(null);
-    if (file.size > 10 * 1024 * 1024) {
-      toast('"' + file.name + '" is over 10 MB — saved the record without the file. Please compress the PDF below 10 MB and re-attach.', true);
+    if (file.size > MAX_UPLOAD_BYTES) {
+      toast('"' + file.name + '" is over the 60 MB upload limit — saved the record without the file. Please split/compress it below 60 MB.', true);
       return Promise.resolve(null);
     }
-    return fileToBase64(file).then(function (dataUrl) {
-      return apiCall('uploadFile', {
-        folder: folder, fileName: file.name, mimeType: file.type || 'application/octet-stream',
-        dataBase64: dataUrl, linkedEntity: linkedEntity || '', linkedId: linkedId || ''
-      }, { label: 'Uploading ' + file.name + ' to Google Drive…' });
-    }).then(function (res) { return res.file || null; });
+    if (file.size <= SINGLE_UPLOAD_LIMIT) {
+      return fileToBase64(file).then(function (dataUrl) {
+        return apiCall('uploadFile', {
+          folder: folder, fileName: file.name, mimeType: file.type || 'application/octet-stream',
+          dataBase64: dataUrl, linkedEntity: linkedEntity || '', linkedId: linkedId || ''
+        }, { label: 'Uploading ' + file.name + ' to Google Drive…' });
+      }).then(function (res) { return res.file || null; });
+    }
+    // Large file: resumable Drive upload in 3 MB chunks (server action
+    // uploadStart/uploadChunk in Code.gs). Progress shows chunk i/N.
+    var totalChunks = Math.ceil(file.size / UPLOAD_CHUNK_BYTES);
+    var uploadId = 'upl-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 10);
+    var result = null;
+    var chain = apiCall('uploadStart', {
+      folder: folder, fileName: file.name, mimeType: file.type || 'application/octet-stream',
+      totalSize: file.size, linkedEntity: linkedEntity || '', linkedId: linkedId || ''
+    }, { label: 'Preparing upload of ' + file.name + '…' });
+    for (let ci = 0; ci < totalChunks; ci++) {
+      chain = chain.then(function () {
+        if (result) return result;
+        var start = ci * UPLOAD_CHUNK_BYTES;
+        var end = Math.min(file.size, start + UPLOAD_CHUNK_BYTES);
+        return fileToBase64(file.slice(start, end)).then(function (dataUrl) {
+          return apiCall('uploadChunk', {
+            uploadId: uploadId, chunkIndex: ci, start: start, end: end,
+            totalSize: file.size, dataBase64: dataUrl
+          }, { label: 'Uploading ' + file.name + ' — chunk ' + (ci + 1) + '/' + totalChunks + '…' });
+        }).then(function (res) { if (res.done) result = res.file; return result; });
+      });
+    }
+    return chain.then(function () {
+      if (!result) throw new Error('Upload of "' + file.name + '" did not complete. Please retry.');
+      return result;
+    });
   }
   function downloadDriveFile(fileId) {
     apiCall('downloadFile', { fileId: fileId }, { label: 'Downloading from Google Drive…' })
@@ -788,8 +837,16 @@
     if (!s) return;
     applyingRemote = true;
     try {
+      if (s.roleLabels) {
+        try {
+          if (typeof roleKeyLabels !== 'undefined') {
+            Object.keys(s.roleLabels).forEach(function (k) { roleKeyLabels[k] = s.roleLabels[k]; });
+          }
+        } catch (e) {}
+      }
       if (s.permissions && typeof rolePermissionsStore !== 'undefined') {
         Object.keys(s.permissions).forEach(function (k) { rolePermissionsStore[k] = s.permissions[k]; });
+        safeCall('refreshPermissionsRoleDropdown');
         safeCall('loadRolePermissions', $('perms-role-select') ? $('perms-role-select').value : 'APPROVER');
       }
       if (s.receipt && typeof receiptSettingsStore !== 'undefined') {
@@ -836,17 +893,38 @@
   }
   function syncBranding() {
     var b = currentBranding();
-    return shrinkDataUrl(b.logoDataUrl).then(function (small) {
-      b.logoDataUrl = small;
-      return setSetting('branding', b);
-    });
+    var jobs = [shrinkDataUrl(b.logoDataUrl).then(function (small) { b.logoDataUrl = small; })];
+    if (pendingPortalLogoFile) {
+      var logoFile = pendingPortalLogoFile;
+      jobs.push(uploadFile(logoFile, 'logos', 'settings', 'branding')
+        .then(function () { pendingPortalLogoFile = null; })
+        .catch(function (e) {
+          pendingPortalLogoFile = null;
+          toast('Logo upload to Drive failed (settings still saved): ' + e.message, true);
+        }));
+    }
+    return Promise.all(jobs).then(function () { return setSetting('branding', b); });
   }
   function syncReceiptSettings() {
     var copy;
     try { copy = JSON.parse(JSON.stringify(receiptSettingsStore)); } catch (e) { return Promise.resolve(); }
+    var sec = $('receipt-section-select') ? $('receipt-section-select').value : 'po';
     var jobs = [];
-    Object.keys(copy).forEach(function (sec) {
-      var s = copy[sec] || {};
+    // Upload logo/signature files chosen earlier — only now, on Save.
+    if (pendingReceiptLogoFile) {
+      var lf = pendingReceiptLogoFile;
+      jobs.push(uploadFile(lf, 'logos', 'settings', 'receipt-' + sec)
+        .then(function () { pendingReceiptLogoFile = null; })
+        .catch(function (e) { pendingReceiptLogoFile = null; toast('Receipt logo upload failed (settings still saved): ' + e.message, true); }));
+    }
+    if (pendingReceiptSignFile) {
+      var sf = pendingReceiptSignFile;
+      jobs.push(uploadFile(sf, 'logos', 'settings', 'receipt-' + sec)
+        .then(function () { pendingReceiptSignFile = null; })
+        .catch(function (e) { pendingReceiptSignFile = null; toast('Signature upload failed (settings still saved): ' + e.message, true); }));
+    }
+    Object.keys(copy).forEach(function (skey) {
+      var s = copy[skey] || {};
       if (s.logoDataUrl) jobs.push(shrinkDataUrl(s.logoDataUrl).then(function (v) { s.logoDataUrl = v; }));
       if (s.signDataUrl) jobs.push(shrinkDataUrl(s.signDataUrl).then(function (v) { s.signDataUrl = v; }));
     });
@@ -888,6 +966,7 @@
       })
       .then(function () { return Promise.all([
         setSetting('permissions', cloneStore('rolePermissionsStore')),
+        setSetting('roleLabels', cloneStore('roleKeyLabels')),
         setSetting('receipt', cloneStore('receiptSettingsStore')),
         setSetting('poNumbering', cloneStore('poNumberingState')),
         setSetting('prNumbering', cloneStore('prProjectSiteNumberingStore')),
@@ -962,32 +1041,39 @@
     renderInbox();
     refreshTableFilters();
   }
-  function bootstrapAndRender() {
-    return apiCall('bootstrap', {}, { label: 'Loading data from Google Sheets…' }).then(function (res) {
-      var data = res.data || {};
-      Object.keys(KEYFIELDS).forEach(function (entity) {
-        if (entity === 'users') cacheSet(entity, data.users);
-        else cacheSet(entity, data[entity]);
-      });
-      cacheSettings = data.settings || {};
-      (data.invoices || []).forEach(function (r) { if (r.pdfName && r.pdfFileId) pdfIdByName[r.pdfName] = r.pdfFileId; });
-
-      var needsSeed = !hasAnyServerData(data) && !(data.settings && data.settings.seeded);
-      if (needsSeed) {
-        return seedFromCurrentDom().then(function () {
-          renderUsers(cacheRecords('users'));
-          applySettings(cacheSettings);
-          refreshTableFilters();
-          renderInbox();
-        });
-      }
-      renderAllFromData(data);
-      applySettings(data.settings);
-      if (session && session.user) {
-        try { applyAssignedProjectScope(session.user.project || 'All Projects'); } catch (e) {}
-      }
-      return null;
+  function processBootstrapData(data) {
+    data = data || {};
+    Object.keys(KEYFIELDS).forEach(function (entity) {
+      if (entity === 'users') cacheSet(entity, data.users);
+      else cacheSet(entity, data[entity]);
     });
+    cacheSettings = data.settings || {};
+    (data.invoices || []).forEach(function (r) { if (r.pdfName && r.pdfFileId) pdfIdByName[r.pdfName] = r.pdfFileId; });
+
+    var needsSeed = !hasAnyServerData(data) && !(data.settings && data.settings.seeded);
+    if (needsSeed) {
+      return seedFromCurrentDom().then(function () {
+        renderUsers(cacheRecords('users'));
+        applySettings(cacheSettings);
+        refreshTableFilters();
+        renderInbox();
+      });
+    }
+    renderAllFromData(data);
+    applySettings(data.settings);
+    if (session && session.user) {
+      try { applyAssignedProjectScope(session.user.project || 'All Projects'); } catch (e) {}
+    }
+    return null;
+  }
+  // preloadedData: when login response already carries the dataset (fast path,
+  // one server round-trip instead of two), pass it here to skip the fetch.
+  function bootstrapAndRender(preloadedData) {
+    if (preloadedData) {
+      return Promise.resolve(preloadedData).then(processBootstrapData);
+    }
+    return apiCall('bootstrap', {}, { label: 'Loading data from Google Sheets…' })
+      .then(function (res) { return processBootstrapData(res.data || {}); });
   }
 
   /* ============================ LOGIN / LOGOUT ============================ */
@@ -997,7 +1083,7 @@
 
   function enterPortalWithUser(user) {
     var roleKey = 'SITE_ENGINEER';
-    try { roleKey = (typeof roleLabelToKey !== 'undefined' && roleLabelToKey[user.role]) || 'SITE_ENGINEER'; } catch (e) {}
+    try { roleKey = ensurePermissionRole(user.role || ''); } catch (e) {}
     try { activeRoleKey = roleKey; } catch (e) {}
     var n = $('active-user-name'), r = $('active-user-role'), m = $('mobile-active-user');
     if (n) n.textContent = user.name || user.username;
@@ -1026,7 +1112,7 @@
         enterPortalWithUser(got.user);
         var form = $('portal-login-form'); if (form) form.reset();
         safeCall('closeLoginModal');
-        return bootstrapAndRender();
+        return bootstrapAndRender(got.data); // login response includes data (fast path)
       })
       .then(function () { toast('Signed in as ' + session.user.name + ' (' + session.user.role + ')'); })
       .catch(function (e) {
@@ -1230,26 +1316,30 @@
       };
     }
     wrap('commitInvBulkImport', function () {
-      return syncCollection('invoices', scrInvoices()).then(function () { afterSync('Imported invoices saved to Google Sheets.'); });
+      // PDFs chosen during entry are uploaded only now, on Commit/Save.
+      var files = Object.keys(pendingBulkPdfFiles).map(function (k) { return pendingBulkPdfFiles[k]; });
+      pendingBulkPdfFiles = {};
+      return Promise.all(files.map(function (f) {
+        return uploadFile(f, 'invoices', 'invoices', '')
+          .then(function (meta) { if (meta) pdfIdByName[meta.name] = meta.fileId; })
+          .catch(function (e) { toast('PDF "' + f.name + '" upload failed: ' + e.message, true); });
+      })).then(function () {
+        return syncCollection('invoices', scrInvoices());
+      }).then(function () { afterSync('Imported invoices saved to Google Sheets.'); });
     });
     wrap('attachRowPdf', function (args) {
-      var idx = args[0], input = args[1];
+      // Remember the file only — Drive upload happens on Commit (above).
+      var input = args[1];
       var f = input && input.files && input.files[0];
-      if (!f) return Promise.resolve();
-      var invNo = '';
-      try { if (typeof pendingInvImportRows !== 'undefined' && pendingInvImportRows[idx]) invNo = pendingInvImportRows[idx].invNo; } catch (e) {}
-      return uploadFile(f, 'invoices', 'invoices', invNo).then(function (meta) {
-        if (meta) pdfIdByName[meta.name] = meta.fileId;
-      });
+      if (f) pendingBulkPdfFiles[f.name] = f;
+      return Promise.resolve();
     });
     wrap('handleInvBulkPdfs', function (args) {
+      // Remember the files only — Drive upload happens on Commit.
       var input = args[0];
       var files = input ? Array.from(input.files || []) : [];
-      return Promise.all(files.map(function (f) {
-        return uploadFile(f, 'invoices', 'invoices', '').then(function (meta) {
-          if (meta) pdfIdByName[meta.name] = meta.fileId;
-        });
-      }));
+      files.forEach(function (f) { pendingBulkPdfFiles[f.name] = f; });
+      return Promise.resolve();
     });
 
     // ---- Payment ----
@@ -1314,7 +1404,9 @@
     // ---- Admin: users / permissions / settings ----
     wrap('saveAdminUser', function () {
       return syncCollection('users', scrUsers()).then(function () {
-        renderUsers(cacheRecords('users')); // re-mask passwords in the table
+        renderUsers(cacheRecords('users')); // re-mask passwords + refresh Permissions roles
+        return persistRoleLabelsIfChanged();
+      }).then(function () {
         afterSync('User saved to Google Sheets (password stored hashed).');
       });
     });
@@ -1335,13 +1427,16 @@
       };
     }
     wrap('saveAdminPermissions', function () {
-      return setSetting('permissions', cloneStore('rolePermissionsStore'))
-        .then(function () { afterSync('Permissions saved to Google Sheets.'); });
+      return Promise.all([
+        setSetting('permissions', cloneStore('rolePermissionsStore')),
+        persistRoleLabelsIfChanged()
+      ]).then(function () { afterSync('Permissions saved to Google Sheets.'); });
     });
     wrap('saveReceiptSettings', function () {
       return syncReceiptSettings().then(function () { afterSync('Receipt settings saved.'); });
     });
     wrap('clearReceiptSignUpload', function () {
+      pendingReceiptSignFile = null;
       return syncReceiptSettings().then(function () { afterSync('Receipt settings saved.'); });
     });
     wrap('saveMasterPoDefaults', function () {
@@ -1357,76 +1452,64 @@
       return setSetting('qcTolerance', v).then(function () { afterSync('Invoice defaults saved.'); });
     });
 
-    // Branding: fires on input change too → debounce the server save.
+    // Branding: the original page calls applyPortalBranding(false) on every
+    // keystroke (live preview) and applyPortalBranding() from the
+    // "Save Branding" button. Sync ONLY on the explicit save click.
     var origBranding = window.applyPortalBranding;
-    var brandingTimer = null;
     if (typeof origBranding === 'function') {
       window.applyPortalBranding = function (showSavedMsg) {
         var r = origBranding.apply(this, arguments);
-        if (!applyingRemote) {
-          clearTimeout(brandingTimer);
-          brandingTimer = setTimeout(function () {
-            syncBranding().then(function () { toast('Branding saved to Google Sheets.'); })
-              .catch(function () {});
-          }, 800);
+        if (!applyingRemote && showSavedMsg !== false) {
+          syncBranding().then(function () { toast('Branding saved to Google Sheets.'); })
+            .catch(function () {});
         }
         return r;
       };
       window.applyPortalBranding.__portalOrig = origBranding;
     }
+    // Logo/signature file picks are only remembered here (your original
+    // handlers still update the on-screen preview immediately). The actual
+    // Drive upload + Sheets save happens on Save Branding / Save Receipt.
     wrap('handlePortalLogoUpload', function (args) {
       var input = args[0];
       var f = input && input.files && input.files[0];
-      if (!f) return Promise.resolve();
-      return fileToBase64(f).then(function (dataUrl) {
-        return shrinkDataUrl(dataUrl);
-      }).then(function (small) {
-        try { portalLogoDataUrl = small; } catch (e) {}
-        if (typeof window.applyPortalBranding === 'function') window.applyPortalBranding(false);
-        return uploadFile(f, 'logos', 'settings', 'branding');
-      }).then(function () { /* branding setting sync happens via applyPortalBranding debounce */ });
+      if (f) pendingPortalLogoFile = f;
+      return Promise.resolve();
     });
-    wrap('handleReceiptLogoUpload', function (args) { return syncReceiptImage(args[0], 'logoDataUrl'); });
-    wrap('handleReceiptSignUpload', function (args) { return syncReceiptImage(args[0], 'signDataUrl'); });
+    wrap('handleReceiptLogoUpload', function (args) {
+      var input = args[0];
+      var f = input && input.files && input.files[0];
+      if (f) pendingReceiptLogoFile = f;
+      return Promise.resolve();
+    });
+    wrap('handleReceiptSignUpload', function (args) {
+      var input = args[0];
+      var f = input && input.files && input.files[0];
+      if (f) pendingReceiptSignFile = f;
+      return Promise.resolve();
+    });
 
-    // Refresh audit + inbox from server when entering those panels.
-    // (Light refresh only — does not re-render forms/masters mid-edit.)
+    // Inbox: re-render instantly from cache. Audit panel: light fetch of the
+    // last 500 audit rows only (throttled to once a minute) — no full reload.
     var origSwitch = window.switchModule;
+    var lastAuditRefresh = 0;
     if (typeof origSwitch === 'function') {
       window.switchModule = function (modId) {
         var r = origSwitch.apply(this, arguments);
-        if (session && session.token && (modId === 'admin-audit' || modId === 'inbox')) {
-          apiCall('bootstrap', {}, { label: 'Refreshing…' }).then(function (res) {
-            var data = res.data || {};
-            Object.keys(KEYFIELDS).forEach(function (entity) { cacheSet(entity, data[entity]); });
-            cacheSettings = data.settings || cacheSettings;
-            (data.invoices || []).forEach(function (rec) { if (rec.pdfName && rec.pdfFileId) pdfIdByName[rec.pdfName] = rec.pdfFileId; });
-            renderAudit(data.auditLog);
+        if (session && session.token) {
+          if (modId === 'inbox') {
             renderInbox();
-            refreshTableFilters();
-          }).catch(function () {});
+          } else if (modId === 'admin-audit' && (Date.now() - lastAuditRefresh) > 60000) {
+            lastAuditRefresh = Date.now();
+            apiCall('auditLog', {}, { label: 'Refreshing audit logs…' }).then(function (res) {
+              renderAudit(res.auditLog || []);
+              safeCall('filterAuditLogs');
+            }).catch(function () {});
+          }
         }
         return r;
       };
     }
-  }
-
-  function syncReceiptImage(input, field) {
-    var f = input && input.files && input.files[0];
-    if (!f) return Promise.resolve();
-    var sec = $('receipt-section-select') ? $('receipt-section-select').value : 'po';
-    return fileToBase64(f).then(function (dataUrl) { return shrinkDataUrl(dataUrl); })
-      .then(function (small) {
-        try {
-          if (typeof receiptSettingsStore !== 'undefined' && receiptSettingsStore[sec]) {
-            receiptSettingsStore[sec][field] = small;
-          }
-        } catch (e) {}
-        safeCall('updateReceiptPreview');
-        return uploadFile(f, 'logos', 'settings', 'receipt-' + sec);
-      })
-      .then(function () { return syncReceiptSettings(); })
-      .then(function () { toast('Image saved to Drive and receipt settings updated.'); });
   }
 
   /* ============================ INIT ============================ */
