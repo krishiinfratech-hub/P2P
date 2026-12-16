@@ -1048,6 +1048,10 @@
       else cacheSet(entity, data[entity]);
     });
     cacheSettings = data.settings || {};
+    // Receipt numbering counters (Enquiry / GRN / Payment voucher numbers).
+    window.__portalEnqCount = (data.enquiries || []).length;
+    window.__portalGrnCount = (data.invoices || []).length;
+    window.__portalPayCount = (data.payments || []).length;
     (data.invoices || []).forEach(function (r) { if (r.pdfName && r.pdfFileId) pdfIdByName[r.pdfName] = r.pdfFileId; });
 
     var needsSeed = !hasAnyServerData(data) && !(data.settings && data.settings.seeded);
@@ -1234,7 +1238,10 @@
             selectedItemsJson: JSON.stringify(items),
             awardsJson: JSON.stringify({ byVendor: byVendor, grandTotal: grand })
           };
-          return upsertOne('enquiries', record).then(function () { afterSync('Enquiry saved to Google Sheets.'); });
+          return upsertOne('enquiries', record).then(function () {
+            window.__portalEnqCount = cacheRecords('enquiries').length;
+            afterSync('Enquiry saved to Google Sheets.');
+          });
         }).catch(function (e) { console.warn('[Portal sync] sendEnquiry', e); });
         return r;
       };
@@ -1307,6 +1314,7 @@
               status: qc
             };
             return upsertOne('invoices', record).then(function () {
+              window.__portalGrnCount = cacheRecords('invoices').length;
               renderInvoices(cacheRecords('invoices'));
               return syncCollection('invDrafts', scrInvDrafts());
             });
@@ -1378,6 +1386,7 @@
             }));
           }
           return Promise.all(jobs).then(function () {
+            window.__portalPayCount = cacheRecords('payments').length;
             renderPayments(cacheRecords('payments'));
             renderPDCs(cacheRecords('pdcs'));
             afterSync('Payment saved to Google Sheets.');

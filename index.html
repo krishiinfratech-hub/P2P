@@ -107,7 +107,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <button type="button" data-mod="inbox" onclick="switchModule(&#39;inbox&#39;)" class="desk-nav-btn w-full flex items-center gap-2 px-2.5 py-2 rounded text-left text-on-surface hover:bg-surface-container font-title text-label-md">
           <span class="material-symbols-outlined text-[16px]" aria-hidden="true">inbox</span>
           <span data-design-text-token="label-md" class="flex-1">Approval Inbox</span>
-          <span id="inbox-desk-badge" class="font-mono text-label-sm bg-surface-container border border-outline-variant text-primary px-1.5 py-0.5 rounded" data-design-text-token="label-sm">7</span>
+          <span id="inbox-desk-badge" class="font-mono text-label-sm bg-surface-container border border-outline-variant text-primary px-1.5 py-0.5 rounded" data-design-text-token="label-sm">0</span>
         </button>
         <button type="button" data-mod="req" onclick="switchModule(&#39;req&#39;)" class="desk-nav-btn w-full flex items-center gap-2 px-2.5 py-2 rounded text-left text-on-surface hover:bg-surface-container font-title text-label-md">
           <span class="material-symbols-outlined text-[16px]" aria-hidden="true">assignment</span>
@@ -212,7 +212,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <span data-design-text-token="label-sm">Dashboard</span>
         </button>
         <button type="button" data-mod="inbox" onclick="switchModule(&#39;inbox&#39;)" class="mob-nav-btn shrink-0 bg-secondary-container text-on-secondary-container border border-outline-variant px-2.5 py-1 rounded-full text-label-sm font-title">
-          <span id="inbox-mob-badge" data-design-text-token="label-sm">Inbox (7)</span>
+          <span id="inbox-mob-badge" data-design-text-token="label-sm">Inbox (0)</span>
         </button>
         <button type="button" data-mod="req" onclick="switchModule(&#39;req&#39;)" class="mob-nav-btn shrink-0 bg-secondary-container text-on-secondary-container border border-outline-variant px-2.5 py-1 rounded-full text-label-sm font-title">
           <span data-design-text-token="label-sm">Site Req</span>
@@ -323,26 +323,26 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <div class="grid grid-cols-2 lg:grid-cols-4 gap-gutter-sm">
             <button type="button" onclick="openPayableInvoices()" class="text-left bg-surface-container border border-outline-variant hover:border-primary rounded p-gutter-sm flex flex-col gap-0.5 transition-colors">
               <span class="text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Total Payable Balance</span>
-              <span class="font-headline text-title-md text-primary tabular-nums" data-design-text-token="title-md">₹2,27,590</span>
-              <span class="text-label-sm text-primary" data-design-text-token="label-sm">View 1 payable invoice →</span>
+              <span class="font-headline text-title-md text-primary tabular-nums" data-design-text-token="title-md">₹0</span>
+              <span class="text-label-sm text-primary" data-design-text-token="label-sm">View 0 payable invoices →</span>
             </button>
 
             <div class="bg-surface-container border border-outline-variant rounded p-gutter-sm flex flex-col gap-0.5">
               <span class="text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Advances Paid</span>
-              <span class="font-headline text-title-md text-on-surface tabular-nums" data-design-text-token="title-md">₹7,00,000</span>
+              <span class="font-headline text-title-md text-on-surface tabular-nums" data-design-text-token="title-md">₹0</span>
               <span class="text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Adjusted vs. POs</span>
             </div>
 
             <div class="bg-surface-container border border-outline-variant rounded p-gutter-sm flex flex-col gap-0.5">
               <span class="text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Credit / Debit Notes</span>
-              <span class="font-headline text-title-md text-on-surface tabular-nums" data-design-text-token="title-md">₹34,810</span>
-              <span class="text-label-sm text-on-surface-variant" data-design-text-token="label-sm">DN: ₹34,810 · CN: ₹0</span>
+              <span class="font-headline text-title-md text-on-surface tabular-nums" data-design-text-token="title-md">₹0</span>
+              <span class="text-label-sm text-on-surface-variant" data-design-text-token="label-sm">DN: ₹0 · CN: ₹0</span>
             </div>
 
             <div class="bg-surface-container border border-outline-variant rounded p-gutter-sm flex flex-col gap-0.5">
               <span class="text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Active PDCs</span>
-              <span class="font-headline text-title-md text-on-surface tabular-nums" data-design-text-token="title-md">₹7,00,000</span>
-              <span class="text-label-sm text-on-surface-variant" data-design-text-token="label-sm">2 cheques issued</span>
+              <span class="font-headline text-title-md text-on-surface tabular-nums" data-design-text-token="title-md">₹0</span>
+              <span class="text-label-sm text-on-surface-variant" data-design-text-token="label-sm">0 cheques issued</span>
             </div>
           </div>
 
@@ -352,8 +352,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <span class="font-headline text-title-sm text-on-surface" data-design-text-token="title-sm">Due Date Aging</span>
               <div class="divide-y divide-outline-variant text-body-sm">
                 <div class="py-1.5 flex items-center justify-between">
-                  <span class="text-on-surface-variant" data-design-text-token="body-sm">0–15 Days Due (1 invoice)</span>
-                  <span class="font-mono text-mono-sm text-on-surface tabular-nums" data-design-text-token="mono-sm">₹2,27,590</span>
+                  <span class="text-on-surface-variant" data-design-text-token="body-sm">0–15 Days Due (0 invoices)</span>
+                  <span class="font-mono text-mono-sm text-on-surface tabular-nums" data-design-text-token="mono-sm">₹0</span>
                 </div>
                 <div class="py-1.5 flex items-center justify-between">
                   <span class="text-on-surface-variant" data-design-text-token="body-sm">16–30 Days Due (0 invoices)</span>
@@ -374,16 +374,16 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                   <span class="font-mono text-mono-sm text-on-surface tabular-nums" data-design-text-token="mono-sm">₹0</span>
                 </div>
                 <div class="py-1.5 flex items-center justify-between">
-                  <span class="text-on-surface-variant" data-design-text-token="body-sm">Partial / PDC Issued (1)</span>
-                  <span class="font-mono text-mono-sm text-on-surface tabular-nums" data-design-text-token="mono-sm">₹2,27,590</span>
+                  <span class="text-on-surface-variant" data-design-text-token="body-sm">Partial / PDC Issued (0)</span>
+                  <span class="font-mono text-mono-sm text-on-surface tabular-nums" data-design-text-token="mono-sm">₹0</span>
                 </div>
                 <div class="py-1.5 flex items-center justify-between">
                   <span class="text-on-surface-variant" data-design-text-token="body-sm">On Hold — QC (0)</span>
                   <span class="font-mono text-mono-sm text-on-surface tabular-nums" data-design-text-token="mono-sm">₹0</span>
                 </div>
                 <div class="py-1.5 flex items-center justify-between">
-                  <span class="text-primary font-title" data-design-text-token="body-sm">Paid (1)</span>
-                  <span class="font-mono text-mono-sm text-primary tabular-nums" data-design-text-token="mono-sm">₹10,17,750</span>
+                  <span class="text-primary font-title" data-design-text-token="body-sm">Paid (0)</span>
+                  <span class="font-mono text-mono-sm text-primary tabular-nums" data-design-text-token="mono-sm">₹0</span>
                 </div>
                 <div class="py-1.5 flex items-center justify-between">
                   <span class="text-error font-title" data-design-text-token="body-sm">Overdue (0)</span>
@@ -405,7 +405,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <span class="material-symbols-outlined text-[14px]" aria-hidden="true">arrow_back</span>
               <span data-design-text-token="label-md">Dashboard</span>
             </button>
-            <span id="inbox-header-badge" class="font-mono text-mono-sm bg-primary-container text-on-primary-container px-2 py-0.5 rounded" data-design-text-token="mono-sm">7 pending</span>
+            <span id="inbox-header-badge" class="font-mono text-mono-sm bg-primary-container text-on-primary-container px-2 py-0.5 rounded" data-design-text-token="mono-sm">0 pending</span>
           </div>
           <h1 class="font-headline text-headline-sm text-on-surface">
             <span data-design-text-token="headline-sm">Approval Inbox</span>
@@ -423,7 +423,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <h2 class="font-headline text-title-md text-on-surface">
                 <span data-design-text-token="title-md">Site Requirement</span>
               </h2>
-              <span class="inbox-cat-badge font-mono text-mono-sm bg-surface-container border border-outline-variant text-on-surface-variant px-2 py-0.5 rounded" data-design-text-token="mono-sm">2 pending</span>
+              <span class="inbox-cat-badge font-mono text-mono-sm bg-surface-container border border-outline-variant text-on-surface-variant px-2 py-0.5 rounded" data-design-text-token="mono-sm">0 pending</span>
             </div>
             <div class="flex items-center gap-gutter-xs">
               <span class="text-label-sm text-on-surface-variant hidden sm:inline" data-design-text-token="label-sm">Open PRs awaiting enquiry</span>
@@ -448,32 +448,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                 </tr>
               </thead>
               <tbody class="text-body-sm">
-<tr class="inbox-row border-b border-outline-variant hover:bg-surface-container/60">
-                  <td class="border-r border-outline-variant bg-surface-container px-2 py-1.5 font-mono text-label-sm text-on-surface-variant text-center tabular-nums"><span data-design-text-token="label-sm">1</span></td>
-                  <td class="border-r border-outline-variant px-2.5 py-1.5 font-mono text-mono-sm text-primary whitespace-nowrap"><span data-design-text-token="mono-sm">K/PR/0003</span></td>
-                  <td class="border-r border-outline-variant px-2.5 py-1.5 text-body-sm text-on-surface tabular-nums whitespace-nowrap"><span data-design-text-token="body-sm">16-12-2026</span></td>
-                  <td class="border-r border-outline-variant px-2.5 py-1.5 text-body-sm text-on-surface whitespace-nowrap"><span data-design-text-token="body-sm">LC-37 (Tirupati) — Block B</span></td>
-                  <td class="border-r border-outline-variant px-2.5 py-1.5 text-body-sm text-on-surface-variant whitespace-nowrap"><span data-design-text-token="body-sm">Pipes, Safety</span></td>
-                  <td class="border-r border-outline-variant px-2.5 py-1.5 font-mono text-mono-sm text-on-surface text-right tabular-nums"><span data-design-text-token="mono-sm">4</span></td>
-                  <td class="px-2.5 py-1.5 text-right whitespace-nowrap">
-                    <span class="inline-flex items-center gap-2">
-                      <button type="button" onclick="switchModule(&#39;enq&#39;)" class="text-label-sm text-primary font-title hover:underline" data-design-text-token="label-sm">Send Enquiry →</button>
-                    </span>
-                  </td>
-                </tr>
-<tr class="inbox-row bg-surface-container-low/50 hover:bg-surface-container/60">
-                  <td class="border-r border-outline-variant bg-surface-container px-2 py-1.5 font-mono text-label-sm text-on-surface-variant text-center tabular-nums"><span data-design-text-token="label-sm">2</span></td>
-                  <td class="border-r border-outline-variant px-2.5 py-1.5 font-mono text-mono-sm text-primary whitespace-nowrap"><span data-design-text-token="mono-sm">K/PR/0005</span></td>
-                  <td class="border-r border-outline-variant px-2.5 py-1.5 text-body-sm text-on-surface tabular-nums whitespace-nowrap"><span data-design-text-token="body-sm">14-12-2026</span></td>
-                  <td class="border-r border-outline-variant px-2.5 py-1.5 text-body-sm text-on-surface whitespace-nowrap"><span data-design-text-token="body-sm">LC-36 (Yerpedu) — Main Site</span></td>
-                  <td class="border-r border-outline-variant px-2.5 py-1.5 text-body-sm text-on-surface-variant whitespace-nowrap"><span data-design-text-token="body-sm">Steel, Pipes</span></td>
-                  <td class="border-r border-outline-variant px-2.5 py-1.5 font-mono text-mono-sm text-on-surface text-right tabular-nums"><span data-design-text-token="mono-sm">6</span></td>
-                  <td class="px-2.5 py-1.5 text-right whitespace-nowrap">
-                    <span class="inline-flex items-center gap-2">
-                      <button type="button" onclick="switchModule(&#39;enq&#39;)" class="text-label-sm text-primary font-title hover:underline" data-design-text-token="label-sm">Send Enquiry →</button>
-                    </span>
-                  </td>
-                </tr>
               </tbody>
             </table>
           </div>
@@ -486,7 +460,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <h2 class="font-headline text-title-md text-on-surface">
                 <span data-design-text-token="title-md">Enquiry &amp; Quotes</span>
               </h2>
-              <span class="inbox-cat-badge font-mono text-mono-sm bg-primary-container text-on-primary-container px-2 py-0.5 rounded" data-design-text-token="mono-sm">1 pending</span>
+              <span class="inbox-cat-badge font-mono text-mono-sm bg-primary-container text-on-primary-container px-2 py-0.5 rounded" data-design-text-token="mono-sm">0 pending</span>
             </div>
             <div class="flex items-center gap-gutter-xs">
               <span class="text-label-sm text-on-surface-variant hidden sm:inline" data-design-text-token="label-sm">Pending Managing Director sign-off</span>
@@ -511,19 +485,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                 </tr>
               </thead>
               <tbody class="text-body-sm">
-<tr class="inbox-row hover:bg-surface-container/60">
-                  <td class="border-r border-outline-variant bg-surface-container px-2 py-1.5 font-mono text-label-sm text-on-surface-variant text-center tabular-nums"><span data-design-text-token="label-sm">1</span></td>
-                  <td class="border-r border-outline-variant px-2.5 py-1.5 font-mono text-mono-sm text-primary whitespace-nowrap"><span data-design-text-token="mono-sm">K/PR/0001 · ENQ/0001</span></td>
-                  <td class="border-r border-outline-variant px-2.5 py-1.5 text-body-sm text-on-surface whitespace-nowrap"><span data-design-text-token="body-sm">Sri Sai Steel &amp; Tirupati Infra</span></td>
-                  <td class="border-r border-outline-variant px-2.5 py-1.5 text-body-sm text-on-surface-variant whitespace-nowrap"><span data-design-text-token="body-sm">Steel, Cement</span></td>
-                  <td class="border-r border-outline-variant px-2.5 py-1.5 font-mono text-mono-sm text-on-surface text-right tabular-nums whitespace-nowrap"><span data-design-text-token="mono-sm">₹22,57,340</span></td>
-                  <td class="border-r border-outline-variant px-2.5 py-1.5 whitespace-nowrap"><span class="text-label-sm text-primary" data-design-text-token="label-sm">MD Approval</span></td>
-                  <td class="px-2.5 py-1.5 text-right whitespace-nowrap">
-                    <span class="inline-flex items-center gap-2">
-                      <button type="button" onclick="openComparisonInEnquiry()" class="text-label-sm text-primary font-title hover:underline" data-design-text-token="label-sm">Review &amp; Approve →</button>
-                    </span>
-                  </td>
-                </tr>
               </tbody>
             </table>
           </div>
@@ -536,7 +497,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <h2 class="font-headline text-title-md text-on-surface">
                 <span data-design-text-token="title-md">PO Generation</span>
               </h2>
-              <span class="inbox-cat-badge font-mono text-mono-sm bg-surface-container border border-outline-variant text-error px-2 py-0.5 rounded" data-design-text-token="mono-sm">2 pending</span>
+              <span class="inbox-cat-badge font-mono text-mono-sm bg-surface-container border border-outline-variant text-error px-2 py-0.5 rounded" data-design-text-token="mono-sm">0 pending</span>
             </div>
             <div class="flex items-center gap-gutter-xs">
               <span class="text-label-sm text-on-surface-variant hidden sm:inline" data-design-text-token="label-sm">Issued POs awaiting delivery</span>
@@ -561,32 +522,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                 </tr>
               </thead>
               <tbody class="text-body-sm">
-<tr class="inbox-row border-b border-outline-variant hover:bg-surface-container/60">
-                  <td class="border-r border-outline-variant bg-surface-container px-2 py-1.5 font-mono text-label-sm text-on-surface-variant text-center tabular-nums"><span data-design-text-token="label-sm">1</span></td>
-                  <td class="border-r border-outline-variant px-2.5 py-1.5 font-mono text-mono-sm text-primary whitespace-nowrap"><span data-design-text-token="mono-sm">K/PO/0001</span></td>
-                  <td class="border-r border-outline-variant px-2.5 py-1.5 text-body-sm text-on-surface tabular-nums whitespace-nowrap"><span data-design-text-token="body-sm">18-12-2026</span></td>
-                  <td class="border-r border-outline-variant px-2.5 py-1.5 text-body-sm text-on-surface whitespace-nowrap"><span data-design-text-token="body-sm">Tirupati Infra Traders</span></td>
-                  <td class="border-r border-outline-variant px-2.5 py-1.5 font-mono text-mono-sm text-on-surface text-right tabular-nums whitespace-nowrap"><span data-design-text-token="mono-sm">₹12,86,280</span></td>
-                  <td class="border-r border-outline-variant px-2.5 py-1.5 whitespace-nowrap"><span class="text-label-sm text-error" data-design-text-token="label-sm">Pending Delivery</span></td>
-                  <td class="px-2.5 py-1.5 text-right whitespace-nowrap">
-                    <span class="inline-flex items-center gap-2">
-                      <button type="button" onclick="openIssuedPoList(&#39;Pending Delivery&#39;)" class="text-label-sm text-primary font-title hover:underline" data-design-text-token="label-sm">Open PO →</button>
-                    </span>
-                  </td>
-                </tr>
-<tr class="inbox-row bg-surface-container-low/50 hover:bg-surface-container/60">
-                  <td class="border-r border-outline-variant bg-surface-container px-2 py-1.5 font-mono text-label-sm text-on-surface-variant text-center tabular-nums"><span data-design-text-token="label-sm">2</span></td>
-                  <td class="border-r border-outline-variant px-2.5 py-1.5 font-mono text-mono-sm text-primary whitespace-nowrap"><span data-design-text-token="mono-sm">K/PO/0002</span></td>
-                  <td class="border-r border-outline-variant px-2.5 py-1.5 text-body-sm text-on-surface tabular-nums whitespace-nowrap"><span data-design-text-token="body-sm">19-12-2026</span></td>
-                  <td class="border-r border-outline-variant px-2.5 py-1.5 text-body-sm text-on-surface whitespace-nowrap"><span data-design-text-token="body-sm">Sri Sai Steel &amp; Alloys</span></td>
-                  <td class="border-r border-outline-variant px-2.5 py-1.5 font-mono text-mono-sm text-on-surface text-right tabular-nums whitespace-nowrap"><span data-design-text-token="mono-sm">₹10,17,750</span></td>
-                  <td class="border-r border-outline-variant px-2.5 py-1.5 whitespace-nowrap"><span class="text-label-sm text-error" data-design-text-token="label-sm">Pending Delivery</span></td>
-                  <td class="px-2.5 py-1.5 text-right whitespace-nowrap">
-                    <span class="inline-flex items-center gap-2">
-                      <button type="button" onclick="openIssuedPoList(&#39;Pending Delivery&#39;)" class="text-label-sm text-primary font-title hover:underline" data-design-text-token="label-sm">Open PO →</button>
-                    </span>
-                  </td>
-                </tr>
               </tbody>
             </table>
           </div>
@@ -599,7 +534,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <h2 class="font-headline text-title-md text-on-surface">
                 <span data-design-text-token="title-md">Invoice Received</span>
               </h2>
-              <span class="inbox-cat-badge font-mono text-mono-sm bg-surface-container border border-outline-variant text-error px-2 py-0.5 rounded" data-design-text-token="mono-sm">1 pending</span>
+              <span class="inbox-cat-badge font-mono text-mono-sm bg-surface-container border border-outline-variant text-error px-2 py-0.5 rounded" data-design-text-token="mono-sm">0 pending</span>
             </div>
             <div class="flex items-center gap-gutter-xs">
               <span class="text-label-sm text-on-surface-variant hidden sm:inline" data-design-text-token="label-sm">QC variance needing review</span>
@@ -624,19 +559,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                 </tr>
               </thead>
               <tbody class="text-body-sm">
-<tr class="inbox-row hover:bg-surface-container/60">
-                  <td class="border-r border-outline-variant bg-surface-container px-2 py-1.5 font-mono text-label-sm text-on-surface-variant text-center tabular-nums"><span data-design-text-token="label-sm">1</span></td>
-                  <td class="border-r border-outline-variant px-2.5 py-1.5 font-mono text-mono-sm text-primary whitespace-nowrap"><span data-design-text-token="mono-sm">GRN/0001 · TIT/INV/2026-412</span></td>
-                  <td class="border-r border-outline-variant px-2.5 py-1.5 text-body-sm text-on-surface whitespace-nowrap"><span data-design-text-token="body-sm">Tirupati Infra Traders</span></td>
-                  <td class="border-r border-outline-variant px-2.5 py-1.5 text-body-sm text-error whitespace-nowrap"><span data-design-text-token="body-sm">-0.5 MT TMT 12mm</span></td>
-                  <td class="border-r border-outline-variant px-2.5 py-1.5 font-mono text-mono-sm text-on-surface text-right tabular-nums whitespace-nowrap"><span data-design-text-token="mono-sm">₹7,62,400</span></td>
-                  <td class="border-r border-outline-variant px-2.5 py-1.5 whitespace-nowrap"><span class="text-label-sm text-error" data-design-text-token="label-sm">QC Hold</span></td>
-                  <td class="px-2.5 py-1.5 text-right whitespace-nowrap">
-                    <span class="inline-flex items-center gap-2">
-                      <button type="button" onclick="switchModule(&#39;inv&#39;)" class="text-label-sm text-primary font-title hover:underline" data-design-text-token="label-sm">Review QC →</button>
-                    </span>
-                  </td>
-                </tr>
               </tbody>
             </table>
           </div>
@@ -649,7 +571,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <h2 class="font-headline text-title-md text-on-surface">
                 <span data-design-text-token="title-md">Invoice Payment</span>
               </h2>
-              <span class="inbox-cat-badge font-mono text-mono-sm bg-surface-container border border-outline-variant text-error px-2 py-0.5 rounded" data-design-text-token="mono-sm">1 pending</span>
+              <span class="inbox-cat-badge font-mono text-mono-sm bg-surface-container border border-outline-variant text-error px-2 py-0.5 rounded" data-design-text-token="mono-sm">0 pending</span>
             </div>
             <div class="flex items-center gap-gutter-xs">
               <span class="text-label-sm text-on-surface-variant hidden sm:inline" data-design-text-token="label-sm">Overdue invoice pending settlement</span>
@@ -674,19 +596,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                 </tr>
               </thead>
               <tbody class="text-body-sm">
-<tr class="inbox-row hover:bg-surface-container/60">
-                  <td class="border-r border-outline-variant bg-surface-container px-2 py-1.5 font-mono text-label-sm text-on-surface-variant text-center tabular-nums"><span data-design-text-token="label-sm">1</span></td>
-                  <td class="border-r border-outline-variant px-2.5 py-1.5 font-mono text-mono-sm text-primary whitespace-nowrap"><span data-design-text-token="mono-sm">DSS/INV/2026-119</span></td>
-                  <td class="border-r border-outline-variant px-2.5 py-1.5 text-body-sm text-on-surface whitespace-nowrap"><span data-design-text-token="body-sm">Deccan Safety Supplies</span></td>
-                  <td class="border-r border-outline-variant px-2.5 py-1.5 text-label-sm text-error whitespace-nowrap"><span data-design-text-token="label-sm">Overdue &gt;30d</span></td>
-                  <td class="border-r border-outline-variant px-2.5 py-1.5 font-mono text-mono-sm text-error text-right tabular-nums whitespace-nowrap"><span data-design-text-token="mono-sm">₹2,00,000</span></td>
-                  <td class="border-r border-outline-variant px-2.5 py-1.5 whitespace-nowrap"><span class="text-label-sm text-error" data-design-text-token="label-sm">Overdue</span></td>
-                  <td class="px-2.5 py-1.5 text-right whitespace-nowrap">
-                    <span class="inline-flex items-center gap-2">
-                      <button type="button" onclick="switchModule(&#39;pay&#39;)" class="text-label-sm text-primary font-title hover:underline" data-design-text-token="label-sm">Settle Payment →</button>
-                    </span>
-                  </td>
-                </tr>
               </tbody>
             </table>
           </div>
@@ -703,7 +612,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <h1 class="font-headline text-headline-sm text-on-surface">
                 <span data-design-text-token="headline-sm">Site Requirements</span>
               </h1>
-              <span id="submitted-pr-count" class="font-mono text-mono-sm bg-surface-container-low border border-outline-variant text-on-surface-variant px-2 py-0.5 rounded" data-design-text-token="mono-sm">2 rows</span>
+              <span id="submitted-pr-count" class="font-mono text-mono-sm bg-surface-container-low border border-outline-variant text-on-surface-variant px-2 py-0.5 rounded" data-design-text-token="mono-sm">0 rows</span>
             </div>
             <p class="text-body-sm text-on-surface-variant text-pretty">
               <span data-design-text-token="body-sm">Track submitted site requirements, filter by project or status, or create a new PR.</span>
@@ -781,10 +690,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <!-- Billing Address & Billing GSTIN -->
           <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
             <span data-design-text-token="label-md" class="text-label-md text-on-surface">Billing Address</span>
-            <textarea rows="3" class="w-full bg-surface-container-low text-on-surface border border-outline-variant rounded px-2.5 py-2 text-body-sm focus:border-primary focus:ring-0 focus:outline-none resize-y">Krishi Infratech
-Registered billing address
-Main Road, Yerpedu,
-Tirupati, Andhra Pradesh - 517619</textarea>
+            <textarea rows="3" class="w-full bg-surface-container-low text-on-surface border border-outline-variant rounded px-2.5 py-2 text-body-sm focus:border-primary focus:ring-0 focus:outline-none resize-y"></textarea>
           </label>
 
           <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
@@ -828,9 +734,7 @@ Tirupati, Andhra Pradesh - 517619</textarea>
                 <div class="col-span-7 md:col-span-4 flex flex-col gap-gutter-xs">
                   <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
                     <span data-design-text-token="label-md" class="text-label-md text-on-surface">Delivery Address</span>
-                    <textarea rows="3" class="w-full bg-surface-container-lowest text-on-surface border border-outline-variant rounded px-2 py-1.5 text-body-sm focus:border-primary focus:ring-0 focus:outline-none resize-none">LC-36, (Yerpedu)
-Site delivery address
-Yerpedu Village, Tirupati Dist.</textarea>
+                    <textarea rows="3" class="w-full bg-surface-container-lowest text-on-surface border border-outline-variant rounded px-2 py-1.5 text-body-sm focus:border-primary focus:ring-0 focus:outline-none resize-none"></textarea>
                   </label>
                 </div>
 
@@ -880,88 +784,16 @@ Yerpedu Village, Tirupati Dist.</textarea>
                     </tr>
                   </thead>
                   <tbody id="line-items-body" class="divide-y divide-outline-variant">
-                    <tr>
+                      <tr>
                       <td class="py-1.5 pr-1 text-body-sm tabular-nums text-on-surface"><span data-design-text-token="body-sm">1</span></td>
                       <td class="py-1.5 px-1"><select aria-label="Category row 1" class="w-full bg-surface-container-lowest text-on-surface border border-outline-variant rounded px-1.5 py-1 text-label-sm focus:border-primary focus:ring-0"><option selected>Steel</option><option>Cement</option><option>Pipes</option><option>Safety Material</option></select></td>
                       <td class="py-1.5 px-1"><select aria-label="Type row 1" class="w-full bg-surface-container-lowest text-on-surface border border-outline-variant rounded px-1.5 py-1 text-label-sm focus:border-primary focus:ring-0"><option selected>TMT Steel</option><option>MS Plates</option></select></td>
-                      <td class="py-1.5 px-1"><input type="text" value="8 mm" aria-label="Specification row 1" class="w-full bg-surface-container-lowest text-on-surface border border-outline-variant rounded px-1.5 py-1 text-label-sm focus:border-primary focus:ring-0"></td>
-                      <td class="py-1.5 px-1"><input type="text" value="5" aria-label="Qty row 1" class="w-full bg-surface-container-lowest text-on-surface border border-outline-variant rounded px-1.5 py-1 text-label-sm tabular-nums focus:border-primary focus:ring-0"></td>
+                      <td class="py-1.5 px-1"><input type="text" value="" aria-label="Specification row 1" class="w-full bg-surface-container-lowest text-on-surface border border-outline-variant rounded px-1.5 py-1 text-label-sm focus:border-primary focus:ring-0"></td>
+                      <td class="py-1.5 px-1"><input type="text" value="" aria-label="Qty row 1" class="w-full bg-surface-container-lowest text-on-surface border border-outline-variant rounded px-1.5 py-1 text-label-sm tabular-nums focus:border-primary focus:ring-0"></td>
                       <td class="py-1.5 px-1"><select aria-label="Unit row 1" class="w-full bg-surface-container-lowest text-on-surface border border-outline-variant rounded px-1 py-1 text-label-sm focus:border-primary focus:ring-0"><option selected>MT</option><option>Bags</option><option>Mtr</option><option>Nos</option></select></td>
                       <td class="py-1.5 pl-1 text-right"><button type="button" onclick="removeRow(this)" aria-label="Delete row 1" class="text-error p-0.5 rounded hover:bg-surface-container-high"><span class="material-symbols-outlined text-[14px]" aria-hidden="true">delete</span></button></td>
                     </tr>
-                    <tr>
-                      <td class="py-1.5 pr-1 text-body-sm tabular-nums text-on-surface"><span data-design-text-token="body-sm">2</span></td>
-                      <td class="py-1.5 px-1"><select aria-label="Category row 2" class="w-full bg-surface-container-lowest text-on-surface border border-outline-variant rounded px-1.5 py-1 text-label-sm focus:border-primary focus:ring-0"><option selected>Steel</option><option>Cement</option><option>Pipes</option></select></td>
-                      <td class="py-1.5 px-1"><select aria-label="Type row 2" class="w-full bg-surface-container-lowest text-on-surface border border-outline-variant rounded px-1.5 py-1 text-label-sm focus:border-primary focus:ring-0"><option selected>TMT Steel</option><option>MS Plates</option></select></td>
-                      <td class="py-1.5 px-1"><input type="text" value="12 mm" aria-label="Specification row 2" class="w-full bg-surface-container-lowest text-on-surface border border-outline-variant rounded px-1.5 py-1 text-label-sm focus:border-primary focus:ring-0"></td>
-                      <td class="py-1.5 px-1"><input type="text" value="10" aria-label="Qty row 2" class="w-full bg-surface-container-lowest text-on-surface border border-outline-variant rounded px-1.5 py-1 text-label-sm tabular-nums focus:border-primary focus:ring-0"></td>
-                      <td class="py-1.5 px-1"><select aria-label="Unit row 2" class="w-full bg-surface-container-lowest text-on-surface border border-outline-variant rounded px-1 py-1 text-label-sm focus:border-primary focus:ring-0"><option selected>MT</option><option>Bags</option><option>Mtr</option><option>Nos</option></select></td>
-                      <td class="py-1.5 pl-1 text-right"><button type="button" onclick="removeRow(this)" aria-label="Delete row 2" class="text-error p-0.5 rounded hover:bg-surface-container-high"><span class="material-symbols-outlined text-[14px]" aria-hidden="true">delete</span></button></td>
-                    </tr>
-                    <tr>
-                      <td class="py-1.5 pr-1 text-body-sm tabular-nums text-on-surface"><span data-design-text-token="body-sm">3</span></td>
-                      <td class="py-1.5 px-1"><select aria-label="Category row 3" class="w-full bg-surface-container-lowest text-on-surface border border-outline-variant rounded px-1.5 py-1 text-label-sm focus:border-primary focus:ring-0"><option selected>Steel</option><option>Cement</option><option>Pipes</option></select></td>
-                      <td class="py-1.5 px-1"><select aria-label="Type row 3" class="w-full bg-surface-container-lowest text-on-surface border border-outline-variant rounded px-1.5 py-1 text-label-sm focus:border-primary focus:ring-0"><option selected>TMT Steel</option><option>MS Plates</option></select></td>
-                      <td class="py-1.5 px-1"><input type="text" value="16 mm" aria-label="Specification row 3" class="w-full bg-surface-container-lowest text-on-surface border border-outline-variant rounded px-1.5 py-1 text-label-sm focus:border-primary focus:ring-0"></td>
-                      <td class="py-1.5 px-1"><input type="text" value="15" aria-label="Qty row 3" class="w-full bg-surface-container-lowest text-on-surface border border-outline-variant rounded px-1.5 py-1 text-label-sm tabular-nums focus:border-primary focus:ring-0"></td>
-                      <td class="py-1.5 px-1"><select aria-label="Unit row 3" class="w-full bg-surface-container-lowest text-on-surface border border-outline-variant rounded px-1 py-1 text-label-sm focus:border-primary focus:ring-0"><option selected>MT</option><option>Bags</option><option>Mtr</option><option>Nos</option></select></td>
-                      <td class="py-1.5 pl-1 text-right"><button type="button" onclick="removeRow(this)" aria-label="Delete row 3" class="text-error p-0.5 rounded hover:bg-surface-container-high"><span class="material-symbols-outlined text-[14px]" aria-hidden="true">delete</span></button></td>
-                    </tr>
-                    <tr>
-                      <td class="py-1.5 pr-1 text-body-sm tabular-nums text-on-surface"><span data-design-text-token="body-sm">4</span></td>
-                      <td class="py-1.5 px-1"><select aria-label="Category row 4" class="w-full bg-surface-container-lowest text-on-surface border border-outline-variant rounded px-1.5 py-1 text-label-sm focus:border-primary focus:ring-0"><option selected>Steel</option><option>Cement</option></select></td>
-                      <td class="py-1.5 px-1"><select aria-label="Type row 4" class="w-full bg-surface-container-lowest text-on-surface border border-outline-variant rounded px-1.5 py-1 text-label-sm focus:border-primary focus:ring-0"><option selected>MS Plates</option><option>TMT Steel</option></select></td>
-                      <td class="py-1.5 px-1"><input type="text" placeholder="Specification" aria-label="Specification row 4" class="w-full bg-surface-container-lowest text-on-surface placeholder-on-surface-variant border border-outline-variant rounded px-1.5 py-1 text-label-sm focus:border-primary focus:ring-0"></td>
-                      <td class="py-1.5 px-1"><input type="text" value="8" aria-label="Qty row 4" class="w-full bg-surface-container-lowest text-on-surface border border-outline-variant rounded px-1.5 py-1 text-label-sm tabular-nums focus:border-primary focus:ring-0"></td>
-                      <td class="py-1.5 px-1"><select aria-label="Unit row 4" class="w-full bg-surface-container-lowest text-on-surface border border-outline-variant rounded px-1 py-1 text-label-sm focus:border-primary focus:ring-0"><option selected>MT</option><option>Bags</option><option>Mtr</option><option>Nos</option></select></td>
-                      <td class="py-1.5 pl-1 text-right"><button type="button" onclick="removeRow(this)" aria-label="Delete row 4" class="text-error p-0.5 rounded hover:bg-surface-container-high"><span class="material-symbols-outlined text-[14px]" aria-hidden="true">delete</span></button></td>
-                    </tr>
-                    <tr>
-                      <td class="py-1.5 pr-1 text-body-sm tabular-nums text-on-surface"><span data-design-text-token="body-sm">5</span></td>
-                      <td class="py-1.5 px-1"><select aria-label="Category row 5" class="w-full bg-surface-container-lowest text-on-surface border border-outline-variant rounded px-1.5 py-1 text-label-sm focus:border-primary focus:ring-0"><option selected>Cement</option><option>Steel</option></select></td>
-                      <td class="py-1.5 px-1"><select aria-label="Type row 5" class="w-full bg-surface-container-lowest text-on-surface border border-outline-variant rounded px-1.5 py-1 text-label-sm focus:border-primary focus:ring-0"><option selected>OPC Cement</option><option>PPC Cement</option></select></td>
-                      <td class="py-1.5 px-1"><input type="text" value="53 Grade" aria-label="Specification row 5" class="w-full bg-surface-container-lowest text-on-surface border border-outline-variant rounded px-1.5 py-1 text-label-sm focus:border-primary focus:ring-0"></td>
-                      <td class="py-1.5 px-1"><input type="text" value="500" aria-label="Qty row 5" class="w-full bg-surface-container-lowest text-on-surface border border-outline-variant rounded px-1.5 py-1 text-label-sm tabular-nums focus:border-primary focus:ring-0"></td>
-                      <td class="py-1.5 px-1"><select aria-label="Unit row 5" class="w-full bg-surface-container-lowest text-on-surface border border-outline-variant rounded px-1 py-1 text-label-sm focus:border-primary focus:ring-0"><option selected>Bags</option><option>MT</option><option>Mtr</option><option>Nos</option></select></td>
-                      <td class="py-1.5 pl-1 text-right"><button type="button" onclick="removeRow(this)" aria-label="Delete row 5" class="text-error p-0.5 rounded hover:bg-surface-container-high"><span class="material-symbols-outlined text-[14px]" aria-hidden="true">delete</span></button></td>
-                    </tr>
-                    <tr>
-                      <td class="py-1.5 pr-1 text-body-sm tabular-nums text-on-surface"><span data-design-text-token="body-sm">6</span></td>
-                      <td class="py-1.5 px-1"><select aria-label="Category row 6" class="w-full bg-surface-container-lowest text-on-surface border border-outline-variant rounded px-1.5 py-1 text-label-sm focus:border-primary focus:ring-0"><option selected>Cement</option><option>Steel</option></select></td>
-                      <td class="py-1.5 px-1"><select aria-label="Type row 6" class="w-full bg-surface-container-lowest text-on-surface border border-outline-variant rounded px-1.5 py-1 text-label-sm focus:border-primary focus:ring-0"><option selected>PPC Cement</option><option>OPC Cement</option></select></td>
-                      <td class="py-1.5 px-1"><input type="text" placeholder="Specification" aria-label="Specification row 6" class="w-full bg-surface-container-lowest text-on-surface placeholder-on-surface-variant border border-outline-variant rounded px-1.5 py-1 text-label-sm focus:border-primary focus:ring-0"></td>
-                      <td class="py-1.5 px-1"><input type="text" value="200" aria-label="Qty row 6" class="w-full bg-surface-container-lowest text-on-surface border border-outline-variant rounded px-1.5 py-1 text-label-sm tabular-nums focus:border-primary focus:ring-0"></td>
-                      <td class="py-1.5 px-1"><select aria-label="Unit row 6" class="w-full bg-surface-container-lowest text-on-surface border border-outline-variant rounded px-1 py-1 text-label-sm focus:border-primary focus:ring-0"><option selected>Bags</option><option>MT</option><option>Mtr</option><option>Nos</option></select></td>
-                      <td class="py-1.5 pl-1 text-right"><button type="button" onclick="removeRow(this)" aria-label="Delete row 6" class="text-error p-0.5 rounded hover:bg-surface-container-high"><span class="material-symbols-outlined text-[14px]" aria-hidden="true">delete</span></button></td>
-                    </tr>
-                    <tr>
-                      <td class="py-1.5 pr-1 text-body-sm tabular-nums text-on-surface"><span data-design-text-token="body-sm">7</span></td>
-                      <td class="py-1.5 px-1"><select aria-label="Category row 7" class="w-full bg-surface-container-lowest text-on-surface border border-outline-variant rounded px-1.5 py-1 text-label-sm focus:border-primary focus:ring-0"><option selected>Pipes</option><option>Steel</option></select></td>
-                      <td class="py-1.5 px-1"><select aria-label="Type row 7" class="w-full bg-surface-container-lowest text-on-surface border border-outline-variant rounded px-1.5 py-1 text-label-sm focus:border-primary focus:ring-0"><option selected>HDPE Pipe</option><option>PVC Pipe</option></select></td>
-                      <td class="py-1.5 px-1"><input type="text" placeholder="Specification" aria-label="Specification row 7" class="w-full bg-surface-container-lowest text-on-surface placeholder-on-surface-variant border border-outline-variant rounded px-1.5 py-1 text-label-sm focus:border-primary focus:ring-0"></td>
-                      <td class="py-1.5 px-1"><input type="text" value="250" aria-label="Qty row 7" class="w-full bg-surface-container-lowest text-on-surface border border-outline-variant rounded px-1.5 py-1 text-label-sm tabular-nums focus:border-primary focus:ring-0"></td>
-                      <td class="py-1.5 px-1"><select aria-label="Unit row 7" class="w-full bg-surface-container-lowest text-on-surface border border-outline-variant rounded px-1 py-1 text-label-sm focus:border-primary focus:ring-0"><option selected>Mtr</option><option>Nos</option><option>MT</option></select></td>
-                      <td class="py-1.5 pl-1 text-right"><button type="button" onclick="removeRow(this)" aria-label="Delete row 7" class="text-error p-0.5 rounded hover:bg-surface-container-high"><span class="material-symbols-outlined text-[14px]" aria-hidden="true">delete</span></button></td>
-                    </tr>
-                    <tr>
-                      <td class="py-1.5 pr-1 text-body-sm tabular-nums text-on-surface"><span data-design-text-token="body-sm">8</span></td>
-                      <td class="py-1.5 px-1"><select aria-label="Category row 8" class="w-full bg-surface-container-lowest text-on-surface border border-outline-variant rounded px-1.5 py-1 text-label-sm focus:border-primary focus:ring-0"><option selected>Safety Material</option><option>Steel</option></select></td>
-                      <td class="py-1.5 px-1"><select aria-label="Type row 8" class="w-full bg-surface-container-lowest text-on-surface border border-outline-variant rounded px-1.5 py-1 text-label-sm focus:border-primary focus:ring-0"><option selected>Safety Helmet</option><option>Safety Shoes</option></select></td>
-                      <td class="py-1.5 px-1"><input type="text" placeholder="Specification" aria-label="Specification row 8" class="w-full bg-surface-container-lowest text-on-surface placeholder-on-surface-variant border border-outline-variant rounded px-1.5 py-1 text-label-sm focus:border-primary focus:ring-0"></td>
-                      <td class="py-1.5 px-1"><input type="text" value="50" aria-label="Qty row 8" class="w-full bg-surface-container-lowest text-on-surface border border-outline-variant rounded px-1.5 py-1 text-label-sm tabular-nums focus:border-primary focus:ring-0"></td>
-                      <td class="py-1.5 px-1"><select aria-label="Unit row 8" class="w-full bg-surface-container-lowest text-on-surface border border-outline-variant rounded px-1 py-1 text-label-sm focus:border-primary focus:ring-0"><option selected>Nos</option><option>MT</option></select></td>
-                      <td class="py-1.5 pl-1 text-right"><button type="button" onclick="removeRow(this)" aria-label="Delete row 8" class="text-error p-0.5 rounded hover:bg-surface-container-high"><span class="material-symbols-outlined text-[14px]" aria-hidden="true">delete</span></button></td>
-                    </tr>
-                    <tr>
-                      <td class="py-1.5 pr-1 text-body-sm tabular-nums text-on-surface"><span data-design-text-token="body-sm">9</span></td>
-                      <td class="py-1.5 px-1"><select aria-label="Category row 9" class="w-full bg-surface-container-lowest text-on-surface-variant border border-outline-variant rounded px-1.5 py-1 text-label-sm focus:border-primary focus:ring-0"><option selected>Select category</option><option>Steel</option><option>Cement</option></select></td>
-                      <td class="py-1.5 px-1"><select aria-label="Type row 9" class="w-full bg-surface-container-lowest text-on-surface-variant border border-outline-variant rounded px-1.5 py-1 text-label-sm focus:border-primary focus:ring-0"><option selected>Select category</option></select></td>
-                      <td class="py-1.5 px-1"><input type="text" placeholder="Specification" aria-label="Specification row 9" class="w-full bg-surface-container-lowest text-on-surface placeholder-on-surface-variant border border-outline-variant rounded px-1.5 py-1 text-label-sm focus:border-primary focus:ring-0"></td>
-                      <td class="py-1.5 px-1"><input type="text" value="0" aria-label="Qty row 9" class="w-full bg-surface-container-lowest text-on-surface-variant border border-outline-variant rounded px-1.5 py-1 text-label-sm tabular-nums focus:border-primary focus:ring-0"></td>
-                      <td class="py-1.5 px-1"><select aria-label="Unit row 9" class="w-full bg-surface-container-lowest text-on-surface border border-outline-variant rounded px-1 py-1 text-label-sm focus:border-primary focus:ring-0"><option selected>Nos</option><option>MT</option><option>Bags</option></select></td>
-                      <td class="py-1.5 pl-1 text-right"><button type="button" onclick="removeRow(this)" aria-label="Delete row 9" class="text-error p-0.5 rounded hover:bg-surface-container-high"><span class="material-symbols-outlined text-[14px]" aria-hidden="true">delete</span></button></td>
-                    </tr>
-                  </tbody>
+                    </tbody>
                 </table>
               </div>
 
@@ -1132,29 +964,7 @@ Yerpedu Village, Tirupati Dist.</textarea>
                 </tr>
               </thead>
               <tbody id="submitted-pr-tbody" class="text-body-sm bg-surface-container-lowest">
-<tr data-status="Enquiry Sent" data-project="LC-36" data-categories="Steel, Cement, Pipes, Safety" data-date="11-12-2026" class="border-b border-outline-variant hover:bg-surface-container/60">
-                  <td class="border-r border-outline-variant bg-surface-container px-2 py-2 font-mono text-label-sm text-on-surface-variant text-center tabular-nums"><span data-design-text-token="label-sm">1</span></td>
-                  <td class="border-r border-outline-variant px-3 py-2 font-mono text-mono-sm text-primary whitespace-nowrap"><span data-design-text-token="mono-sm">K/PR/0001</span></td>
-                  <td class="border-r border-outline-variant px-3 py-2 text-body-sm text-on-surface tabular-nums whitespace-nowrap"><span data-design-text-token="body-sm">11-12-2026</span></td>
-                  <td class="border-r border-outline-variant px-3 py-2 text-body-sm text-on-surface tabular-nums whitespace-nowrap"><span data-design-text-token="body-sm">18-12-2026</span></td>
-                  <td class="border-r border-outline-variant px-3 py-2 text-body-sm text-on-surface whitespace-nowrap"><span data-design-text-token="body-sm">LC-36 (Yerpedu) — Main Site</span></td>
-                  <td class="border-r border-outline-variant px-3 py-2 text-body-sm text-on-surface-variant whitespace-nowrap"><span data-design-text-token="body-sm">Ramesh Kumar</span></td>
-                  <td class="border-r border-outline-variant px-3 py-2 text-body-sm text-on-surface-variant whitespace-nowrap"><span data-design-text-token="body-sm">Steel, Cement, Pipes, Safety</span></td>
-                  <td class="border-r border-outline-variant px-3 py-2 font-mono text-mono-sm text-on-surface text-right tabular-nums"><span data-design-text-token="mono-sm">8</span></td>
-                  <td class="px-3 py-2 whitespace-nowrap"><span class="inline-block text-label-sm bg-surface-container border border-outline-variant text-primary px-2 py-0.5 rounded" data-design-text-token="label-sm">Enquiry Sent</span></td>
-                </tr>
-<tr data-status="PO Issued" data-project="LC-36" data-categories="Steel, Cement" data-date="09-12-2026" class="border-b border-outline-variant bg-surface-container-low/40 hover:bg-surface-container/60">
-                  <td class="border-r border-outline-variant bg-surface-container px-2 py-2 font-mono text-label-sm text-on-surface-variant text-center tabular-nums"><span data-design-text-token="label-sm">2</span></td>
-                  <td class="border-r border-outline-variant px-3 py-2 font-mono text-mono-sm text-primary whitespace-nowrap"><span data-design-text-token="mono-sm">K/PR/0002</span></td>
-                  <td class="border-r border-outline-variant px-3 py-2 text-body-sm text-on-surface tabular-nums whitespace-nowrap"><span data-design-text-token="body-sm">09-12-2026</span></td>
-                  <td class="border-r border-outline-variant px-3 py-2 text-body-sm text-on-surface tabular-nums whitespace-nowrap"><span data-design-text-token="body-sm">15-12-2026</span></td>
-                  <td class="border-r border-outline-variant px-3 py-2 text-body-sm text-on-surface whitespace-nowrap"><span data-design-text-token="body-sm">LC-36 (Yerpedu) — North Yard</span></td>
-                  <td class="border-r border-outline-variant px-3 py-2 text-body-sm text-on-surface-variant whitespace-nowrap"><span data-design-text-token="body-sm">Suresh Babu</span></td>
-                  <td class="border-r border-outline-variant px-3 py-2 text-body-sm text-on-surface-variant whitespace-nowrap"><span data-design-text-token="body-sm">Steel, Cement</span></td>
-                  <td class="border-r border-outline-variant px-3 py-2 font-mono text-mono-sm text-on-surface text-right tabular-nums"><span data-design-text-token="mono-sm">5</span></td>
-                  <td class="px-3 py-2 whitespace-nowrap"><span class="inline-block text-label-sm bg-primary-container text-on-primary-container px-2 py-0.5 rounded" data-design-text-token="label-sm">PO Issued</span></td>
-                </tr>
-              </tbody>
+                </tbody>
             </table>
           </div>
         </section>
@@ -1754,7 +1564,7 @@ Yerpedu Village, Tirupati Dist.</textarea>
                 <span class="font-headline text-title-sm text-on-surface" data-design-text-token="title-sm">Comparison Sheet · ENQ/0001</span>
               </div>
               <div class="flex items-center gap-gutter-xs">
-                <button type="button" onclick="document.getElementById(&#39;md-download-msg&#39;).classList.remove(&#39;hidden&#39;);" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-1.5 bg-primary-container text-on-primary-container px-3 py-1.5 rounded font-title text-title-sm hover:opacity-90">
+                <button type="button" onclick="downloadReceiptPdf(this); document.getElementById(&#39;md-download-msg&#39;).classList.remove(&#39;hidden&#39;);" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-1.5 bg-primary-container text-on-primary-container px-3 py-1.5 rounded font-title text-title-sm hover:opacity-90">
                   <span class="material-symbols-outlined text-[15px]" aria-hidden="true">download</span>
                   <span data-design-text-token="title-sm">Download PDF Comparison</span>
                 </button>
@@ -2160,7 +1970,7 @@ Yerpedu Village, Tirupati Dist.</textarea>
                 <span id="enq-rec-modal-title" class="font-headline text-title-sm text-on-surface" data-design-text-token="title-sm">Request for Quotation · K/PR/0001</span>
               </div>
               <div class="flex items-center gap-gutter-xs">
-                <button type="button" onclick="document.getElementById(&#39;receipt-download-msg&#39;).classList.remove(&#39;hidden&#39;);" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-1.5 bg-primary-container text-on-primary-container px-3 py-1.5 rounded font-title text-title-sm hover:opacity-90">
+                <button type="button" onclick="downloadReceiptPdf(this); document.getElementById(&#39;receipt-download-msg&#39;).classList.remove(&#39;hidden&#39;);" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-1.5 bg-primary-container text-on-primary-container px-3 py-1.5 rounded font-title text-title-sm hover:opacity-90">
                   <span class="material-symbols-outlined text-[15px]" aria-hidden="true">download</span>
                   <span data-design-text-token="title-sm">Download PDF Receipt</span>
                 </button>
@@ -2691,29 +2501,7 @@ Yerpedu Village, Tirupati Dist.</textarea>
                 </tr>
               </thead>
               <tbody id="issued-po-tbody" class="text-body-sm bg-surface-container-lowest">
-<tr data-status="Pending Delivery" data-vendor="Tirupati Infra Traders" data-pr="K/PR/0001" data-date="12-12-2026" class="border-b border-outline-variant hover:bg-surface-container/60">
-                  <td class="border-r border-outline-variant bg-surface-container px-2 py-2 font-mono text-label-sm text-on-surface-variant text-center tabular-nums"><span data-design-text-token="label-sm">1</span></td>
-                  <td class="border-r border-outline-variant px-3 py-2 font-mono text-mono-sm text-primary whitespace-nowrap"><button type="button" onclick="showPoEntryWorkspace(); switchPo(&#39;po1&#39;, document.querySelectorAll(&#39;.po-tab&#39;)[0])" class="underline hover:opacity-80" data-design-text-token="mono-sm">K/PO/0001</button></td>
-                  <td class="border-r border-outline-variant px-3 py-2 text-body-sm text-on-surface whitespace-nowrap"><span data-design-text-token="body-sm">Tirupati Infra Traders</span></td>
-                  <td class="border-r border-outline-variant px-3 py-2 font-mono text-mono-sm text-on-surface-variant whitespace-nowrap"><span data-design-text-token="mono-sm">K/PR/0001</span></td>
-                  <td class="border-r border-outline-variant px-3 py-2 text-body-sm text-on-surface tabular-nums whitespace-nowrap"><span data-design-text-token="body-sm">12-12-2026</span></td>
-                  <td class="border-r border-outline-variant px-3 py-2 text-body-sm text-on-surface tabular-nums whitespace-nowrap"><span data-design-text-token="body-sm">18-12-2026</span></td>
-                  <td class="border-r border-outline-variant px-3 py-2 font-mono text-mono-sm text-on-surface text-right tabular-nums whitespace-nowrap"><span data-design-text-token="mono-sm">₹12,86,280</span></td>
-                  <td class="border-r border-outline-variant px-3 py-2 whitespace-nowrap"><span class="inline-block text-label-sm bg-surface-container border border-outline-variant text-error px-2 py-0.5 rounded" data-design-text-token="label-sm">Pending Delivery</span></td>
-                  <td class="px-3 py-2 text-body-sm text-on-surface-variant whitespace-nowrap"><span data-design-text-token="body-sm">ENQ/0001</span></td>
-                </tr>
-<tr data-status="Pending Delivery" data-vendor="Sri Sai Steel &amp; Alloys" data-pr="K/PR/0001" data-date="12-12-2026" class="border-b border-outline-variant bg-surface-container-low/40 hover:bg-surface-container/60">
-                  <td class="border-r border-outline-variant bg-surface-container px-2 py-2 font-mono text-label-sm text-on-surface-variant text-center tabular-nums"><span data-design-text-token="label-sm">2</span></td>
-                  <td class="border-r border-outline-variant px-3 py-2 font-mono text-mono-sm text-primary whitespace-nowrap"><button type="button" onclick="showPoEntryWorkspace(); switchPo(&#39;po2&#39;, document.querySelectorAll(&#39;.po-tab&#39;)[1])" class="underline hover:opacity-80" data-design-text-token="mono-sm">K/PO/0002</button></td>
-                  <td class="border-r border-outline-variant px-3 py-2 text-body-sm text-on-surface whitespace-nowrap"><span data-design-text-token="body-sm">Sri Sai Steel &amp; Alloys</span></td>
-                  <td class="border-r border-outline-variant px-3 py-2 font-mono text-mono-sm text-on-surface-variant whitespace-nowrap"><span data-design-text-token="mono-sm">K/PR/0001</span></td>
-                  <td class="border-r border-outline-variant px-3 py-2 text-body-sm text-on-surface tabular-nums whitespace-nowrap"><span data-design-text-token="body-sm">12-12-2026</span></td>
-                  <td class="border-r border-outline-variant px-3 py-2 text-body-sm text-on-surface tabular-nums whitespace-nowrap"><span data-design-text-token="body-sm">19-12-2026</span></td>
-                  <td class="border-r border-outline-variant px-3 py-2 font-mono text-mono-sm text-on-surface text-right tabular-nums whitespace-nowrap"><span data-design-text-token="mono-sm">₹10,17,750</span></td>
-                  <td class="border-r border-outline-variant px-3 py-2 whitespace-nowrap"><span class="inline-block text-label-sm bg-surface-container border border-outline-variant text-error px-2 py-0.5 rounded" data-design-text-token="label-sm">Pending Delivery</span></td>
-                  <td class="px-3 py-2 text-body-sm text-on-surface-variant whitespace-nowrap"><span data-design-text-token="body-sm">ENQ/0001</span></td>
-                </tr>
-              </tbody>
+                </tbody>
             </table>
           </div>
         </section>
@@ -2733,6 +2521,10 @@ Yerpedu Village, Tirupati Dist.</textarea>
               <button type="button" id="po-loc-mode-single" onclick="setPoReceiptLocationMode(&#39;single&#39;)" class="px-2 py-0.5 rounded text-on-surface-variant hover:text-on-surface font-title">1 Location</button>
               <button type="button" id="po-loc-mode-multi" onclick="setPoReceiptLocationMode(&#39;multi&#39;)" class="px-2 py-0.5 rounded bg-primary-container text-on-primary-container font-title">2+ Locations</button>
             </div>
+            <button type="button" onclick="downloadReceiptPdf(this)" class="inline-flex items-center gap-1 bg-secondary-container text-on-secondary-container border border-outline-variant px-2.5 py-1 rounded font-title text-label-sm hover:bg-surface-container">
+              <span class="material-symbols-outlined text-[13px]" aria-hidden="true">download</span>
+              <span data-design-text-token="label-sm">Download PDF</span>
+            </button>
             <span class="font-mono text-mono-sm text-primary bg-surface-container-low border border-outline-variant rounded px-2 py-0.5" data-design-text-token="mono-sm">DRAFT PREVIEW</span>
           </div>
         </header>
@@ -2813,7 +2605,7 @@ Yerpedu Village, Tirupati Dist.</textarea>
               <h1 class="font-headline text-headline-sm text-on-surface">
                 <span data-design-text-token="headline-sm">Invoices Received</span>
               </h1>
-              <span id="received-inv-count" class="font-mono text-mono-sm bg-surface-container-low border border-outline-variant text-on-surface-variant px-2 py-0.5 rounded" data-design-text-token="mono-sm">2 rows</span>
+              <span id="received-inv-count" class="font-mono text-mono-sm bg-surface-container-low border border-outline-variant text-on-surface-variant px-2 py-0.5 rounded" data-design-text-token="mono-sm">0 rows</span>
             </div>
             <p class="text-body-sm text-on-surface-variant text-pretty">
               <span data-design-text-token="body-sm">Track received vendor invoices and QC holds, filter by vendor or PO, or log a new GRN / invoice.</span>
@@ -3275,29 +3067,7 @@ Yerpedu Village, Tirupati Dist.</textarea>
                 </tr>
               </thead>
               <tbody id="received-inv-tbody" class="text-body-sm bg-surface-container-lowest">
-<tr data-status="QC Hold" data-vendor="Tirupati Infra Traders" data-po="K/PO/0001" data-date="15-12-2026" class="border-b border-outline-variant hover:bg-surface-container/60">
-                  <td class="border-r border-outline-variant bg-surface-container px-2 py-2 font-mono text-label-sm text-on-surface-variant text-center tabular-nums"><span data-design-text-token="label-sm">1</span></td>
-                  <td class="border-r border-outline-variant px-3 py-2 font-mono text-mono-sm text-on-surface-variant whitespace-nowrap"><span data-design-text-token="mono-sm">GRN/0001</span></td>
-                  <td class="border-r border-outline-variant px-3 py-2 font-mono text-mono-sm text-primary whitespace-nowrap"><span data-design-text-token="mono-sm">TIT/INV/2026-412</span></td>
-                  <td class="border-r border-outline-variant px-3 py-2 text-body-sm text-on-surface tabular-nums whitespace-nowrap"><span data-design-text-token="body-sm">15-12-2026</span></td>
-                  <td class="border-r border-outline-variant px-3 py-2 font-mono text-mono-sm text-on-surface-variant whitespace-nowrap"><span data-design-text-token="mono-sm">K/PO/0001</span></td>
-                  <td class="border-r border-outline-variant px-3 py-2 text-body-sm text-on-surface whitespace-nowrap"><span data-design-text-token="body-sm">Tirupati Infra Traders</span></td>
-                  <td class="border-r border-outline-variant px-3 py-2 font-mono text-mono-sm text-on-surface text-right tabular-nums whitespace-nowrap"><span data-design-text-token="mono-sm">₹7,62,400</span></td>
-                  <td class="border-r border-outline-variant px-3 py-2 whitespace-nowrap"><span class="inline-block text-label-sm bg-surface-container border border-outline-variant text-error px-2 py-0.5 rounded" data-design-text-token="label-sm">QC Hold</span></td>
-                  <td class="px-3 py-2 font-mono text-label-sm text-primary whitespace-nowrap"><span data-design-text-token="label-sm">TIT_412.pdf</span></td>
-                </tr>
-<tr data-status="Pass" data-vendor="Sri Sai Steel &amp; Alloys" data-po="K/PO/0002" data-date="10-12-2026" class="border-b border-outline-variant bg-surface-container-low/40 hover:bg-surface-container/60">
-                  <td class="border-r border-outline-variant bg-surface-container px-2 py-2 font-mono text-label-sm text-on-surface-variant text-center tabular-nums"><span data-design-text-token="label-sm">2</span></td>
-                  <td class="border-r border-outline-variant px-3 py-2 font-mono text-mono-sm text-on-surface-variant whitespace-nowrap"><span data-design-text-token="mono-sm">GRN/0002</span></td>
-                  <td class="border-r border-outline-variant px-3 py-2 font-mono text-mono-sm text-primary whitespace-nowrap"><span data-design-text-token="mono-sm">SSSA/INV/2026-198</span></td>
-                  <td class="border-r border-outline-variant px-3 py-2 text-body-sm text-on-surface tabular-nums whitespace-nowrap"><span data-design-text-token="body-sm">10-12-2026</span></td>
-                  <td class="border-r border-outline-variant px-3 py-2 font-mono text-mono-sm text-on-surface-variant whitespace-nowrap"><span data-design-text-token="mono-sm">K/PO/0002</span></td>
-                  <td class="border-r border-outline-variant px-3 py-2 text-body-sm text-on-surface whitespace-nowrap"><span data-design-text-token="body-sm">Sri Sai Steel &amp; Alloys</span></td>
-                  <td class="border-r border-outline-variant px-3 py-2 font-mono text-mono-sm text-on-surface text-right tabular-nums whitespace-nowrap"><span data-design-text-token="mono-sm">₹10,17,750</span></td>
-                  <td class="border-r border-outline-variant px-3 py-2 whitespace-nowrap"><span class="inline-block text-label-sm bg-primary-container text-on-primary-container px-2 py-0.5 rounded" data-design-text-token="label-sm">Pass</span></td>
-                  <td class="px-3 py-2 font-mono text-label-sm text-primary whitespace-nowrap"><span data-design-text-token="label-sm">SSSA_198.pdf</span></td>
-                </tr>
-              </tbody>
+                </tbody>
             </table>
           </div>
         </section>
@@ -3313,7 +3083,7 @@ Yerpedu Village, Tirupati Dist.</textarea>
               <h1 class="font-headline text-headline-sm text-on-surface">
                 <span data-design-text-token="headline-sm">Invoice Payment Ledger</span>
               </h1>
-              <span id="payment-ledger-count" class="font-mono text-mono-sm bg-surface-container-low border border-outline-variant text-on-surface-variant px-2 py-0.5 rounded" data-design-text-token="mono-sm">2 rows</span>
+              <span id="payment-ledger-count" class="font-mono text-mono-sm bg-surface-container-low border border-outline-variant text-on-surface-variant px-2 py-0.5 rounded" data-design-text-token="mono-sm">0 rows</span>
             </div>
             <p class="text-body-sm text-on-surface-variant text-pretty">
               <span data-design-text-token="body-sm">Track advance payments, credit &amp; debit notes, PDCs, due date aging, or record a payment update.</span>
@@ -3543,33 +3313,7 @@ Yerpedu Village, Tirupati Dist.</textarea>
                 </tr>
               </thead>
               <tbody id="payment-ledger-tbody" class="text-body-sm">
-<tr data-status="Partial / PDC Issued" data-vendor="Tirupati Infra Traders" data-aging="0–15 Days" data-due="13-01-2027" class="border-b border-outline-variant hover:bg-surface-container/60">
-                  <td class="border-r border-outline-variant bg-surface-container px-2 py-2 font-mono text-label-sm text-on-surface-variant text-center tabular-nums"><span data-design-text-token="label-sm">1</span></td>
-                  <td class="border-r border-outline-variant px-3 py-2 font-mono text-mono-sm text-primary whitespace-nowrap"><span data-design-text-token="mono-sm">TIT/INV/2026-412</span></td>
-                  <td class="border-r border-outline-variant px-3 py-2 text-body-sm text-on-surface whitespace-nowrap"><span data-design-text-token="body-sm">Tirupati Infra Traders</span></td>
-                  <td class="border-r border-outline-variant px-3 py-2 font-mono text-mono-sm text-on-surface text-right tabular-nums whitespace-nowrap"><span data-design-text-token="mono-sm">₹7,62,400</span></td>
-                  <td class="border-r border-outline-variant px-3 py-2 font-mono text-mono-sm text-on-surface text-right tabular-nums whitespace-nowrap"><span data-design-text-token="mono-sm">₹2,00,000</span></td>
-                  <td class="border-r border-outline-variant px-3 py-2 font-mono text-mono-sm text-on-surface-variant text-right tabular-nums whitespace-nowrap"><span data-design-text-token="mono-sm">₹0 / ₹34,810</span></td>
-                  <td class="border-r border-outline-variant px-3 py-2 font-mono text-mono-sm text-on-surface-variant whitespace-nowrap"><span data-design-text-token="mono-sm">CHQ-448921</span></td>
-                  <td class="border-r border-outline-variant px-3 py-2 font-mono text-mono-sm text-on-surface text-right tabular-nums whitespace-nowrap"><span data-design-text-token="mono-sm">₹3,00,000</span></td>
-                  <td class="border-r border-outline-variant px-3 py-2 font-mono text-mono-sm text-primary text-right tabular-nums whitespace-nowrap"><span data-design-text-token="mono-sm">₹2,27,590</span></td>
-                  <td class="border-r border-outline-variant px-3 py-2 text-label-sm text-on-surface-variant whitespace-nowrap"><span data-design-text-token="label-sm">0–15 Days</span></td>
-                  <td class="px-3 py-2 whitespace-nowrap"><span class="inline-block text-label-sm bg-surface-container border border-outline-variant text-on-surface-variant px-2 py-0.5 rounded" data-design-text-token="label-sm">Partial / PDC Issued</span></td>
-                </tr>
-<tr data-status="Paid" data-vendor="Sri Sai Steel &amp; Alloys" data-aging="Cleared" data-due="10-12-2026" class="border-b border-outline-variant bg-surface-container-low/40 hover:bg-surface-container/60">
-                  <td class="border-r border-outline-variant bg-surface-container px-2 py-2 font-mono text-label-sm text-on-surface-variant text-center tabular-nums"><span data-design-text-token="label-sm">2</span></td>
-                  <td class="border-r border-outline-variant px-3 py-2 font-mono text-mono-sm text-primary whitespace-nowrap"><span data-design-text-token="mono-sm">SSSA/INV/2026-108</span></td>
-                  <td class="border-r border-outline-variant px-3 py-2 text-body-sm text-on-surface whitespace-nowrap"><span data-design-text-token="body-sm">Sri Sai Steel &amp; Alloys</span></td>
-                  <td class="border-r border-outline-variant px-3 py-2 font-mono text-mono-sm text-on-surface text-right tabular-nums whitespace-nowrap"><span data-design-text-token="mono-sm">₹10,17,750</span></td>
-                  <td class="border-r border-outline-variant px-3 py-2 font-mono text-mono-sm text-on-surface text-right tabular-nums whitespace-nowrap"><span data-design-text-token="mono-sm">₹5,00,000</span></td>
-                  <td class="border-r border-outline-variant px-3 py-2 font-mono text-mono-sm text-on-surface-variant text-right tabular-nums whitespace-nowrap"><span data-design-text-token="mono-sm">₹0 / ₹0</span></td>
-                  <td class="border-r border-outline-variant px-3 py-2 font-mono text-mono-sm text-on-surface-variant whitespace-nowrap"><span data-design-text-token="mono-sm">CHQ-448810</span></td>
-                  <td class="border-r border-outline-variant px-3 py-2 font-mono text-mono-sm text-on-surface text-right tabular-nums whitespace-nowrap"><span data-design-text-token="mono-sm">₹5,17,750</span></td>
-                  <td class="border-r border-outline-variant px-3 py-2 font-mono text-mono-sm text-primary text-right tabular-nums whitespace-nowrap"><span data-design-text-token="mono-sm">₹0</span></td>
-                  <td class="border-r border-outline-variant px-3 py-2 text-label-sm text-on-surface-variant whitespace-nowrap"><span data-design-text-token="label-sm">Cleared</span></td>
-                  <td class="px-3 py-2 whitespace-nowrap"><span class="inline-block text-label-sm bg-primary-container text-on-primary-container px-2 py-0.5 rounded" data-design-text-token="label-sm">Paid</span></td>
-                </tr>
-              </tbody>
+                </tbody>
             </table>
           </div>
         </section>
@@ -3663,39 +3407,7 @@ Yerpedu Village, Tirupati Dist.</textarea>
               </tr>
             </thead>
             <tbody id="pdc-tracking-tbody" class="text-body-sm bg-surface-container-lowest divide-y divide-outline-variant">
-<tr data-vendor="Tirupati Infra Traders" data-status="Issued" class="hover:bg-surface-container/60">
-                <td class="border-r border-outline-variant bg-surface-container px-2 py-2 font-mono text-label-sm text-on-surface-variant text-center tabular-nums"><span data-design-text-token="label-sm">1</span></td>
-                <td class="border-r border-outline-variant px-3 py-2 font-mono text-mono-sm text-primary whitespace-nowrap"><span data-design-text-token="mono-sm">CHQ-448921</span></td>
-                <td class="border-r border-outline-variant px-3 py-2 text-body-sm text-on-surface tabular-nums whitespace-nowrap"><span data-design-text-token="body-sm">13-01-2027</span></td>
-                <td class="border-r border-outline-variant px-3 py-2 text-body-sm text-on-surface whitespace-nowrap"><span data-design-text-token="body-sm">Tirupati Infra Traders</span></td>
-                <td class="border-r border-outline-variant px-3 py-2 font-mono text-mono-sm text-on-surface-variant whitespace-nowrap"><span data-design-text-token="mono-sm">K/PO/0001 · TIT/INV/2026-412</span></td>
-                <td class="border-r border-outline-variant px-3 py-2 font-mono text-mono-sm text-on-surface text-right tabular-nums whitespace-nowrap"><span data-design-text-token="mono-sm">₹3,00,000</span></td>
-                <td class="px-3 py-2 whitespace-nowrap">
-                  <select aria-label="Status CHQ-448921" onchange="this.closest(&#39;tr&#39;).dataset.status=this.value; filterPdcRows();" class="bg-surface-container text-on-surface border border-outline-variant rounded px-2 py-1 text-label-sm focus:border-primary focus:ring-0">
-                    <option value="Issued" selected>Issued</option>
-                    <option value="Cleared">Cleared</option>
-                    <option value="On Hold">On Hold</option>
-                    <option value="Bounced">Bounced</option>
-                  </select>
-                </td>
-              </tr>
-<tr data-vendor="Balaji Steel &amp; Cement" data-status="Issued" class="bg-surface-container-low/40 hover:bg-surface-container/60">
-                <td class="border-r border-outline-variant bg-surface-container px-2 py-2 font-mono text-label-sm text-on-surface-variant text-center tabular-nums"><span data-design-text-token="label-sm">2</span></td>
-                <td class="border-r border-outline-variant px-3 py-2 font-mono text-mono-sm text-primary whitespace-nowrap"><span data-design-text-token="mono-sm">CHQ-448955</span></td>
-                <td class="border-r border-outline-variant px-3 py-2 text-body-sm text-on-surface tabular-nums whitespace-nowrap"><span data-design-text-token="body-sm">25-01-2027</span></td>
-                <td class="border-r border-outline-variant px-3 py-2 text-body-sm text-on-surface whitespace-nowrap"><span data-design-text-token="body-sm">Balaji Steel &amp; Cement</span></td>
-                <td class="border-r border-outline-variant px-3 py-2 font-mono text-mono-sm text-on-surface-variant whitespace-nowrap"><span data-design-text-token="mono-sm">K/PO/0002 · BSC/INV/2026-108</span></td>
-                <td class="border-r border-outline-variant px-3 py-2 font-mono text-mono-sm text-on-surface text-right tabular-nums whitespace-nowrap"><span data-design-text-token="mono-sm">₹4,00,000</span></td>
-                <td class="px-3 py-2 whitespace-nowrap">
-                  <select aria-label="Status CHQ-448955" onchange="this.closest(&#39;tr&#39;).dataset.status=this.value; filterPdcRows();" class="bg-surface-container text-on-surface border border-outline-variant rounded px-2 py-1 text-label-sm focus:border-primary focus:ring-0">
-                    <option value="Issued" selected>Issued</option>
-                    <option value="Cleared">Cleared</option>
-                    <option value="On Hold">On Hold</option>
-                    <option value="Bounced">Bounced</option>
-                  </select>
-                </td>
-              </tr>
-              </tbody>
+                </tbody>
           </table>
         </div>
       </section>
@@ -3998,40 +3710,11 @@ Yerpedu Village, Tirupati Dist.</textarea>
 
           <div class="flex flex-col gap-gutter-sm">
             <h3 class="font-headline text-title-sm text-on-surface">
-              <span id="projects-saved-count" data-design-text-token="title-sm">Saved Projects (2)</span>
+              <span id="projects-saved-count" data-design-text-token="title-sm">Saved Projects (0)</span>
             </h3>
 
             <div id="projects-list" class="grid grid-cols-1 md:grid-cols-2 gap-gutter-sm">
-              <article class="proj-item bg-surface-container-low border border-outline-variant rounded-lg p-gutter-md flex flex-col gap-gutter-xs" data-name="LC-36, (Yerpedu)" data-entity="Krishi Infratech" data-gstin="37AAKCK1234F1Z5" data-address="Main Road, Yerpedu, Tirupati, Andhra Pradesh - 517619">
-                <div class="flex items-start justify-between gap-2">
-                  <div class="flex flex-col">
-                    <span class="proj-title text-title-sm text-on-surface" data-design-text-token="title-sm">LC-36, (Yerpedu)</span>
-                    <span class="proj-entity text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Krishi Infratech</span>
-                  </div>
-                  <div class="flex items-center gap-1">
-                    <button type="button" onclick="editProject(this)" aria-label="Edit project" class="text-primary p-1 rounded hover:bg-surface-container-high"><span class="material-symbols-outlined text-[15px]" aria-hidden="true">edit</span></button>
-                    <button type="button" onclick="deleteProject(this)" aria-label="Delete project" class="text-error p-1 rounded hover:bg-surface-container-high"><span class="material-symbols-outlined text-[15px]" aria-hidden="true">delete</span></button>
-                  </div>
-                </div>
-                <p class="proj-addr text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Main Road, Yerpedu, Tirupati, Andhra Pradesh - 517619</p>
-                <span class="proj-gstin font-mono text-mono-sm text-primary" data-design-text-token="mono-sm">GSTIN: 37AAKCK1234F1Z5</span>
-              </article>
-
-              <article class="proj-item bg-surface-container-low border border-outline-variant rounded-lg p-gutter-md flex flex-col gap-gutter-xs" data-name="LC-37, (Tirupati)" data-entity="Krishi Infratech" data-gstin="37AAKCK1234F1Z5" data-address="Renigunta Bypass Rd, Tirupati, Andhra Pradesh - 517501">
-                <div class="flex items-start justify-between gap-2">
-                  <div class="flex flex-col">
-                    <span class="proj-title text-title-sm text-on-surface" data-design-text-token="title-sm">LC-37, (Tirupati)</span>
-                    <span class="proj-entity text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Krishi Infratech</span>
-                  </div>
-                  <div class="flex items-center gap-1">
-                    <button type="button" onclick="editProject(this)" aria-label="Edit project" class="text-primary p-1 rounded hover:bg-surface-container-high"><span class="material-symbols-outlined text-[15px]" aria-hidden="true">edit</span></button>
-                    <button type="button" onclick="deleteProject(this)" aria-label="Delete project" class="text-error p-1 rounded hover:bg-surface-container-high"><span class="material-symbols-outlined text-[15px]" aria-hidden="true">delete</span></button>
-                  </div>
-                </div>
-                <p class="proj-addr text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Renigunta Bypass Rd, Tirupati, Andhra Pradesh - 517501</p>
-                <span class="proj-gstin font-mono text-mono-sm text-primary" data-design-text-token="mono-sm">GSTIN: 37AAKCK1234F1Z5</span>
-              </article>
-            </div>
+              </div>
           </div>
         </section>
 
@@ -4081,18 +3764,7 @@ Yerpedu Village, Tirupati Dist.</textarea>
           <div class="flex flex-col gap-gutter-sm">
             <h3 class="font-headline text-title-sm text-on-surface"><span id="locations-saved-count" data-design-text-token="title-sm">Saved Locations (1)</span></h3>
             <div id="locations-list" class="flex flex-col gap-gutter-sm">
-              <article class="loc-item bg-surface-container-low border border-outline-variant rounded-lg p-gutter-md flex flex-col gap-gutter-xs" data-project="LC-36, (Yerpedu)" data-name="Main Site" data-address="Yerpedu Village, Tirupati Dist." data-contact="Ramesh Kumar, 9848123456" data-map>
-                <div class="flex items-start justify-between gap-2">
-                  <span class="loc-title text-title-sm text-on-surface" data-design-text-token="title-sm">LC-36, (Yerpedu) — Main Site</span>
-                  <div class="flex items-center gap-1">
-                    <button type="button" onclick="editLocationItem(this)" aria-label="Edit location" class="text-primary p-1 rounded hover:bg-surface-container-high"><span class="material-symbols-outlined text-[15px]" aria-hidden="true">edit</span></button>
-                    <button type="button" onclick="deleteLocationItem(this)" aria-label="Delete location" class="text-error p-1 rounded hover:bg-surface-container-high"><span class="material-symbols-outlined text-[15px]" aria-hidden="true">delete</span></button>
-                  </div>
-                </div>
-                <p class="loc-addr text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Yerpedu Village, Tirupati Dist.</p>
-                <span class="loc-contact text-body-sm text-primary tabular-nums" data-design-text-token="body-sm">Ramesh Kumar, 9848123456</span>
-              </article>
-            </div>
+              </div>
           </div>
         </section>
 
@@ -4133,24 +3805,8 @@ Yerpedu Village, Tirupati Dist.</textarea>
           </form>
 
           <div class="bg-surface-container-low border border-outline-variant rounded-lg p-gutter-md flex flex-col gap-gutter-xs">
-            <h3 class="font-headline text-title-sm text-on-surface"><span id="materials-catalog-count" data-design-text-token="title-sm">Catalog (2 Items)</span></h3>
+            <h3 class="font-headline text-title-sm text-on-surface"><span id="materials-catalog-count" data-design-text-token="title-sm">Catalog (0 Items)</span></h3>
             <div id="materials-catalog-list" class="divide-y divide-outline-variant text-body-sm">
-              <div class="mat-item py-1.5 flex items-center justify-between gap-2" data-cat="Steel" data-type="TMT Steel" data-spec="8/12/16 mm" data-units="MT">
-                <span data-design-text-token="body-sm">Steel · TMT Steel (8/12/16 mm)</span>
-                <div class="flex items-center gap-2 shrink-0">
-                  <span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">MT</span>
-                  <button type="button" onclick="editMaterialItem(this)" aria-label="Edit material" class="text-primary p-1 rounded hover:bg-surface-container-high"><span class="material-symbols-outlined text-[15px]" aria-hidden="true">edit</span></button>
-                  <button type="button" onclick="deleteMaterialItem(this)" aria-label="Delete material" class="text-error p-1 rounded hover:bg-surface-container-high"><span class="material-symbols-outlined text-[15px]" aria-hidden="true">delete</span></button>
-                </div>
-              </div>
-              <div class="mat-item py-1.5 flex items-center justify-between gap-2" data-cat="Steel" data-type="MS Plates" data-spec="—" data-units="MT">
-                <span data-design-text-token="body-sm">Steel · MS Plates</span>
-                <div class="flex items-center gap-2 shrink-0">
-                  <span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">MT</span>
-                  <button type="button" onclick="editMaterialItem(this)" aria-label="Edit material" class="text-primary p-1 rounded hover:bg-surface-container-high"><span class="material-symbols-outlined text-[15px]" aria-hidden="true">edit</span></button>
-                  <button type="button" onclick="deleteMaterialItem(this)" aria-label="Delete material" class="text-error p-1 rounded hover:bg-surface-container-high"><span class="material-symbols-outlined text-[15px]" aria-hidden="true">delete</span></button>
-                </div>
-              </div>
               </div>
           </div>
         </section>
@@ -4205,30 +3861,8 @@ Yerpedu Village, Tirupati Dist.</textarea>
           </form>
 
           <div class="bg-surface-container-low border border-outline-variant rounded-lg p-gutter-md flex flex-col gap-gutter-xs">
-            <h3 class="font-headline text-title-sm text-on-surface"><span id="vendors-saved-count" data-design-text-token="title-sm">Saved Vendors (2)</span></h3>
+            <h3 class="font-headline text-title-sm text-on-surface"><span id="vendors-saved-count" data-design-text-token="title-sm">Saved Vendors (0)</span></h3>
             <div id="vendors-saved-list" class="divide-y divide-outline-variant text-body-sm">
-              <div class="vendor-item py-2 flex flex-col gap-0.5" data-name="Sri Sai Steel &amp; Alloys" data-cat="Steel" data-phone="+91 98480 11223" data-city="Tirupati" data-gstin="37AADCS4412M1Z2" data-address="Plot 14, Industrial Estate, Tirupati, AP - 517501">
-                <div class="flex items-center justify-between gap-2">
-                  <span class="vendor-title" data-design-text-token="body-sm">Sri Sai Steel &amp; Alloys · Tirupati</span>
-                  <div class="flex items-center gap-2 shrink-0">
-                    <span class="vendor-cat text-label-sm text-primary" data-design-text-token="label-sm">Steel</span>
-                    <button type="button" onclick="editVendorItem(this)" aria-label="Edit vendor" class="text-primary p-1 rounded hover:bg-surface-container-high"><span class="material-symbols-outlined text-[15px]" aria-hidden="true">edit</span></button>
-                    <button type="button" onclick="deleteVendorItem(this)" aria-label="Delete vendor" class="text-error p-1 rounded hover:bg-surface-container-high"><span class="material-symbols-outlined text-[15px]" aria-hidden="true">delete</span></button>
-                  </div>
-                </div>
-                <div class="flex flex-wrap items-center justify-between gap-2 text-label-sm text-on-surface-variant"><span class="vendor-addr" data-design-text-token="label-sm">Plot 14, Industrial Estate, Tirupati, AP - 517501</span><span class="vendor-gstin font-mono text-mono-sm" data-design-text-token="mono-sm">GSTIN: 37AADCS4412M1Z2</span></div>
-              </div>
-              <div class="vendor-item py-2 flex flex-col gap-0.5" data-name="Tirupati Infra Traders" data-cat="Steel" data-phone="+91 98480 22334" data-city="Yerpedu" data-gstin="37AABCT8812K1Z9" data-address="Main Road, Yerpedu, Tirupati Dist., AP - 517619">
-                <div class="flex items-center justify-between gap-2">
-                  <span class="vendor-title" data-design-text-token="body-sm">Tirupati Infra Traders · Yerpedu</span>
-                  <div class="flex items-center gap-2 shrink-0">
-                    <span class="vendor-cat text-label-sm text-primary" data-design-text-token="label-sm">Steel, Cement</span>
-                    <button type="button" onclick="editVendorItem(this)" aria-label="Edit vendor" class="text-primary p-1 rounded hover:bg-surface-container-high"><span class="material-symbols-outlined text-[15px]" aria-hidden="true">edit</span></button>
-                    <button type="button" onclick="deleteVendorItem(this)" aria-label="Delete vendor" class="text-error p-1 rounded hover:bg-surface-container-high"><span class="material-symbols-outlined text-[15px]" aria-hidden="true">delete</span></button>
-                  </div>
-                </div>
-                <div class="flex flex-wrap items-center justify-between gap-2 text-label-sm text-on-surface-variant"><span class="vendor-addr" data-design-text-token="label-sm">Main Road, Yerpedu, Tirupati Dist., AP - 517619</span><span class="vendor-gstin font-mono text-mono-sm" data-design-text-token="mono-sm">GSTIN: 37AABCT8812K1Z9</span></div>
-              </div>
               </div>
           </div>
         </section>
@@ -4542,31 +4176,7 @@ Yerpedu Village, Tirupati Dist.</textarea>
               </tr>
             </thead>
             <tbody id="admin-users-tbody" class="text-body-sm bg-surface-container-lowest">
-<tr data-role="Accounts Manager" data-project="Head Office" data-status="Active" data-username="anitha" data-password="anitha123" class="border-b border-outline-variant bg-surface-container-low/40 hover:bg-surface-container/60">
-                <td class="border-r border-outline-variant bg-surface-container px-2 py-2 font-mono text-label-sm text-on-surface-variant text-center tabular-nums"><span data-design-text-token="label-sm">4</span></td>
-                <td class="border-r border-outline-variant px-3 py-2 font-mono text-mono-sm text-primary whitespace-nowrap"><span data-design-text-token="mono-sm">KI-USR-04</span></td>
-                <td class="border-r border-outline-variant px-3 py-2 text-body-sm text-on-surface whitespace-nowrap"><span data-design-text-token="body-sm">Anitha Reddy</span></td>
-                <td class="border-r border-outline-variant px-3 py-2 text-body-sm text-on-surface-variant whitespace-nowrap"><span data-design-text-token="body-sm">Accounts Manager</span></td>
-                <td class="border-r border-outline-variant px-3 py-2 text-body-sm text-on-surface whitespace-nowrap"><span data-design-text-token="body-sm">Head Office</span></td>
-                <td class="border-r border-outline-variant px-3 py-2 font-mono text-mono-sm text-on-surface whitespace-nowrap"><span data-design-text-token="mono-sm">anitha</span></td>
-                <td class="border-r border-outline-variant px-3 py-2 font-mono text-mono-sm text-on-surface-variant whitespace-nowrap"><span data-design-text-token="mono-sm">anitha123</span></td>
-                <td class="border-r border-outline-variant px-3 py-2 font-mono text-mono-sm text-on-surface-variant whitespace-nowrap"><span data-design-text-token="mono-sm">+91 98485 11223</span></td>
-                <td class="border-r border-outline-variant px-3 py-2 whitespace-nowrap"><span class="inline-block text-label-sm bg-primary-container text-on-primary-container px-2 py-0.5 rounded" data-design-text-token="label-sm">Active</span></td>
-                <td class="px-3 py-2 text-right whitespace-nowrap"><button type="button" onclick="editAdminUser(this)" class="text-primary p-1 rounded hover:bg-surface-container-high" aria-label="Edit Anitha Reddy"><span class="material-symbols-outlined text-[15px]" aria-hidden="true">edit</span></button></td>
-              </tr>
-<tr data-role="Managing Director" data-project="All Projects" data-status="Active" data-username="srinivas" data-password="md@2026" class="border-b border-outline-variant hover:bg-surface-container/60">
-                <td class="border-r border-outline-variant bg-surface-container px-2 py-2 font-mono text-label-sm text-on-surface-variant text-center tabular-nums"><span data-design-text-token="label-sm">5</span></td>
-                <td class="border-r border-outline-variant px-3 py-2 font-mono text-mono-sm text-primary whitespace-nowrap"><span data-design-text-token="mono-sm">KI-USR-05</span></td>
-                <td class="border-r border-outline-variant px-3 py-2 text-body-sm text-on-surface whitespace-nowrap"><span data-design-text-token="body-sm">K. Srinivas</span></td>
-                <td class="border-r border-outline-variant px-3 py-2 text-body-sm text-on-surface-variant whitespace-nowrap"><span data-design-text-token="body-sm">Managing Director</span></td>
-                <td class="border-r border-outline-variant px-3 py-2 text-body-sm text-on-surface whitespace-nowrap"><span data-design-text-token="body-sm">All Projects</span></td>
-                <td class="border-r border-outline-variant px-3 py-2 font-mono text-mono-sm text-on-surface whitespace-nowrap"><span data-design-text-token="mono-sm">srinivas</span></td>
-                <td class="border-r border-outline-variant px-3 py-2 font-mono text-mono-sm text-on-surface-variant whitespace-nowrap"><span data-design-text-token="mono-sm">md@2026</span></td>
-                <td class="border-r border-outline-variant px-3 py-2 font-mono text-mono-sm text-on-surface-variant whitespace-nowrap"><span data-design-text-token="mono-sm">+91 98480 10001</span></td>
-                <td class="border-r border-outline-variant px-3 py-2 whitespace-nowrap"><span class="inline-block text-label-sm bg-primary-container text-on-primary-container px-2 py-0.5 rounded" data-design-text-token="label-sm">Active</span></td>
-                <td class="px-3 py-2 text-right whitespace-nowrap"><button type="button" onclick="editAdminUser(this)" class="text-primary p-1 rounded hover:bg-surface-container-high" aria-label="Edit K. Srinivas"><span class="material-symbols-outlined text-[15px]" aria-hidden="true">edit</span></button></td>
-              </tr>
-              </tbody>
+                </tbody>
           </table>
         </div>
       </section>
@@ -4581,7 +4191,7 @@ Yerpedu Village, Tirupati Dist.</textarea>
               <h1 class="font-headline text-headline-sm text-on-surface">
                 <span data-design-text-token="headline-sm">Audit Logs</span>
               </h1>
-              <span id="audit-logs-count" class="font-mono text-mono-sm bg-surface-container-low border border-outline-variant text-on-surface-variant px-2 py-0.5 rounded" data-design-text-token="mono-sm">2 entries</span>
+              <span id="audit-logs-count" class="font-mono text-mono-sm bg-surface-container-low border border-outline-variant text-on-surface-variant px-2 py-0.5 rounded" data-design-text-token="mono-sm">0 entries</span>
             </div>
             <p class="text-body-sm text-on-surface-variant text-pretty">
               <span data-design-text-token="body-sm">Chronological trail of approvals, PO issuances, GRN updates, and payment actions.</span>
@@ -4650,25 +4260,7 @@ Yerpedu Village, Tirupati Dist.</textarea>
               </tr>
             </thead>
             <tbody id="audit-logs-tbody" class="text-body-sm bg-surface-container-lowest">
-<tr data-module="Approval Inbox" data-action="Approved" data-user="K. Srinivas" class="border-b border-outline-variant hover:bg-surface-container/60">
-                <td class="border-r border-outline-variant bg-surface-container px-2 py-2 font-mono text-label-sm text-on-surface-variant text-center tabular-nums"><span data-design-text-token="label-sm">1</span></td>
-                <td class="border-r border-outline-variant px-3 py-2 font-mono text-mono-sm text-on-surface-variant tabular-nums whitespace-nowrap"><span data-design-text-token="mono-sm">11-12-2026 10:15</span></td>
-                <td class="border-r border-outline-variant px-3 py-2 text-body-sm text-on-surface whitespace-nowrap"><span data-design-text-token="body-sm">K. Srinivas</span></td>
-                <td class="border-r border-outline-variant px-3 py-2 text-body-sm text-on-surface-variant whitespace-nowrap"><span data-design-text-token="body-sm">Approval Inbox</span></td>
-                <td class="border-r border-outline-variant px-3 py-2 font-mono text-mono-sm text-primary whitespace-nowrap"><span data-design-text-token="mono-sm">K/PO/0001</span></td>
-                <td class="border-r border-outline-variant px-3 py-2 whitespace-nowrap"><span class="inline-block text-label-sm bg-primary-container text-on-primary-container px-2 py-0.5 rounded" data-design-text-token="label-sm">Approved</span></td>
-                <td class="px-3 py-2 text-body-sm text-on-surface-variant whitespace-nowrap"><span data-design-text-token="body-sm">MD approved PO for Tirupati Infra Traders</span></td>
-              </tr>
-<tr data-module="5. Invoice Payment" data-action="Updated" data-user="Anitha Reddy" class="border-b border-outline-variant bg-surface-container-low/40 hover:bg-surface-container/60">
-                <td class="border-r border-outline-variant bg-surface-container px-2 py-2 font-mono text-label-sm text-on-surface-variant text-center tabular-nums"><span data-design-text-token="label-sm">2</span></td>
-                <td class="border-r border-outline-variant px-3 py-2 font-mono text-mono-sm text-on-surface-variant tabular-nums whitespace-nowrap"><span data-design-text-token="mono-sm">11-12-2026 09:42</span></td>
-                <td class="border-r border-outline-variant px-3 py-2 text-body-sm text-on-surface whitespace-nowrap"><span data-design-text-token="body-sm">Anitha Reddy</span></td>
-                <td class="border-r border-outline-variant px-3 py-2 text-body-sm text-on-surface-variant whitespace-nowrap"><span data-design-text-token="body-sm">5. Invoice Payment</span></td>
-                <td class="border-r border-outline-variant px-3 py-2 font-mono text-mono-sm text-primary whitespace-nowrap"><span data-design-text-token="mono-sm">TIT/INV/2026-412</span></td>
-                <td class="border-r border-outline-variant px-3 py-2 whitespace-nowrap"><span class="inline-block text-label-sm bg-surface-container border border-outline-variant text-on-surface-variant px-2 py-0.5 rounded" data-design-text-token="label-sm">Updated</span></td>
-                <td class="px-3 py-2 text-body-sm text-on-surface-variant whitespace-nowrap"><span data-design-text-token="body-sm">Recorded PDC CHQ-448921 (₹3,00,000)</span></td>
-              </tr>
-              </tbody>
+                </tbody>
           </table>
         </div>
       </section>
@@ -4929,7 +4521,7 @@ Yerpedu Village, Tirupati Dist.</textarea>
           <span id="dyn-rec-modal-title" class="font-headline text-title-sm text-on-surface" data-design-text-token="title-sm">Site Requirement Slip</span>
         </div>
         <div class="flex items-center gap-gutter-xs">
-          <button type="button" onclick="document.getElementById(&#39;dyn-rec-download-msg&#39;).classList.remove(&#39;hidden&#39;);" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-1.5 bg-primary-container text-on-primary-container px-3 py-1.5 rounded font-title text-title-sm hover:opacity-90">
+          <button type="button" onclick="downloadReceiptPdf(this); document.getElementById(&#39;dyn-rec-download-msg&#39;).classList.remove(&#39;hidden&#39;);" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-1.5 bg-primary-container text-on-primary-container px-3 py-1.5 rounded font-title text-title-sm hover:opacity-90">
             <span class="material-symbols-outlined text-[15px]" aria-hidden="true">download</span>
             <span data-design-text-token="title-sm">Download PDF Receipt</span>
           </button>
@@ -5517,15 +5109,17 @@ Yerpedu Village, Tirupati Dist.</textarea>
 
     function collectPrFormSnapshot() {
       const form = document.getElementById('pr-form');
-      const inputs = form.querySelectorAll('input');
-      const prNo = (inputs[0]?.value || 'K/PR/0006').trim();
-      const prDate = (inputs[1]?.value || '11-12-2026').trim();
-      const neededBy = (inputs[2]?.value || '18-12-2026').trim();
-      const projectSel = form.querySelector('select');
+      // Text-input DOM order in the PR form is:
+      // contact, PR No., Date, Needed By, Billing GSTIN, then line items.
+      const textInputs = Array.from(form.querySelectorAll('input[type="text"]'));
+      const prNo = (document.getElementById('pr-number-input')?.value || textInputs[1]?.value || '').trim();
+      const prDate = (textInputs[2]?.value || '11-12-2026').trim();
+      const neededBy = (textInputs[3]?.value || '18-12-2026').trim();
+      const projectSel = form.querySelector('#pr-project-select') || form.querySelector('select');
       const projectVal = projectSel ? projectSel.value : 'lc36';
       const projectText = projectSel ? projectSel.options[projectSel.selectedIndex].text : 'LC-36, (Yerpedu)';
-      const contact = (inputs[3]?.value || 'Site Engineer').trim();
-      const rows = Array.from(document.querySelectorAll('#line-items-body tr')).map(tr => ({
+      const contact = (textInputs[0]?.value || 'Site Engineer').trim();
+      const rows = Array.from(form.querySelectorAll('tbody tr')).map(tr => ({
         cat: tr.querySelector('td:nth-child(2) select')?.value || '',
         type: tr.querySelector('td:nth-child(3) select')?.value || '',
         spec: tr.querySelector('td:nth-child(4) input')?.value || '',
@@ -5599,13 +5193,44 @@ Yerpedu Village, Tirupati Dist.</textarea>
       if (!draft) return;
       showPrEntryWorkspace();
       const form = document.getElementById('pr-form');
-      const inputs = form.querySelectorAll('input');
-      if (inputs[0]) inputs[0].value = draft.prNo;
-      if (inputs[1]) inputs[1].value = draft.prDate;
-      if (inputs[2]) inputs[2].value = draft.neededBy;
-      const projectSel = form.querySelector('select');
+      const textInputs = Array.from(form.querySelectorAll('input[type="text"]'));
+      const prNoInput = document.getElementById('pr-number-input');
+      if (prNoInput) prNoInput.value = draft.prNo;
+      else if (textInputs[1]) textInputs[1].value = draft.prNo;
+      if (textInputs[2]) textInputs[2].value = draft.prDate;
+      if (textInputs[3]) textInputs[3].value = draft.neededBy;
+      const projectSel = form.querySelector('#pr-project-select') || form.querySelector('select');
       if (projectSel) projectSel.value = draft.projectVal;
-      if (inputs[3]) inputs[3].value = draft.contact;
+      if (textInputs[0]) textInputs[0].value = draft.contact;
+
+      // Restore line items (category/type/spec/qty/unit) into the first card,
+      // otherwise editing a draft silently loses all entered items.
+      if (draft.rows && draft.rows.length) {
+        const tbody = document.querySelector('#line-items-body');
+        if (tbody) {
+          const templateRow = tbody.querySelector('tr');
+          const rowHtml = templateRow ? templateRow.innerHTML : '';
+          tbody.innerHTML = draft.rows.map(() => '<tr>' + rowHtml + '</tr>').join('');
+          draft.rows.forEach((r, i) => {
+            const tr = tbody.children[i];
+            if (!tr) return;
+            const sels = tr.querySelectorAll('select');
+            const inps = tr.querySelectorAll('input');
+            const setSel = (el, val) => {
+              if (!el || !val) return;
+              for (let j = 0; j < el.options.length; j++) {
+                if (el.options[j].text === val || el.options[j].value === val) { el.selectedIndex = j; break; }
+              }
+            };
+            setSel(sels[0], r.cat);
+            setSel(sels[1], r.type);
+            setSel(sels[2], r.unit);
+            if (inps[0]) inps[0].value = r.spec || '';
+            if (inps[1]) inps[1].value = r.qty || '';
+          });
+          if (typeof renumberRows === 'function') renumberRows(tbody);
+        }
+      }
 
       const editInput = document.getElementById('pr-editing-draft-id');
       if (editInput) editInput.value = draft.id;
@@ -8273,7 +7898,8 @@ Yerpedu Village, Tirupati Dist.</textarea>
       const dueDate = dueInput?.value?.trim() || '15-12-2026';
 
       const prefix = (cfg.prefix || 'ENQ/').trim();
-      const enqNo = `${prefix}0001`;
+      const enqSeq = (typeof window.__portalEnqCount === 'number' ? window.__portalEnqCount : 0) + 1;
+      const enqNo = `${prefix}${String(enqSeq).padStart(4, '0')}`;
       const pill = document.getElementById('enq-rec-no-pill');
       const modalTitle = document.getElementById('enq-rec-modal-title');
       if (pill) pill.textContent = enqNo;
@@ -8379,14 +8005,15 @@ Yerpedu Village, Tirupati Dist.</textarea>
       }
 
       // Read live items & rates from #po-items-body
+      // (Rows built by switchPo() have 5 cells: item, qty, rate, GST%, amount.
+      //  GST % must be read from the .po-gst-input value, not from a cell.)
       const itemRows = [];
       document.querySelectorAll('#po-items-body tr').forEach(tr => {
         const tds = tr.querySelectorAll('td');
-        if (tds.length < 6) return;
+        if (tds.length < 4) return;
         const name = tds[0]?.textContent.trim() || 'Item';
         const rate = parseFloat(tr.querySelector('.po-rate-input')?.value || '0') || 0;
-        const gstText = tds[4]?.textContent.trim() || '18%';
-        const gstPct = parseFloat(gstText.replace(/[^0-9.]/g, '')) || 0;
+        const gstPct = parseFloat(tr.querySelector('.po-gst-input')?.value || '0') || 0;
         itemRows.push({ name, rate, gstPct });
       });
 
@@ -8621,7 +8248,8 @@ Yerpedu Village, Tirupati Dist.</textarea>
         const totalAmt = document.getElementById('inv-amt')?.value.trim() || fmtInrNum(taxable + gstAmt);
         const verifiedBy = document.getElementById('inv-verified-by')?.value.trim() || 'Site Engineer';
 
-        const grnNo = `${cfg.prefix || 'GRN/'}0001`;
+        const grnSeq = (typeof window.__portalGrnCount === 'number' ? window.__portalGrnCount : 0) + 1;
+        const grnNo = `${cfg.prefix || 'GRN/'}${String(grnSeq).padStart(4, '0')}`;
         if (pill) pill.textContent = grnNo;
         if (modalTitle) modalTitle.textContent = `${cfg.docTitle || 'GRN / QC Receipt'} · ${invNo}`;
         if (prepBy) prepBy.textContent = verifiedBy;
@@ -8695,7 +8323,8 @@ Yerpedu Village, Tirupati Dist.</textarea>
         const dueDate = document.getElementById('pay-due-date')?.value.trim() || '13-01-2027';
         const status = document.getElementById('pay-status')?.value || 'Partial / PDC Issued';
 
-        const payNo = `${cfg.prefix || 'PAY/'}0001`;
+        const paySeq = (typeof window.__portalPayCount === 'number' ? window.__portalPayCount : 0) + 1;
+        const payNo = `${cfg.prefix || 'PAY/'}${String(paySeq).padStart(4, '0')}`;
         if (pill) pill.textContent = payNo;
         if (modalTitle) modalTitle.textContent = `${cfg.docTitle || 'Payment Voucher'} · ${payNo}`;
         if (prepBy) prepBy.textContent = 'Accounts / Finance';
@@ -9589,9 +9218,42 @@ Yerpedu Village, Tirupati Dist.</textarea>
         finish();
       }
     }
+    // ---- Real receipt download: print the receipt sheet as PDF ----
+    // Opens a print window containing only the receipt paper; the user
+    // chooses "Save as PDF" in the browser print dialog.
+    function downloadReceiptPdf(btn) {
+      var scope = (btn && btn.closest) ? (btn.closest('[role="dialog"]') || btn.closest('section') || document) : document;
+      var article = scope.querySelector ? scope.querySelector('article') : null;
+      var node = article || scope;
+      var clone = node.cloneNode(true);
+      Array.prototype.forEach.call(clone.querySelectorAll('button'), function (b) { b.remove(); });
+      var modalTitleEl = scope.querySelector ? scope.querySelector('[id$="modal-title"]') : null;
+      var docTitle = modalTitleEl ? modalTitleEl.textContent.trim() : 'Receipt';
+      var twConfig = '{}';
+      try { twConfig = JSON.stringify(window.tailwind.config); } catch (e) {}
+      var w = window.open('', '_blank');
+      if (!w) {
+        alert('Popup blocked. Please allow popups for this site to download the receipt PDF.');
+        return false;
+      }
+      w.document.write(
+        '<!DOCTYPE html><html><head><meta charset="UTF-8">' +
+        '<title>' + docTitle.replace(/</g, '&lt;') + '</title>' +
+        '<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"><\/script>' +
+        '<script>globalThis.tailwind = globalThis.tailwind || {}; globalThis.tailwind.config = ' + twConfig + ';<\/script>' +
+        '<link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600;700&family=Schibsted+Grotesk:wght@600;700&family=Source+Code+Pro:wght@500&display=swap" rel="stylesheet">' +
+        '<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">' +
+        '<style>body{background:#ffffff;padding:24px;}@media print{body{padding:0;}}</style>' +
+        '</head><body>' + clone.outerHTML + '</body></html>'
+      );
+      w.document.close();
+      setTimeout(function () { try { w.focus(); w.print(); } catch (e) {} }, 900);
+      return false;
+    }
     portalDecorateAll();
     if (window.MutationObserver) {
-      new MutationObserver(function (muts) {
+      // Observe only the saved-data table bodies (not the whole page body).
+      var decoObserver = new MutationObserver(function (muts) {
         muts.forEach(function (m) {
           Array.prototype.forEach.call(m.addedNodes, function (n) {
             if (n.nodeType !== 1) return;
@@ -9599,7 +9261,11 @@ Yerpedu Village, Tirupati Dist.</textarea>
             else if (n.querySelectorAll) Array.prototype.forEach.call(n.querySelectorAll('tr'), portalDecorateRow);
           });
         });
-      }).observe(document.body, { childList: true, subtree: true });
+      });
+      PORTAL_DELETE_TBODIES.forEach(function (id) {
+        var tb = document.getElementById(id);
+        if (tb) decoObserver.observe(tb, { childList: true, subtree: true });
+      });
     }
   </script>
   <script src="./config.js"></script>
