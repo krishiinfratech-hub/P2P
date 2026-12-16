@@ -209,7 +209,11 @@
         if (!old || comparable(entity, rec) !== comparable(entity, old)) upserts.push(rec);
       });
       Object.keys(existing).forEach(function (k) {
-        if (!incoming[k]) deletes.push(keyObject(entity, existing[k]));
+        if (incoming[k]) return;
+        // Safety: never delete the currently signed-in user's own account.
+        if (entity === 'users' && session.user &&
+            normVal(existing[k].username).toLowerCase() === String(session.user.username).toLowerCase()) return;
+        deletes.push(keyObject(entity, existing[k]));
       });
       if (!upserts.length && !deletes.length) return null;
       return apiCall('bulkUpsert', { entity: entity, records: upserts, deletes: deletes }, { label: 'Saving to Google Sheets…' })
@@ -868,7 +872,20 @@
       .then(function () { return syncCollection('invoices', scrInvoices()); })
       .then(function () { return syncCollection('payments', scrPayments()); })
       .then(function () { return syncCollection('pdcs', scrPDCs()); })
-      .then(function () { return syncCollection('users', scrUsers()); })
+      .then(function () {
+        // IMPORTANT: the setup admin (created by setupPortal) exists in Sheets
+        // but NOT in the demo table on screen. Merge existing server users in,
+        // otherwise the diff would wrongly DELETE the admin account.
+        var domUsers = scrUsers();
+        var known = {};
+        domUsers.forEach(function (u) { known[String(u.username).toLowerCase()] = 1; });
+        cacheRecords('users').forEach(function (u) {
+          if (u.username && !known[String(u.username).toLowerCase()]) {
+            domUsers.push(Object.assign({}, u, { password: '' }));
+          }
+        });
+        return syncCollection('users', domUsers);
+      })
       .then(function () { return Promise.all([
         setSetting('permissions', cloneStore('rolePermissionsStore')),
         setSetting('receipt', cloneStore('receiptSettingsStore')),
@@ -1457,6 +1474,20 @@
       }
     });
   }
+
+  // Delete hook used by the delete buttons in index.html (portalRemoveRow).
+  // Deletes the record in Google Sheets first; the caller removes the DOM row
+  // only after this resolves, so a failed delete leaves the row visible.
+  window.__portalApiSyncDelete = function (entity, keyObj) {
+    if (!session || !session.token) return Promise.resolve();
+    return apiCall('delete', { entity: entity, key: keyObj }, { label: 'Deleting record…' })
+      .then(function () {
+        if (cache[entity]) delete cache[entity][keyOf(entity, keyObj)];
+        renderInbox();
+        refreshTableFilters();
+        toast('Record deleted from Google Sheets.');
+      });
+  };
 
   // Small public handle for troubleshooting (see README "Troubleshooting").
   window.PortalAPI = {
