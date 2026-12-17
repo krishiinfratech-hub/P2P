@@ -674,7 +674,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-gutter-xs">
               <span data-design-text-token="label-md" class="text-label-md text-on-surface">Date</span>
               <div class="relative flex items-center">
-                <input type="text" placeholder="Choose date" class="w-full bg-surface-container-low text-on-surface border border-outline-variant rounded px-2 py-1.5 pr-6 text-body-sm tabular-nums focus:border-primary focus:ring-0 focus:outline-none">
+                <input type="text" placeholder="DD-MM-YYYY" class="w-full bg-surface-container-low text-on-surface border border-outline-variant rounded px-2 py-1.5 pr-6 text-body-sm tabular-nums focus:border-primary focus:ring-0 focus:outline-none">
                 <span class="material-symbols-outlined text-[13px] text-on-surface-variant absolute right-1.5 pointer-events-none" aria-hidden="true">calendar_today</span>
               </div>
             </label>
@@ -682,7 +682,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-gutter-xs">
               <span data-design-text-token="label-md" class="text-label-md text-on-surface">Needed By Date</span>
               <div class="relative flex items-center">
-                <input type="text" placeholder="Choose date" class="w-full bg-surface-container-low text-on-surface border border-outline-variant rounded px-2 py-1.5 pr-6 text-body-sm tabular-nums focus:border-primary focus:ring-0 focus:outline-none">
+                <input type="text" placeholder="DD-MM-YYYY" class="w-full bg-surface-container-low text-on-surface border border-outline-variant rounded px-2 py-1.5 pr-6 text-body-sm tabular-nums focus:border-primary focus:ring-0 focus:outline-none">
                 <span class="material-symbols-outlined text-[13px] text-on-surface-variant absolute right-1.5 pointer-events-none" aria-hidden="true">calendar_today</span>
               </div>
             </label>
@@ -786,9 +786,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                   <tbody id="line-items-body" class="divide-y divide-outline-variant">
                       <tr>
                       <td class="py-1.5 pr-1 text-body-sm tabular-nums text-on-surface"><span data-design-text-token="body-sm">1</span></td>
-                      <td class="py-1.5 px-1"><select aria-label="Category row 1" class="w-full bg-surface-container-lowest text-on-surface border border-outline-variant rounded px-1.5 py-1 text-label-sm focus:border-primary focus:ring-0"><option selected>Steel</option><option>Cement</option><option>Pipes</option><option>Safety Material</option></select></td>
-                      <td class="py-1.5 px-1"><select aria-label="Type row 1" class="w-full bg-surface-container-lowest text-on-surface border border-outline-variant rounded px-1.5 py-1 text-label-sm focus:border-primary focus:ring-0"><option selected>TMT Steel</option><option>MS Plates</option></select></td>
-                      <td class="py-1.5 px-1"><input type="text" value="" aria-label="Specification row 1" class="w-full bg-surface-container-lowest text-on-surface border border-outline-variant rounded px-1.5 py-1 text-label-sm focus:border-primary focus:ring-0"></td>
+                      <td class="py-1.5 px-1"><select aria-label="Category row 1" onchange="refreshLineItemDropdowns()" class="w-full bg-surface-container-lowest text-on-surface border border-outline-variant rounded px-1.5 py-1 text-label-sm focus:border-primary focus:ring-0"><option selected>Steel</option><option>Cement</option><option>Pipes</option><option>Safety Material</option></select></td>
+                      <td class="py-1.5 px-1"><select aria-label="Type row 1" onchange="refreshLineItemDropdowns()" class="w-full bg-surface-container-lowest text-on-surface border border-outline-variant rounded px-1.5 py-1 text-label-sm focus:border-primary focus:ring-0"><option selected>TMT Steel</option><option>MS Plates</option></select></td>
+                      <td class="py-1.5 px-1"><select aria-label="Specification row 1" class="w-full bg-surface-container-lowest text-on-surface border border-outline-variant rounded px-1.5 py-1 text-label-sm focus:border-primary focus:ring-0"><option value="" selected>Choose Specification</option></select></td>
                       <td class="py-1.5 px-1"><input type="text" value="" aria-label="Qty row 1" class="w-full bg-surface-container-lowest text-on-surface border border-outline-variant rounded px-1.5 py-1 text-label-sm tabular-nums focus:border-primary focus:ring-0"></td>
                       <td class="py-1.5 px-1"><select aria-label="Unit row 1" class="w-full bg-surface-container-lowest text-on-surface border border-outline-variant rounded px-1 py-1 text-label-sm focus:border-primary focus:ring-0"><option selected>MT</option><option>Bags</option><option>Mtr</option><option>Nos</option></select></td>
                       <td class="py-1.5 pl-1 text-right"><button type="button" onclick="removeRow(this)" aria-label="Delete row 1" class="text-error p-0.5 rounded hover:bg-surface-container-high"><span class="material-symbols-outlined text-[14px]" aria-hidden="true">delete</span></button></td>
@@ -827,7 +827,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                 <span data-design-text-token="label-md">Submit</span>
               </button>
 
-              <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center bg-surface-container-low text-on-surface border border-outline-variant px-2.5 py-1.5 rounded font-title text-label-md hover:bg-surface-container transition-colors duration-state-change ease-state-change">
+              <button data-component-id="button-secondary" data-component-type="button" onclick="resetPrFormFresh()" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center bg-surface-container-low text-on-surface border border-outline-variant px-2.5 py-1.5 rounded font-title text-label-md hover:bg-surface-container transition-colors duration-state-change ease-state-change">
                 <span data-design-text-token="label-md">New</span>
               </button>
 
@@ -843,7 +843,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               </button>
             </div>
 
-            <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="reset" class="inline-flex items-center justify-center gap-1 bg-secondary-container text-on-secondary-container border border-outline-variant px-2.5 py-1.5 rounded font-title text-label-md hover:bg-surface-container transition-colors duration-state-change ease-state-change">
+            <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" onclick="resetPrFormFresh()" class="inline-flex items-center justify-center gap-1 bg-secondary-container text-on-secondary-container border border-outline-variant px-2.5 py-1.5 rounded font-title text-label-md hover:bg-surface-container transition-colors duration-state-change ease-state-change">
               <span class="material-symbols-outlined text-[13px] text-error" aria-hidden="true">cleaning_services</span>
               <span data-design-text-token="label-md">Clear</span>
             </button>
@@ -1060,7 +1060,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <div class="grid grid-cols-3 gap-gutter-sm">
             <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-gutter-xs">
               <span data-design-text-token="label-md" class="text-label-md text-on-surface">Quote Date</span>
-              <input type="text" placeholder="Choose date" class="w-full bg-surface-container-lowest text-on-surface border border-outline-variant rounded px-2 py-1.5 text-body-sm tabular-nums focus:border-primary focus:ring-0">
+              <input type="text" placeholder="DD-MM-YYYY" class="w-full bg-surface-container-lowest text-on-surface border border-outline-variant rounded px-2 py-1.5 text-body-sm tabular-nums focus:border-primary focus:ring-0">
             </label>
 
             <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
@@ -1887,7 +1887,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-gutter-xs">
             <span data-design-text-token="label-md" class="text-label-md text-on-surface">PO Date</span>
             <div class="relative flex items-center">
-              <input type="text" value="12-12-2026" class="w-full bg-surface-container-low text-on-surface border border-outline-variant rounded px-2 py-1.5 pr-6 text-body-sm tabular-nums focus:border-primary focus:ring-0">
+              <input type="text" placeholder="DD-MM-YYYY" class="w-full bg-surface-container-low text-on-surface border border-outline-variant rounded px-2 py-1.5 pr-6 text-body-sm tabular-nums focus:border-primary focus:ring-0">
               <span class="material-symbols-outlined text-[13px] text-on-surface-variant absolute right-1.5 pointer-events-none" aria-hidden="true">calendar_today</span>
             </div>
           </label>
@@ -1895,7 +1895,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-gutter-xs">
             <span data-design-text-token="label-md" class="text-label-md text-on-surface">Delivery By</span>
             <div class="relative flex items-center">
-              <input type="text" value="18-12-2026" class="w-full bg-surface-container-low text-on-surface border border-outline-variant rounded px-2 py-1.5 pr-6 text-body-sm tabular-nums focus:border-primary focus:ring-0">
+              <input type="text" placeholder="DD-MM-YYYY" class="w-full bg-surface-container-low text-on-surface border border-outline-variant rounded px-2 py-1.5 pr-6 text-body-sm tabular-nums focus:border-primary focus:ring-0">
               <span class="material-symbols-outlined text-[13px] text-on-surface-variant absolute right-1.5 pointer-events-none" aria-hidden="true">calendar_today</span>
             </div>
           </label>
@@ -2554,7 +2554,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
               <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
                 <span data-design-text-token="label-md" class="text-label-md text-on-surface">Invoice No. *</span>
-                <input id="inv-no" type="text" required  placeholder="e.g. TIT/INV/2026-412" oninput="refreshFormattedPdfName()" class="w-full bg-surface-container-lowest text-on-surface placeholder-on-surface-variant border border-outline-variant rounded px-2 py-1.5 font-mono text-mono-sm focus:border-primary focus:ring-0">
+                <input id="inv-no" type="text" required  placeholder="Enter invoice number" oninput="refreshFormattedPdfName()" class="w-full bg-surface-container-lowest text-on-surface placeholder-on-surface-variant border border-outline-variant rounded px-2 py-1.5 font-mono text-mono-sm focus:border-primary focus:ring-0">
               </label>
             </div>
 
@@ -2563,7 +2563,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-gutter-xs">
                 <span data-design-text-token="label-md" class="text-label-md text-on-surface">Invoice Date *</span>
                 <div class="relative flex items-center">
-                  <input id="inv-date" type="text" required placeholder="Choose date" oninput="refreshFormattedPdfName()" class="w-full bg-surface-container-lowest text-on-surface border border-outline-variant rounded px-2 py-1.5 pr-6 text-body-sm tabular-nums focus:border-primary focus:ring-0">
+                  <input id="inv-date" type="text" required placeholder="DD-MM-YYYY" oninput="refreshFormattedPdfName()" class="w-full bg-surface-container-lowest text-on-surface border border-outline-variant rounded px-2 py-1.5 pr-6 text-body-sm tabular-nums focus:border-primary focus:ring-0">
                   <span class="material-symbols-outlined text-[13px] text-on-surface-variant absolute right-1.5 pointer-events-none" aria-hidden="true">calendar_today</span>
                 </div>
               </label>
@@ -2571,7 +2571,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-gutter-xs">
                 <span data-design-text-token="label-md" class="text-label-md text-on-surface">Material Received Date *</span>
                 <div class="relative flex items-center">
-                  <input id="inv-recv-date" type="text" required value="15-12-2026" class="w-full bg-surface-container-lowest text-on-surface border border-outline-variant rounded px-2 py-1.5 pr-6 text-body-sm tabular-nums focus:border-primary focus:ring-0">
+                  <input id="inv-recv-date" type="text" required placeholder="DD-MM-YYYY" class="w-full bg-surface-container-lowest text-on-surface border border-outline-variant rounded px-2 py-1.5 pr-6 text-body-sm tabular-nums focus:border-primary focus:ring-0">
                   <span class="material-symbols-outlined text-[13px] text-on-surface-variant absolute right-1.5 pointer-events-none" aria-hidden="true">calendar_today</span>
                 </div>
               </label>
@@ -2911,7 +2911,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                 <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-gutter-xs">
                   <span data-design-text-token="label-md" class="text-label-md text-on-surface">Due Date</span>
                   <div class="relative flex items-center">
-                    <input id="pay-due-date" type="text" placeholder="Choose date" class="w-full bg-surface-container-lowest text-on-surface border border-outline-variant rounded px-2 py-1.5 pr-6 text-body-sm tabular-nums focus:border-primary focus:ring-0">
+                    <input id="pay-due-date" type="text" placeholder="DD-MM-YYYY" class="w-full bg-surface-container-lowest text-on-surface border border-outline-variant rounded px-2 py-1.5 pr-6 text-body-sm tabular-nums focus:border-primary focus:ring-0">
                     <span class="material-symbols-outlined text-[13px] text-on-surface-variant absolute right-1.5 pointer-events-none" aria-hidden="true">calendar_today</span>
                   </div>
                 </label>
@@ -3216,11 +3216,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             </label>
             <label class="flex flex-col gap-1">
               <span class="text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Date From</span>
-              <input id="rep-from-date" type="text" placeholder="Choose date" onchange="renderActiveReportPreview()" class="w-full bg-surface-container-lowest text-on-surface border border-outline-variant rounded px-2.5 py-1.5 text-body-sm tabular-nums focus:border-primary focus:ring-0">
+              <input id="rep-from-date" type="text" placeholder="DD-MM-YYYY" onchange="renderActiveReportPreview()" class="w-full bg-surface-container-lowest text-on-surface border border-outline-variant rounded px-2.5 py-1.5 text-body-sm tabular-nums focus:border-primary focus:ring-0">
             </label>
             <label class="flex flex-col gap-1">
               <span class="text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Date Through</span>
-              <input id="rep-to-date" type="text" placeholder="Choose date" onchange="renderActiveReportPreview()" class="w-full bg-surface-container-lowest text-on-surface border border-outline-variant rounded px-2.5 py-1.5 text-body-sm tabular-nums focus:border-primary focus:ring-0">
+              <input id="rep-to-date" type="text" placeholder="DD-MM-YYYY" onchange="renderActiveReportPreview()" class="w-full bg-surface-container-lowest text-on-surface border border-outline-variant rounded px-2.5 py-1.5 text-body-sm tabular-nums focus:border-primary focus:ring-0">
             </label>
             <button type="button" onclick="clearReportFilters()" class="inline-flex items-center justify-center gap-1.5 bg-secondary-container text-on-secondary-container border border-outline-variant px-3 py-1.5 rounded font-title text-label-md hover:bg-surface-container">
               <span class="material-symbols-outlined text-[15px]" aria-hidden="true">filter_alt_off</span>
@@ -3450,7 +3450,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               </label>
               <label class="flex flex-col gap-gutter-xs">
                 <span data-design-text-token="label-md" class="text-label-md text-on-surface">Location Name</span>
-                <input id="loc-name-input" type="text" placeholder="e.g. North Yard" class="w-full bg-surface-container-lowest text-on-surface placeholder-on-surface-variant border border-outline-variant rounded px-2 py-1.5 text-body-sm focus:border-primary focus:ring-0">
+                <input id="loc-name-input" type="text" placeholder="Enter location name" class="w-full bg-surface-container-lowest text-on-surface placeholder-on-surface-variant border border-outline-variant rounded px-2 py-1.5 text-body-sm focus:border-primary focus:ring-0">
               </label>
             </div>
             <label class="flex flex-col gap-gutter-xs">
@@ -3777,7 +3777,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-sm">
               <label class="flex flex-col gap-1">
                 <span class="text-label-md text-on-surface" data-design-text-token="label-md">Full Name *</span>
-                <input id="new-user-name" type="text" required placeholder="e.g. Karthik N." class="w-full bg-surface-container-lowest text-on-surface placeholder-on-surface-variant border border-outline-variant rounded px-2.5 py-1.5 text-body-sm focus:border-primary focus:ring-0">
+                <input id="new-user-name" type="text" required placeholder="Enter full name" class="w-full bg-surface-container-lowest text-on-surface placeholder-on-surface-variant border border-outline-variant rounded px-2.5 py-1.5 text-body-sm focus:border-primary focus:ring-0">
               </label>
               <label class="flex flex-col gap-1">
                 <span class="text-label-md text-on-surface" data-design-text-token="label-md">Role *</span>
@@ -3807,7 +3807,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               </label>
               <label class="flex flex-col gap-1">
                 <span class="text-label-md text-on-surface" data-design-text-token="label-md">Username *</span>
-                <input id="new-user-username" type="text" required placeholder="e.g. karthik.n" class="w-full bg-surface-container-lowest text-on-surface placeholder-on-surface-variant border border-outline-variant rounded px-2.5 py-1.5 font-mono text-mono-sm focus:border-primary focus:ring-0">
+                <input id="new-user-username" type="text" required placeholder="Enter username" class="w-full bg-surface-container-lowest text-on-surface placeholder-on-surface-variant border border-outline-variant rounded px-2.5 py-1.5 font-mono text-mono-sm focus:border-primary focus:ring-0">
               </label>
               <label class="flex flex-col gap-1">
                 <span class="text-label-md text-on-surface" data-design-text-token="label-md">Password *</span>
@@ -4316,7 +4316,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       <form id="portal-login-form" class="flex flex-col gap-gutter-sm" onsubmit="event.preventDefault(); handlePortalLogin();">
         <label class="flex flex-col gap-1">
           <span class="text-label-md text-on-surface" data-design-text-token="label-md">Username</span>
-          <input id="login-username" type="text" required placeholder="e.g. manju" class="w-full bg-surface-container-lowest text-on-surface placeholder-on-surface-variant border border-outline-variant rounded px-3 py-2 font-mono text-mono-sm focus:border-primary focus:ring-0">
+          <input id="login-username" type="text" required placeholder="Enter username" class="w-full bg-surface-container-lowest text-on-surface placeholder-on-surface-variant border border-outline-variant rounded px-3 py-2 font-mono text-mono-sm focus:border-primary focus:ring-0">
         </label>
         <label class="flex flex-col gap-1">
           <span class="text-label-md text-on-surface" data-design-text-token="label-md">Password</span>
@@ -4445,6 +4445,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     }
 
     function showPoEntryWorkspace() {
+      if (typeof resetPoEntryForm === 'function') resetPoEntryForm();
       const entry = document.getElementById('po-entry-workspace');
       const filterBar = document.getElementById('po-filter-bar');
       const showBtn = document.getElementById('btn-show-po-entry');
@@ -4664,6 +4665,18 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       }
       const cfg = prProjectSiteNumberingStore[key] || { prefix: `${key.toUpperCase()}/PR/`, nextNum: 1 };
       prProjectSiteNumberingStore[key] = cfg;
+      // Never reuse a number: derive the next from already-submitted PRs.
+      let maxExisting = 0;
+      document.querySelectorAll('#submitted-pr-tbody tr').forEach(tr => {
+        const tds = tr.querySelectorAll('td');
+        const existing = tds[1] ? tds[1].textContent.trim() : '';
+        const m = existing.match(/(\d+)\s*$/);
+        if (m && existing.toUpperCase().indexOf(cfg.prefix.toUpperCase()) === 0) {
+          const n = parseInt(m[1], 10);
+          if (!isNaN(n) && n > maxExisting) maxExisting = n;
+        }
+      });
+      if (maxExisting >= cfg.nextNum) cfg.nextNum = maxExisting + 1;
 
       const prNoInp = document.getElementById('pr-number-input');
       if (prNoInp) prNoInp.value = `${cfg.prefix}${String(cfg.nextNum).padStart(4, '0')}`;
@@ -4680,7 +4693,14 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     }
 
     function loadProjectPrNumbering() {
-      const key = document.getElementById('ml-proj-pr-select')?.value || 'lc36';
+      const key = document.getElementById('ml-proj-pr-select')?.value || '';
+      if (!key) {
+        const pfx0 = document.getElementById('proj-pr-custom-prefix');
+        const num0 = document.getElementById('proj-pr-start-num');
+        if (pfx0) pfx0.value = '';
+        if (num0) num0.value = '';
+        return;
+      }
       const cfg = prProjectSiteNumberingStore[key] || { prefix: `${key.toUpperCase()}/PR/`, nextNum: 1 };
       prProjectSiteNumberingStore[key] = cfg;
       const pfxInp = document.getElementById('proj-pr-custom-prefix');
@@ -4690,7 +4710,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     }
 
     function saveProjectPrNumbering() {
-      const key = document.getElementById('ml-proj-pr-select')?.value || 'lc36';
+      const key = document.getElementById('ml-proj-pr-select')?.value || '';
+      if (!key) {
+        const _m = document.getElementById('ml-proj-pr-saved-msg');
+        if (_m) { _m.textContent = 'Please choose a project first.'; _m.classList.remove('hidden'); setTimeout(() => _m.classList.add('hidden'), 2500); }
+        return;
+      }
       const prefix = document.getElementById('proj-pr-custom-prefix')?.value.trim() || `${key.toUpperCase()}/PR/`;
       const nextNum = Math.max(1, parseInt(document.getElementById('proj-pr-start-num')?.value || '1', 10) || 1);
       prProjectSiteNumberingStore[key] = { prefix, nextNum };
@@ -4819,6 +4844,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     }
     function onEnquiryPrChange() {
       if (typeof refreshEnquiryItemsFromPr === 'function') refreshEnquiryItemsFromPr();
+      if (typeof refreshLineItemDropdowns === 'function') refreshLineItemDropdowns();
       if (typeof refreshQuoteEntryRows === 'function') refreshQuoteEntryRows();
       if (typeof renderComparisonFromDrafts === 'function') renderComparisonFromDrafts();
     }
@@ -4843,12 +4869,16 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       }
       var opt = checked.closest('.comp-option');
       var vendor = opt ? (opt.dataset.vendor || '') : '';
-      if (vendor) {
-        var vn = document.getElementById('vendor-name');
-        if (vn) vn.textContent = vendor;
-      }
-      window.__poVendorApproved = true;
+      var quoteNo = opt ? (opt.dataset.quoteNo || '') : '';
+      var prSel = document.getElementById('enq-pr-select');
+      var prNo = prSel ? prSel.value : '';
+      var drafts = (typeof enqDraftsStore !== 'undefined') ? enqDraftsStore : [];
+      var draft = drafts.find(function (d) { return (quoteNo && d.quoteNo === quoteNo) || d.vendor === vendor; }) || null;
+      window.__poSelection = { vendor: vendor, prNo: prNo, draft: draft };
       switchModule('po');
+      if (typeof showPoEntryWorkspace === 'function') showPoEntryWorkspace();
+      window.__poVendorApproved = true;
+      if (typeof buildPoFromVendorSelection === 'function') buildPoFromVendorSelection();
     }
     function refreshProjectDropdowns() {
       var projects = getMasterProjects();
@@ -4915,33 +4945,46 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         if (typeof updateCounts === 'function') updateCounts();
         return;
       }
-      const groups = {};
+      const locGroups = [];
+      const byLoc = {};
       items.forEach(it => {
-        let cat = (it.cat || '').trim();
-        if (!cat || cat.toLowerCase().includes('select')) {
-          const t = (it.type || '').toLowerCase();
-          cat = t.includes('steel') || t.includes('plate') ? 'Steel' : t.includes('cement') ? 'Cement' : t.includes('pipe') ? 'Pipes' : 'Safety Material';
-        }
-        if (!groups[cat]) groups[cat] = [];
-        groups[cat].push(it);
+        const site = it.locSite || prNo;
+        if (!byLoc[site]) { byLoc[site] = { site: site, address: it.locAddress || '', items: [] }; locGroups.push(byLoc[site]); }
+        byLoc[site].items.push(it);
       });
-      wrap.innerHTML = Object.keys(groups).map(cat => {
-        const rows = groups[cat].map(it => {
-          const typeText = (it.type || it.cat || 'Material') + (it.spec && it.spec !== '—' ? ' · ' + it.spec : '');
-          const qtyText = (it.qty || '0') + ' ' + (it.unit || 'Nos');
-          return '<label class="flex items-center justify-between gap-2 py-1 cursor-pointer">' +
-            '<span class="inline-flex items-center gap-2">' +
-            '<input type="checkbox" class="item-check rounded bg-surface-container-lowest border-outline-variant text-primary-container focus:ring-0" onchange="updateCounts()">' +
-            '<span class="text-body-sm text-on-surface" data-design-text-token="body-sm">' + escRecHtml(typeText) + '</span></span>' +
-            '<span class="font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">' + escRecHtml(qtyText) + '</span></label>';
+      wrap.innerHTML = locGroups.map(g => {
+        const groups = {};
+        g.items.forEach(it => {
+          let cat = (it.cat || '').trim();
+          if (!cat || cat.toLowerCase().includes('select')) {
+            const t = (it.type || '').toLowerCase();
+            cat = t.includes('steel') || t.includes('plate') ? 'Steel' : t.includes('cement') ? 'Cement' : t.includes('pipe') ? 'Pipes' : 'Safety Material';
+          }
+          if (!groups[cat]) groups[cat] = [];
+          groups[cat].push(it);
+        });
+        const catHtml = Object.keys(groups).map(cat => {
+          const rows = groups[cat].map(it => {
+            const typeText = (it.type || it.cat || 'Material') + (it.spec && it.spec !== '—' ? ' · ' + it.spec : '');
+            const qtyText = (it.qty || '0') + ' ' + (it.unit || 'Nos');
+            return '<label class="flex items-center justify-between gap-2 py-1 cursor-pointer">' +
+              '<span class="inline-flex items-center gap-2">' +
+              '<input type="checkbox" class="item-check rounded bg-surface-container-lowest border-outline-variant text-primary-container focus:ring-0" onchange="updateCounts()">' +
+              '<span class="text-body-sm text-on-surface" data-design-text-token="body-sm">' + escRecHtml(typeText) + '</span></span>' +
+              '<span class="font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">' + escRecHtml(qtyText) + '</span></label>';
+          }).join('');
+          return '<div data-category="' + escRecHtml(cat) + '" class="category-group bg-surface-container-low border border-outline-variant rounded-lg p-gutter-md flex flex-col gap-gutter-sm">' +
+            '<div class="flex items-center justify-between border-b border-outline-variant pb-gutter-xs">' +
+            '<label class="inline-flex items-center gap-2 cursor-pointer">' +
+            '<input type="checkbox" onchange="toggleGroup(this, \'' + cat.replace(/'/g, String.fromCharCode(92, 39)) + '\')" class="rounded bg-surface-container-lowest border-outline-variant text-primary-container focus:ring-0">' +
+            '<span class="font-headline text-title-sm text-on-surface" data-design-text-token="title-sm">' + escRecHtml(cat) + '</span></label>' +
+            '<span class="text-label-sm text-on-surface-variant tabular-nums" data-design-text-token="label-sm">' + groups[cat].length + (groups[cat].length === 1 ? ' item' : ' items') + '</span></div>' +
+            '<div class="flex flex-col gap-gutter-xs">' + rows + '</div></div>';
         }).join('');
-        return '<div data-category="' + escRecHtml(cat) + '" class="category-group bg-surface-container-low border border-outline-variant rounded-lg p-gutter-md flex flex-col gap-gutter-sm">' +
-          '<div class="flex items-center justify-between border-b border-outline-variant pb-gutter-xs">' +
-          '<label class="inline-flex items-center gap-2 cursor-pointer">' +
-          '<input type="checkbox" onchange="toggleGroup(this, \'' + cat.replace(/'/g, "\\'") + '\')" class="rounded bg-surface-container-lowest border-outline-variant text-primary-container focus:ring-0">' +
-          '<span class="font-headline text-title-sm text-on-surface" data-design-text-token="title-sm">' + escRecHtml(cat) + '</span></label>' +
-          '<span class="text-label-sm text-on-surface-variant tabular-nums" data-design-text-token="label-sm">' + groups[cat].length + (groups[cat].length === 1 ? ' item' : ' items') + '</span></div>' +
-          '<div class="flex flex-col gap-gutter-xs">' + rows + '</div></div>';
+        return '<div class="col-span-full flex flex-col gap-gutter-sm" data-enq-location="' + escRecHtml(g.site) + '" data-enq-address="' + escRecHtml(g.address) + '">' +
+          '<h3 class="font-headline text-title-sm text-on-surface">' + escRecHtml(g.site) + '</h3>' +
+          (g.address ? '<p class="text-label-sm text-on-surface-variant">' + escRecHtml(g.address) + '</p>' : '') +
+          '<div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-sm">' + catHtml + '</div></div>';
       }).join('');
       if (typeof updateCounts === 'function') updateCounts();
       if (typeof refreshQuoteEntryRows === 'function') refreshQuoteEntryRows();
@@ -4953,7 +4996,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       const prNo = prSel ? prSel.value : '';
       if (prNo && prNo === _lastQuotePrNo && wrap.children.length) return;
       _lastQuotePrNo = prNo;
-      const items = getPrItemsForEnquiry(prNo);
+      const items = getMergedPrItems(prNo);
       if (!items.length) { wrap.innerHTML = ''; return; }
       wrap.innerHTML = items.map(it => {
         const name = (it.type || it.cat || 'Material') + (it.spec && it.spec !== '—' ? ' · ' + it.spec : '');
@@ -4993,7 +5036,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       const drafts = (typeof enqDraftsStore !== 'undefined') ? enqDraftsStore : [];
       const prSel = document.getElementById('enq-pr-select');
       const prNo = (prSel && prSel.value) || (drafts[0] ? (drafts[0].prRef || '') : '');
-      const items = getPrItemsForEnquiry(prNo);
+      const items = getMergedPrItems(prNo);
       const setMetric = (id, txt) => { const el = document.getElementById(id); if (el) el.textContent = txt; };
       const seq = (typeof window.__portalEnqCount === 'number' ? window.__portalEnqCount : 0) + 1;
       const enqPrefix = ((typeof receiptSettingsStore !== 'undefined' && receiptSettingsStore.enq && receiptSettingsStore.enq.prefix) || 'ENQ/');
@@ -5034,7 +5077,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           const tot = amt * (1 + q.gst / 100);
           if (tot < itemLowestTotal) itemLowestTotal = tot;
           const isL1 = q.rate === minRates[idx];
-          return '<label class="comp-option cursor-pointer ' + (isL1 ? 'border-2 border-primary' : 'border border-outline-variant') + ' bg-surface-container rounded p-gutter-sm flex flex-col gap-1 transition-colors" data-item="' + (idx + 1) + '" data-vendor="' + escRecHtml(d.vendor || 'Vendor') + '" data-total="' + Math.round(tot) + '" data-l1="' + (isL1 ? 'true' : 'false') + '">' +
+          return '<label class="comp-option cursor-pointer ' + (isL1 ? 'border-2 border-primary' : 'border border-outline-variant') + ' bg-surface-container rounded p-gutter-sm flex flex-col gap-1 transition-colors" data-item="' + (idx + 1) + '" data-vendor="' + escRecHtml(d.vendor || 'Vendor') + '" data-quote-no="' + escRecHtml(d.quoteNo || '') + '" data-total="' + Math.round(tot) + '" data-l1="' + (isL1 ? 'true' : 'false') + '">' +
             '<div class="flex items-center justify-between gap-1"><span class="inline-flex items-center gap-1.5">' +
             '<input type="radio" name="comp-item-' + (idx + 1) + '"' + (isL1 ? ' checked' : '') + ' onchange="selectVendorForItem(this)" class="text-primary-container focus:ring-0">' +
             '<span class="text-label-sm text-on-surface font-title" data-design-text-token="label-sm">' + escRecHtml(d.vendor || 'Vendor') + '</span></span>' +
@@ -5079,7 +5122,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       const prSel = document.getElementById('enq-pr-select');
       const prNo = prSel ? prSel.value : '';
       const drafts = (typeof enqDraftsStore !== 'undefined') ? enqDraftsStore : [];
-      const items = getPrItemsForEnquiry(prNo);
+      const items = getMergedPrItems(prNo);
       const inr = (n) => (typeof fmtInrNum === 'function' ? fmtInrNum(n) : ('₹' + Math.round(n).toLocaleString('en-IN')));
       const enqPrefix = ((typeof receiptSettingsStore !== 'undefined' && receiptSettingsStore.enq && receiptSettingsStore.enq.prefix) || 'ENQ/');
       const seq = (typeof window.__portalEnqCount === 'number' ? window.__portalEnqCount : 0) + 1;
@@ -5247,6 +5290,185 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       }
     }
 
+    function getMergedPrItems(prNo) {
+      const raw = getPrItemsForEnquiry(prNo);
+      const out = [];
+      const seen = {};
+      raw.forEach(it => {
+        const k = (it.type || it.cat || '') + '|' + (it.spec || '') + '|' + (it.unit || 'Nos');
+        if (seen[k]) {
+          seen[k].qty = String((parseFloat(seen[k].qty) || 0) + (parseFloat(it.qty) || 0));
+        } else {
+          const c = Object.assign({}, it);
+          seen[k] = c;
+          out.push(c);
+        }
+      });
+      return out;
+    }
+    function getMaterialsMaster() {
+      return Array.from(document.querySelectorAll('#materials-catalog-list .mat-item')).map(function (el) {
+        return {
+          cat: (el.dataset.cat || '').trim(), type: (el.dataset.type || '').trim(),
+          spec: (el.dataset.spec || '').trim(),
+          units: (el.dataset.units || 'Nos').split(',').map(function (x) { return x.trim(); }).filter(Boolean)
+        };
+      }).filter(function (m) { return m.cat || m.type; });
+    }
+    function refreshLineItemDropdowns() {
+      const mats = getMaterialsMaster();
+      document.querySelectorAll('#pr-form tbody tr').forEach(tr => {
+        const catSel = tr.querySelector('td:nth-child(2) select');
+        const typeSel = tr.querySelector('td:nth-child(3) select');
+        const specSel = tr.querySelector('td:nth-child(4) select');
+        const unitSel = tr.querySelector('td:nth-child(6) select');
+        if (!catSel || !typeSel || !specSel || !unitSel) return;
+        const curCat = catSel.value, curType = typeSel.value, curSpec = specSel.value, curUnit = unitSel.value;
+        const cats = Array.from(new Set(mats.map(m => m.cat).filter(Boolean)));
+        rebuildSelectOptions(catSel, cats.map(c => ({ value: c, text: c })), 'Choose Category');
+        if (curCat && cats.includes(curCat)) catSel.value = curCat;
+        else if (cats.length) catSel.value = cats[0];
+        const types = Array.from(new Set(mats.filter(m => !catSel.value || m.cat === catSel.value).map(m => m.type).filter(Boolean)));
+        rebuildSelectOptions(typeSel, types.map(t => ({ value: t, text: t })), 'Choose Type');
+        if (curType && types.includes(curType)) typeSel.value = curType;
+        else if (types.length) typeSel.value = types[0];
+        const specs = Array.from(new Set(mats.filter(m => (!catSel.value || m.cat === catSel.value) && (!typeSel.value || m.type === typeSel.value)).map(m => m.spec).filter(Boolean)));
+        rebuildSelectOptions(specSel, specs.map(x => ({ value: x, text: x })), 'Choose Specification');
+        if (curSpec && specs.includes(curSpec)) specSel.value = curSpec;
+        else if (specs.length) specSel.value = specs[0];
+        const units = Array.from(new Set(mats.filter(m => (!catSel.value || m.cat === catSel.value) && (!typeSel.value || m.type === typeSel.value)).flatMap(m => m.units)));
+        rebuildSelectOptions(unitSel, units.map(u => ({ value: u, text: u })), 'Choose Unit');
+        if (curUnit && units.includes(curUnit)) unitSel.value = curUnit;
+        else if (units.length) unitSel.value = units[0];
+      });
+    }
+    function resetPrFormFresh() {
+      const form = document.getElementById('pr-form');
+      if (!form) return;
+      const container = document.getElementById('pr-locations-section');
+      if (container) {
+        Array.from(container.querySelectorAll('.pr-location-card')).slice(1).forEach(c => c.remove());
+      }
+      form.reset();
+      Array.from(form.querySelectorAll('input[type="text"]')).forEach(inp => { inp.value = ''; });
+      const prNoInp = document.getElementById('pr-number-input');
+      if (prNoInp) prNoInp.value = '';
+      const projSel = document.getElementById('pr-project-select');
+      if (projSel) projSel.value = '';
+      const firstBody = document.querySelector('#line-items-body');
+      if (firstBody) {
+        const tpl = firstBody.querySelector('tr');
+        const html = tpl ? tpl.innerHTML : '';
+        firstBody.innerHTML = html ? '<tr>' + html + '</tr>' : '';
+        firstBody.querySelectorAll('input').forEach(i => { i.value = ''; });
+        if (typeof renumberRows === 'function') renumberRows(firstBody);
+      }
+      document.querySelectorAll('#pr-form .pr-location-card').forEach(card => {
+        const sel = card.querySelector('select');
+        if (sel) sel.value = '';
+        const ta = card.querySelector('textarea');
+        if (ta) ta.value = '';
+        const cInput = card.querySelector('input[type="text"]');
+        if (cInput) cInput.value = '';
+      });
+      const editInput = document.getElementById('pr-editing-draft-id');
+      if (editInput) editInput.value = '';
+      if (typeof refreshPrSiteDropdowns === 'function') refreshPrSiteDropdowns();
+      if (typeof refreshLineItemDropdowns === 'function') refreshLineItemDropdowns();
+    }
+    function resetPoEntryForm() {
+      window.__poVendorApproved = false;
+      const setText = (id, t) => { const el = document.getElementById(id); if (el) el.textContent = t; };
+      setText('vendor-name', '—');
+      setText('vendor-meta', '—');
+      setText('vendor-quote-ref', '—');
+      setText('vendor-categories', '—');
+      setText('po-items-count', '0 items');
+      setText('po-freight', '₹0');
+      const itemsBody = document.getElementById('po-items-body');
+      if (itemsBody) itemsBody.innerHTML = '<tr><td colspan="5" class="py-3 px-1 text-center text-label-sm text-on-surface-variant">No items yet. Select a vendor in Enquiry &amp; Quotes to generate PO items.</td></tr>';
+      const locList = document.getElementById('po-locations-list');
+      if (locList) locList.innerHTML = '<p class="text-label-sm text-on-surface-variant">Delivery locations will appear here after vendor selection.</p>';
+      const locCount = document.getElementById('po-loc-count');
+      if (locCount) locCount.textContent = '0 projects';
+      ['po-advance-payment', 'po-pdc-cheque', 'po-pdc-value'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.value = '';
+      });
+      const terms = document.getElementById('po-gen-payment-terms');
+      if (terms) terms.selectedIndex = 0;
+      const ws = document.getElementById('po-entry-workspace');
+      if (ws) ws.querySelectorAll('section input[type="text"]').forEach(inp => { inp.value = ''; });
+      currentFreight = 0;
+      if (typeof updatePoNumberInput === 'function') updatePoNumberInput();
+      if (typeof recalcPoTotals === 'function') recalcPoTotals();
+    }
+    function buildPoFromVendorSelection() {
+      const sel = window.__poSelection;
+      if (!sel || !sel.vendor) return;
+      const inr = (n) => (typeof fmtInrNum === 'function' ? fmtInrNum(n) : ('₹' + Math.round(n).toLocaleString('en-IN')));
+      const vn = document.getElementById('vendor-name');
+      if (vn) vn.textContent = sel.vendor;
+      const vCard = Array.from(document.querySelectorAll('#vendors-saved-list .vendor-item')).find(el => (el.dataset.name || '') === sel.vendor);
+      const vMeta = document.getElementById('vendor-meta');
+      if (vMeta) vMeta.textContent = vCard ? [vCard.dataset.city, vCard.dataset.phone, vCard.dataset.gstin ? 'GSTIN: ' + vCard.dataset.gstin : ''].filter(Boolean).join(' · ') : '—';
+      const vQuote = document.getElementById('vendor-quote-ref');
+      if (vQuote) vQuote.textContent = sel.draft && sel.draft.quoteNo ? 'Quote: ' + sel.draft.quoteNo : '—';
+      const items = getMergedPrItems(sel.prNo);
+      const rawItems = getPrItemsForEnquiry(sel.prNo);
+      const cats = Array.from(new Set(items.map(i => i.cat).filter(Boolean)));
+      const vCats = document.getElementById('vendor-categories');
+      if (vCats) vCats.textContent = 'Supplier' + (cats.length ? ' · ' + cats.join(' & ') : '');
+      const cnt = document.getElementById('po-items-count');
+      if (cnt) cnt.textContent = items.length + (items.length === 1 ? ' item' : ' items');
+      const freight = sel.draft ? (parseFloat(String((sel.draft.values || [])[3] || '').replace(/[^0-9.\-]/g, '')) || 0) : 0;
+      currentFreight = freight;
+      const fEl = document.getElementById('po-freight');
+      if (fEl) fEl.textContent = inr(freight);
+      const tbody = document.getElementById('po-items-body');
+      if (tbody) {
+        tbody.innerHTML = items.map((it, idx) => {
+          const q = sel.draft ? _draftQuoteForItem(sel.draft, idx) : { qty: parseFloat(it.qty) || 0, rate: 0, gst: 18 };
+          const cumQty = parseFloat(it.qty) || 0;
+          const base = cumQty * q.rate;
+          const name = (it.type || it.cat || 'Material') + (it.spec && it.spec !== '—' ? ' · ' + it.spec : '');
+          return '<tr>' +
+            '<td class="py-1.5 pr-1 text-body-sm text-on-surface"><span data-design-text-token="body-sm">' + escRecHtml(name) + '</span><span class="block text-label-sm text-on-surface-variant" data-design-text-token="label-sm">' + escRecHtml(it.cat || '') + '</span></td>' +
+            '<td class="py-1.5 px-1 text-body-sm text-on-surface-variant text-right tabular-nums"><span data-design-text-token="body-sm">' + escRecHtml(cumQty + ' ' + (it.unit || 'Nos')) + '</span></td>' +
+            '<td class="py-1.5 px-1 text-right"><input type="number" value="' + q.rate + '" min="0" aria-label="Rate row ' + (idx + 1) + '" oninput="recalcFromLocations()" class="po-rate-input w-20 bg-surface-container-lowest text-on-surface border border-outline-variant rounded px-1.5 py-0.5 text-label-sm text-right tabular-nums focus:border-primary focus:ring-0"></td>' +
+            '<td class="py-1.5 px-1 text-right"><input type="number" value="' + q.gst + '" min="0" max="28" aria-label="GST % row ' + (idx + 1) + '" oninput="recalcPoTotals()" class="po-gst-input w-14 bg-surface-container-lowest text-on-surface border border-outline-variant rounded px-1.5 py-0.5 text-label-sm text-right tabular-nums focus:border-primary focus:ring-0" data-base="' + base + '"></td>' +
+            '<td class="py-1.5 pl-1 text-body-sm text-on-surface text-right tabular-nums"><span data-design-text-token="body-sm">' + inr(base) + '</span></td></tr>';
+        }).join('') || '<tr><td colspan="5" class="py-3 px-1 text-center text-label-sm text-on-surface-variant">No items for the selected PR.</td></tr>';
+      }
+      const locList = document.getElementById('po-locations-list');
+      if (locList) {
+        const groups = [];
+        const byLoc = {};
+        rawItems.forEach(it => {
+          const site = it.locSite || sel.prNo || 'Site';
+          if (!byLoc[site]) { byLoc[site] = { site: site, address: it.locAddress || '', contact: it.locContact || '', items: [] }; groups.push(byLoc[site]); }
+          byLoc[site].items.push(it);
+        });
+        locList.innerHTML = groups.map((g, gi) => {
+          const inputs = items.map((it, idx) => {
+            const raw = g.items.filter(x => (x.type || x.cat) === (it.type || it.cat) && (x.spec || '') === (it.spec || '') && (x.unit || 'Nos') === (it.unit || 'Nos'));
+            const q = raw.reduce((sum, x) => sum + (parseFloat(x.qty) || 0), 0);
+            return '<label class="flex flex-col gap-0.5"><span class="text-label-sm text-on-surface-variant" data-design-text-token="label-sm">' + escRecHtml((it.type || it.cat || 'Item') + ' (' + (it.unit || 'Nos') + ')') + '</span>' +
+              '<input type="number" value="' + q + '" min="0" data-item-idx="' + idx + '" oninput="recalcFromLocations()" class="loc-qty-input w-full bg-surface-container-lowest text-on-surface border border-outline-variant rounded px-1.5 py-1 text-label-sm tabular-nums focus:border-primary focus:ring-0"></label>';
+          }).join('');
+          return '<div class="bg-surface-container border border-outline-variant rounded p-gutter-sm flex flex-col gap-gutter-sm">' +
+            '<div class="flex items-center justify-between gap-2"><span class="text-title-sm text-on-surface" data-design-text-token="title-sm">' + (gi + 1) + '. ' + escRecHtml(g.site) + '</span>' +
+            (g.contact ? '<span class="text-label-sm text-on-surface-variant tabular-nums">' + escRecHtml(g.contact) + '</span>' : '') + '</div>' +
+            (g.address ? '<span class="text-label-sm text-on-surface-variant">' + escRecHtml(g.address) + '</span>' : '') +
+            '<div class="grid grid-cols-3 gap-gutter-xs">' + inputs + '</div></div>';
+        }).join('') || '<p class="text-label-sm text-on-surface-variant">No locations in the selected PR.</p>';
+        const locCount = document.getElementById('po-loc-count');
+        if (locCount) locCount.textContent = groups.length + (groups.length === 1 ? ' project' : ' projects');
+      }
+      if (typeof recalcFromLocations === 'function') recalcFromLocations();
+      else if (typeof recalcPoTotals === 'function') recalcPoTotals();
+    }
+
     function renumberRows(tbody) {
       const target = tbody || document.getElementById('line-items-body');
       if (!target) return;
@@ -5271,14 +5493,15 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       const tr = document.createElement('tr');
       tr.innerHTML = `
         <td class="py-1.5 pr-1 text-body-sm tabular-nums text-on-surface"><span data-design-text-token="body-sm">${nextNum}</span></td>
-        <td class="py-1.5 px-1"><select aria-label="Category row ${nextNum}" class="w-full bg-surface-container-lowest text-on-surface-variant border border-outline-variant rounded px-1.5 py-1 text-label-sm focus:border-primary focus:ring-0"><option selected>Select category</option><option>Steel</option><option>Cement</option><option>Pipes</option><option>Safety Material</option></select></td>
-        <td class="py-1.5 px-1"><select aria-label="Type row ${nextNum}" class="w-full bg-surface-container-lowest text-on-surface-variant border border-outline-variant rounded px-1.5 py-1 text-label-sm focus:border-primary focus:ring-0"><option selected>Select category</option><option>TMT Steel</option><option>OPC Cement</option><option>HDPE Pipe</option><option>Safety Helmet</option></select></td>
-        <td class="py-1.5 px-1"><input type="text" placeholder="Specification" aria-label="Specification row ${nextNum}" class="w-full bg-surface-container-lowest text-on-surface placeholder-on-surface-variant border border-outline-variant rounded px-1.5 py-1 text-label-sm focus:border-primary focus:ring-0"></td>
-        <td class="py-1.5 px-1"><input type="text" value="0" aria-label="Qty row ${nextNum}" class="w-full bg-surface-container-lowest text-on-surface-variant border border-outline-variant rounded px-1.5 py-1 text-label-sm tabular-nums focus:border-primary focus:ring-0"></td>
-        <td class="py-1.5 px-1"><select aria-label="Unit row ${nextNum}" class="w-full bg-surface-container-lowest text-on-surface border border-outline-variant rounded px-1 py-1 text-label-sm focus:border-primary focus:ring-0"><option selected>Nos</option><option>MT</option><option>Bags</option><option>Mtr</option></select></td>
+        <td class="py-1.5 px-1"><select aria-label="Category row ${nextNum}" onchange="refreshLineItemDropdowns()" class="w-full bg-surface-container-lowest text-on-surface-variant border border-outline-variant rounded px-1.5 py-1 text-label-sm focus:border-primary focus:ring-0"><option value="" selected>Choose Category</option></select></td>
+        <td class="py-1.5 px-1"><select aria-label="Type row ${nextNum}" onchange="refreshLineItemDropdowns()" class="w-full bg-surface-container-lowest text-on-surface-variant border border-outline-variant rounded px-1.5 py-1 text-label-sm focus:border-primary focus:ring-0"><option value="" selected>Choose Type</option></select></td>
+        <td class="py-1.5 px-1"><select aria-label="Specification row ${nextNum}" class="w-full bg-surface-container-lowest text-on-surface placeholder-on-surface-variant border border-outline-variant rounded px-1.5 py-1 text-label-sm focus:border-primary focus:ring-0"><option value="" selected>Choose Specification</option></select></td>
+        <td class="py-1.5 px-1"><input type="text" placeholder="0" aria-label="Qty row ${nextNum}" class="w-full bg-surface-container-lowest text-on-surface-variant border border-outline-variant rounded px-1.5 py-1 text-label-sm tabular-nums focus:border-primary focus:ring-0"></td>
+        <td class="py-1.5 px-1"><select aria-label="Unit row ${nextNum}" class="w-full bg-surface-container-lowest text-on-surface border border-outline-variant rounded px-1 py-1 text-label-sm focus:border-primary focus:ring-0"><option value="" selected>Choose Unit</option></select></td>
         <td class="py-1.5 pl-1 text-right"><button type="button" onclick="removeRow(this)" aria-label="Delete row ${nextNum}" class="text-error p-0.5 rounded hover:bg-surface-container-high"><span class="material-symbols-outlined text-[14px]" aria-hidden="true">delete</span></button></td>
       `;
       tbody.appendChild(tr);
+      if (typeof refreshLineItemDropdowns === 'function') refreshLineItemDropdowns();
     }
 
     function addPrLocation() {
@@ -5331,9 +5554,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <tbody class="divide-y divide-outline-variant">
               <tr>
                 <td class="py-1.5 pr-1 text-body-sm tabular-nums text-on-surface"><span>1</span></td>
-                <td class="py-1.5 px-1"><select aria-label="Category row 1" class="w-full bg-surface-container-lowest text-on-surface border border-outline-variant rounded px-1.5 py-1 text-label-sm focus:border-primary focus:ring-0"><option selected>Cement</option><option>Steel</option><option>Pipes</option><option>Safety Material</option></select></td>
-                <td class="py-1.5 px-1"><select aria-label="Type row 1" class="w-full bg-surface-container-lowest text-on-surface border border-outline-variant rounded px-1.5 py-1 text-label-sm focus:border-primary focus:ring-0"><option selected>OPC Cement</option><option>TMT Steel</option><option>HDPE Pipe</option></select></td>
-                <td class="py-1.5 px-1"><input type="text" value="53 Grade" aria-label="Specification row 1" class="w-full bg-surface-container-lowest text-on-surface border border-outline-variant rounded px-1.5 py-1 text-label-sm focus:border-primary focus:ring-0"></td>
+                <td class="py-1.5 px-1"><select aria-label="Category row 1" onchange="refreshLineItemDropdowns()" class="w-full bg-surface-container-lowest text-on-surface border border-outline-variant rounded px-1.5 py-1 text-label-sm focus:border-primary focus:ring-0"><option selected>Cement</option><option>Steel</option><option>Pipes</option><option>Safety Material</option></select></td>
+                <td class="py-1.5 px-1"><select aria-label="Type row 1" onchange="refreshLineItemDropdowns()" class="w-full bg-surface-container-lowest text-on-surface border border-outline-variant rounded px-1.5 py-1 text-label-sm focus:border-primary focus:ring-0"><option selected>OPC Cement</option><option>TMT Steel</option><option>HDPE Pipe</option></select></td>
+                <td class="py-1.5 px-1"><select aria-label="Specification row 1" class="w-full bg-surface-container-lowest text-on-surface border border-outline-variant rounded px-1.5 py-1 text-label-sm focus:border-primary focus:ring-0"><option value="" selected>Choose Specification</option></select></td>
                 <td class="py-1.5 px-1"><input type="text" value="250" aria-label="Qty row 1" class="w-full bg-surface-container-lowest text-on-surface border border-outline-variant rounded px-1.5 py-1 text-label-sm tabular-nums focus:border-primary focus:ring-0"></td>
                 <td class="py-1.5 px-1"><select aria-label="Unit row 1" class="w-full bg-surface-container-lowest text-on-surface border border-outline-variant rounded px-1 py-1 text-label-sm focus:border-primary focus:ring-0"><option selected>Bags</option><option>MT</option><option>Mtr</option><option>Nos</option></select></td>
                 <td class="py-1.5 pl-1 text-right"><button type="button" onclick="removeRow(this)" aria-label="Delete row 1" class="text-error p-0.5 rounded hover:bg-surface-container-high"><span class="material-symbols-outlined text-[14px]" aria-hidden="true">delete</span></button></td>
@@ -5379,13 +5602,21 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       const projectVal = projectSel ? projectSel.value : '';
       const projectText = projectSel && projectSel.selectedIndex >= 0 ? projectSel.options[projectSel.selectedIndex].text : '';
       const contact = (textInputs[0]?.value || '').trim();
-      const rows = Array.from(form.querySelectorAll('tbody tr')).map(tr => ({
-        cat: tr.querySelector('td:nth-child(2) select')?.value || '',
-        type: tr.querySelector('td:nth-child(3) select')?.value || '',
-        spec: tr.querySelector('td:nth-child(4) input')?.value || '',
-        qty: tr.querySelector('td:nth-child(5) input')?.value || '0',
-        unit: tr.querySelector('td:nth-child(6) select')?.value || 'Nos'
-      }));
+      const rows = Array.from(form.querySelectorAll('tbody tr')).map(tr => {
+        const card = tr.closest('.pr-location-card');
+        const siteSel = card ? card.querySelector('select') : null;
+        const locSite = siteSel && siteSel.selectedIndex >= 0 ? siteSel.options[siteSel.selectedIndex].textContent.trim() : '';
+        const locAddress = card ? (card.querySelector('textarea')?.value.trim() || '') : '';
+        const locContact = card ? (card.querySelector('input[type="text"]')?.value.trim() || '') : '';
+        return {
+          cat: tr.querySelector('td:nth-child(2) select')?.value || '',
+          type: tr.querySelector('td:nth-child(3) select')?.value || '',
+          spec: tr.querySelector('td:nth-child(4) select')?.value || tr.querySelector('td:nth-child(4) input')?.value || '',
+          qty: tr.querySelector('td:nth-child(5) input')?.value || '0',
+          unit: tr.querySelector('td:nth-child(6) select')?.value || 'Nos',
+          locSite, locAddress, locContact
+        };
+      });
       const cats = new Set();
       rows.forEach(r => { if (r.cat && r.cat !== 'Select category') cats.add(r.cat); });
       return {
@@ -5491,6 +5722,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           const templateRow = tbody.querySelector('tr');
           const rowHtml = templateRow ? templateRow.innerHTML : '';
           tbody.innerHTML = draft.rows.map(() => '<tr>' + rowHtml + '</tr>').join('');
+          if (typeof refreshLineItemDropdowns === 'function') refreshLineItemDropdowns();
           draft.rows.forEach((r, i) => {
             const tr = tbody.children[i];
             if (!tr) return;
@@ -5504,9 +5736,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             };
             setSel(sels[0], r.cat);
             setSel(sels[1], r.type);
-            setSel(sels[2], r.unit);
-            if (inps[0]) inps[0].value = r.spec || '';
-            if (inps[1]) inps[1].value = r.qty || '';
+            setSel(sels[2], r.spec);
+            setSel(sels[3], r.unit);
+            if (inps[0]) inps[0].value = r.qty || '';
           });
           if (typeof renumberRows === 'function') renumberRows(tbody);
         }
@@ -5586,6 +5818,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
       document.getElementById('draft-status').innerHTML = `<span data-design-text-token="label-sm">PR ${prNo} submitted and added to Submitted Site Requirements. Next PR No: ${document.getElementById('pr-number-input')?.value || ''}.</span>`;
       if (typeof updateDashboardKpis === 'function') updateDashboardKpis();
+      if (typeof resetPrFormFresh === 'function') resetPrFormFresh();
     }
 
     function filterSubmittedPrs(statusOverride) {
@@ -6013,8 +6246,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       const poNo = document.getElementById('po-number')?.value.trim() || `K/PO/DRAFT-${poDraftSeq}`;
       const ws = document.getElementById('po-entry-workspace');
       const metaInputs = ws ? ws.querySelectorAll('section input[type="text"]') : [];
-      const poDate = metaInputs[1]?.value.trim() || '12-12-2026';
-      const deliveryBy = metaInputs[2]?.value.trim() || '18-12-2026';
+      const poDate = metaInputs[1]?.value.trim() || '';
+      const deliveryBy = metaInputs[2]?.value.trim() || '';
       const vendor = document.getElementById('vendor-name')?.textContent.trim() || 'Tirupati Infra Traders';
       const grandTotal = document.getElementById('po-grand-total')?.textContent.trim() || '₹12,86,280';
       const advPay = document.getElementById('po-advance-payment')?.value || '';
@@ -6456,6 +6689,41 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       const msg = document.getElementById('grn-submit-msg');
       msg.textContent = `Invoice ${invNo} submitted for accounts approval.`;
       msg.classList.remove('hidden');
+      // Show the new invoice in the Received list immediately (in production
+      // mode the Sheets render replaces this with the server record).
+      try {
+        const _tb = document.getElementById('received-inv-tbody');
+        if (_tb) {
+          const _poRef = document.getElementById('grn-po')?.value || '';
+          const _vendorLbl = (document.getElementById('grn-vendor-label')?.textContent || '').replace(/^Vendor:\s*/, '').trim();
+          const _totalTxt = document.getElementById('inv-amt')?.value || '';
+          let _qc = 'Pass';
+          document.querySelectorAll('#grn-cat-totals-body .cat-qc-badge').forEach(b => { if (/^-\s*[\d.]+\s*QC/.test(b.textContent.trim())) _qc = 'QC Hold'; });
+          const _pdfName = (typeof selectedInvPdfRenamedFile !== 'undefined' && selectedInvPdfRenamedFile) ? selectedInvPdfRenamedFile.name : ((typeof selectedInvPdfRawFile !== 'undefined' && selectedInvPdfRawFile) ? selectedInvPdfRawFile.name : '');
+          const _nextIdx = _tb.querySelectorAll('tr').length + 1;
+          const _grnNo = 'GRN/' + String(_nextIdx).padStart(4, '0');
+          const _recvDate = document.getElementById('inv-date')?.value.trim() || '';
+          const _qcBadge = _qc === 'Pass'
+            ? '<span class="inline-block text-label-sm bg-primary-container text-on-primary-container px-2 py-0.5 rounded" data-design-text-token="label-sm">Pass</span>'
+            : '<span class="inline-block text-label-sm bg-surface-container border border-outline-variant text-error px-2 py-0.5 rounded" data-design-text-token="label-sm">QC Hold</span>';
+          const _tr = document.createElement('tr');
+          _tr.dataset.status = _qc; _tr.dataset.vendor = _vendorLbl; _tr.dataset.po = _poRef; _tr.dataset.date = _recvDate;
+          _tr.className = 'border-b border-outline-variant hover:bg-surface-container/60';
+          _tr.innerHTML =
+            '<td class="border-r border-outline-variant bg-surface-container px-2 py-2 font-mono text-label-sm text-on-surface-variant text-center tabular-nums"><span data-design-text-token="label-sm">' + _nextIdx + '</span></td>' +
+            '<td class="border-r border-outline-variant px-3 py-2 font-mono text-mono-sm text-on-surface-variant whitespace-nowrap"><span data-design-text-token="mono-sm">' + escRecHtml(_grnNo) + '</span></td>' +
+            '<td class="border-r border-outline-variant px-3 py-2 font-mono text-mono-sm text-primary whitespace-nowrap"><span data-design-text-token="mono-sm">' + escRecHtml(invNo) + '</span></td>' +
+            '<td class="border-r border-outline-variant px-3 py-2 text-body-sm text-on-surface tabular-nums whitespace-nowrap"><span data-design-text-token="body-sm">' + escRecHtml(_recvDate) + '</span></td>' +
+            '<td class="border-r border-outline-variant px-3 py-2 font-mono text-mono-sm text-on-surface-variant whitespace-nowrap"><span data-design-text-token="mono-sm">' + escRecHtml(_poRef) + '</span></td>' +
+            '<td class="border-r border-outline-variant px-3 py-2 text-body-sm text-on-surface whitespace-nowrap"><span data-design-text-token="body-sm">' + escRecHtml(_vendorLbl) + '</span></td>' +
+            '<td class="border-r border-outline-variant px-3 py-2 font-mono text-mono-sm text-on-surface text-right tabular-nums whitespace-nowrap"><span data-design-text-token="mono-sm">' + escRecHtml(_totalTxt) + '</span></td>' +
+            '<td class="border-r border-outline-variant px-3 py-2 whitespace-nowrap">' + _qcBadge + '</td>' +
+            '<td class="px-3 py-2 font-mono text-label-sm ' + (_pdfName ? 'text-primary' : 'text-on-surface-variant') + ' whitespace-nowrap"><span data-design-text-token="label-sm">' + escRecHtml(_pdfName || 'Pending PDF') + '</span></td>';
+          _tb.appendChild(_tr);
+          if (typeof filterReceivedInvs === 'function') filterReceivedInvs();
+          if (typeof refreshPaymentInvoiceDropdown === 'function') refreshPaymentInvoiceDropdown();
+        }
+      } catch (e) {}
     }
 
     function recalcInvoiceTotal() {
@@ -8202,8 +8470,15 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       let sNo = 1;
 
       const blocksHtml = locGroups.map(loc => {
-        const rowsHtml = loc.items.length
-          ? loc.items.map(it => {
+        const mergedItems = [];
+        const _seenMerge = {};
+        (loc.items || []).forEach(it => {
+          const _k = (it.type || it.cat || '') + '|' + (it.spec || '') + '|' + (it.unit || 'Nos');
+          if (_seenMerge[_k]) { _seenMerge[_k].qty = (Number(_seenMerge[_k].qty) || 0) + (Number(it.qty) || 0); }
+          else { const _c = Object.assign({}, it); _seenMerge[_k] = _c; mergedItems.push(_c); }
+        });
+        const rowsHtml = mergedItems.length
+          ? mergedItems.map(it => {
               const catKey = `${it.cat || it.type || 'Material'}__${it.unit || 'Nos'}`;
               catTotals[catKey] = {
                 cat: it.cat || it.type || 'Material',
@@ -8289,7 +8564,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       const projName = prText.split('·')[1]?.trim() || 'LC-36, (Yerpedu)';
       applyReceiptHeaderSettings('enq-rec', cfg, 'REQUEST FOR QUOTATION', projName);
       const dueInput = panel?.querySelector('input[value*="202"], input[placeholder*="dd-mm"]');
-      const dueDate = dueInput?.value?.trim() || '15-12-2026';
+      const dueDate = dueInput?.value?.trim() || '—';
 
       const prefix = (cfg.prefix || 'ENQ/').trim();
       const enqSeq = (typeof window.__portalEnqCount === 'number' ? window.__portalEnqCount : 0) + 1;
@@ -8316,7 +8591,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       }
 
       // Collect checked items from #panel-enq WITHOUT any vendor names (user sends same enquiry to multiple vendors)
-      const locItems = [];
+      const locGroups = [];
+      const _byLoc = {};
       panel?.querySelectorAll('.item-check:checked').forEach(chk => {
         const label = chk.closest('label');
         const spans = label ? Array.from(label.querySelectorAll('span')) : [];
@@ -8333,17 +8609,17 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             : type.toLowerCase().includes('cement') ? 'Cement'
             : type.toLowerCase().includes('pipe') ? 'Pipes'
             : 'Safety Materials');
-        locItems.push({ cat, type, spec, qty, unit });
+        const locWrap = label ? label.closest('[data-enq-location]') : null;
+        const siteName = locWrap ? (locWrap.dataset.enqLocation || '') : (projName + ' — Main Site');
+        const address = locWrap ? (locWrap.dataset.enqAddress || '') : (cfg.address || (projName + ' Site delivery address'));
+        const _gkey = siteName + '|' + address;
+        if (!_byLoc[_gkey]) { _byLoc[_gkey] = { siteName: siteName, address: address || '—', items: [] }; locGroups.push(_byLoc[_gkey]); }
+        _byLoc[_gkey].items.push({ cat, type, spec, qty, unit });
       });
 
       const body = document.getElementById('enq-rec-body');
       if (body) {
-        const locGroups = [{
-          siteName: `${projName} — Main Site`,
-          address: cfg.address || `${projName} Site delivery address`,
-          items: locItems
-        }];
-        body.innerHTML = buildClassicLocationReceiptHtml(locGroups);
+        body.innerHTML = locGroups.length ? buildClassicLocationReceiptHtml(locGroups) : '<p class="text-label-sm opacity-70 text-center py-2">No items selected.</p>';
       }
     }
 
@@ -8354,8 +8630,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       const poWs = document.getElementById('po-entry-workspace');
       const poNo = document.getElementById('po-number')?.value.trim() || 'K/PO/0001';
       const dateInputs = poWs ? poWs.querySelectorAll('section input[type="text"]') : [];
-      const poDate = dateInputs[1]?.value.trim() || '12-12-2026';
-      const deliveryBy = dateInputs[2]?.value.trim() || '18-12-2026';
+      const poDate = dateInputs[1]?.value.trim() || '—';
+      const deliveryBy = dateInputs[2]?.value.trim() || '—';
 
       const vendorName = document.getElementById('vendor-name')?.textContent.trim() || 'Tirupati Infra Traders';
       const vendorMeta = document.getElementById('vendor-meta')?.textContent.trim() || '';
@@ -8575,8 +8851,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         const inputs = form ? Array.from(form.querySelectorAll('input[type="text"]')) : [];
         const contact = inputs[0]?.value.trim() || '—';
         const prNo = document.getElementById('pr-number-input')?.value.trim() || inputs[1]?.value.trim() || `${cfg.prefix || 'PR/'}0001`;
-        const prDate = inputs[2]?.value.trim() || '11-12-2026';
-        const neededBy = inputs[3]?.value.trim() || '18-12-2026';
+        const prDate = inputs[2]?.value.trim() || '—';
+        const neededBy = inputs[3]?.value.trim() || '—';
         const project = form?.querySelector('#pr-project-select')?.selectedOptions?.[0]?.textContent?.trim() || 'LC-36, (Yerpedu)';
         applyReceiptHeaderSettings('dyn-rec', cfg, fallbackTitles[secKey] || 'RECEIPT', project);
 
@@ -8607,13 +8883,13 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           const items = [];
           card.querySelectorAll('tbody tr').forEach(tr => {
             const selects = tr.querySelectorAll('select');
-            const rowInputs = tr.querySelectorAll('input');
-            if (selects.length >= 3 && rowInputs.length >= 2) {
+            const qtyInput = tr.querySelector('td:nth-child(5) input');
+            if (selects.length >= 4 && qtyInput) {
               const cat = selects[0]?.selectedOptions?.[0]?.textContent?.trim() || '';
               const type = selects[1]?.selectedOptions?.[0]?.textContent?.trim() || '';
-              const spec = rowInputs[0]?.value?.trim() || '—';
-              const qty = parseFloat(rowInputs[1]?.value || '0') || 0;
-              const unit = selects[2]?.selectedOptions?.[0]?.textContent?.trim() || 'Nos';
+              const spec = selects[2]?.selectedOptions?.[0]?.textContent?.trim() || '—';
+              const qty = parseFloat(qtyInput.value || '0') || 0;
+              const unit = selects[3]?.selectedOptions?.[0]?.textContent?.trim() || 'Nos';
               if (qty > 0 && cat && !cat.toLowerCase().includes('select')) {
                 items.push({ cat, type: type || cat, spec, qty, unit });
               }
@@ -8632,8 +8908,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         const locName = document.getElementById('grn-loc')?.selectedOptions?.[0]?.textContent?.trim() || 'LC-36 — Main Site';
         const siteContact = document.getElementById('grn-site-contact')?.textContent.trim() || '';
         const invNo = document.getElementById('inv-no')?.value.trim() || 'TIT/INV/2026-412';
-        const invDate = document.getElementById('inv-date')?.value.trim() || '14-12-2026';
-        const recvDate = document.getElementById('inv-recv-date')?.value.trim() || '15-12-2026';
+        const invDate = document.getElementById('inv-date')?.value.trim() || '—';
+        const recvDate = document.getElementById('inv-recv-date')?.value.trim() || '—';
         const dcNo = document.getElementById('inv-dc')?.value.trim() || '—';
         const wbNo = document.getElementById('inv-wb')?.value.trim() || '—';
         const ewayNo = document.getElementById('inv-eway')?.value.trim() || '—';
@@ -8714,7 +8990,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         const pdcNo = document.getElementById('pay-pdc-no')?.value.trim() || '—';
         const pdcVal = parseFloat(document.getElementById('pay-pdc-val')?.value || '0') || 0;
         const balance = document.getElementById('pay-balance')?.value.trim() || fmtInrNum(invTotal - adv - credit - debit - pdcVal);
-        const dueDate = document.getElementById('pay-due-date')?.value.trim() || '13-01-2027';
+        const dueDate = document.getElementById('pay-due-date')?.value.trim() || '—';
         const status = document.getElementById('pay-status')?.value || 'Partial / PDC Issued';
 
         const paySeq = (typeof window.__portalPayCount === 'number' ? window.__portalPayCount : 0) + 1;
@@ -8992,12 +9268,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       switchModule('pay');
       const statusSel = document.getElementById('pay-status-filter');
       if (statusSel) statusSel.value = 'all';
-      if (typeof filterPayments === 'function') filterPayments();
-      document.querySelectorAll('#pay-ledger-tbody tr').forEach(tr => {
+      if (typeof filterPaymentLedger === 'function') filterPaymentLedger();
+      document.querySelectorAll('#payment-ledger-tbody tr').forEach(tr => {
         const st = tr.dataset.status || '';
         tr.classList.toggle('hidden', st === 'Paid');
       });
-      const tableEl = document.getElementById('pay-ledger-table') || document.getElementById('pay-ledger-tbody');
+      const tableEl = document.getElementById('payment-ledger-table') || document.getElementById('payment-ledger-tbody');
       if (tableEl) tableEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
 
@@ -9202,73 +9478,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     // MODULE 6: REPORTS & EXPORTS
     // =========================================================================
     let activeReportKey = 'pr';
-    const reportDatasets = {
-      pr: {
-        title: 'Site Requirement (PR) Register',
-        cols: ['PR No.', 'Date', 'Project', 'Contact', 'Categories', 'Items', 'Status'],
-        rows: [
-          { proj: 'LC-36', vendor: 'all', cells: ['K/PR/0001', '11-12-2026', 'LC-36 (Yerpedu) — Main Site', 'Ramesh Kumar', 'Steel, Cement, Pipes, Safety', '8', 'Enquiry Sent'] },
-          { proj: 'LC-36', vendor: 'all', cells: ['K/PR/0002', '09-12-2026', 'LC-36 (Yerpedu) — North Yard', 'Suresh Babu', 'Steel, Cement', '5', 'PO Issued'] },
-          { proj: 'LC-37', vendor: 'all', cells: ['K/PR/0003', '08-12-2026', 'LC-37 (Tirupati)', 'Karthik N.', 'Pipes, Safety', '4', 'Open'] }
-        ]
-      },
-      enq: {
-        title: 'Enquiry & Quote Comparison Report',
-        cols: ['Enquiry Ref', 'PR Ref', 'Project', 'Quotes Recv.', 'L1 Vendor', 'L1 Value', 'Status'],
-        rows: [
-          { proj: 'LC-36', vendor: 'Tirupati Infra Traders', cells: ['K/ENQ/0014', 'K/PR/0001', 'LC-36 (Yerpedu)', '3', 'Tirupati Infra Traders', '₹12,86,280', 'MD Approved'] },
-          { proj: 'LC-36', vendor: 'Balaji Steel & Cement', cells: ['K/ENQ/0013', 'K/PR/0002', 'LC-36 (Yerpedu)', '3', 'Balaji Steel & Cement', '₹6,45,000', 'PO Issued'] },
-          { proj: 'LC-37', vendor: 'Sri Sai Pipes & Fittings', cells: ['K/ENQ/0012', 'K/PR/0003', 'LC-37 (Tirupati)', '2', 'Sri Sai Pipes & Fittings', '₹2,35,500', 'Pending MD'] }
-        ]
-      },
-      po: {
-        title: 'Purchase Order (PO) Register',
-        cols: ['PO No.', 'PO Date', 'Vendor', 'Project', 'Sub Total', 'GST', 'Grand Total', 'Status'],
-        rows: [
-          { proj: 'LC-36', vendor: 'Tirupati Infra Traders', cells: ['K/PO/0001', '12-12-2026', 'Tirupati Infra Traders', 'LC-36 (Yerpedu)', '₹10,50,000', '₹2,16,280', '₹12,86,280', 'Pending Delivery'] },
-          { proj: 'LC-36', vendor: 'Balaji Steel & Cement', cells: ['K/PO/0002', '10-12-2026', 'Balaji Steel & Cement', 'LC-36 (Yerpedu)', '₹5,46,610', '₹98,390', '₹6,45,000', 'Delivered'] },
-          { proj: 'LC-37', vendor: 'Sri Sai Pipes & Fittings', cells: ['K/PO/0004', '06-12-2026', 'Sri Sai Pipes & Fittings', 'LC-37 (Tirupati)', '₹1,99,576', '₹35,924', '₹2,35,500', 'Pending Delivery'] }
-        ]
-      },
-      grn: {
-        title: 'GRN & QC / Short-Supply Report',
-        cols: ['Invoice / GRN', 'PO Ref', 'Vendor', 'Category', 'PO Qty', 'Received', 'QC Variance'],
-        rows: [
-          { proj: 'LC-36', vendor: 'Tirupati Infra Traders', cells: ['TIT/INV/2026-412', 'K/PO/0001', 'Tirupati Infra Traders', 'Steel', '9 MT', '8.5 MT', '-0.5 MT (-5.5% QC)'] },
-          { proj: 'LC-36', vendor: 'Tirupati Infra Traders', cells: ['TIT/INV/2026-412', 'K/PO/0001', 'Tirupati Infra Traders', 'Cement', '300 Bags', '300 Bags', 'Pass'] },
-          { proj: 'LC-36', vendor: 'Balaji Steel & Cement', cells: ['BSC/INV/2026-108', 'K/PO/0002', 'Balaji Steel & Cement', 'Steel', '12 MT', '12 MT', 'Pass'] }
-        ]
-      },
-      gst: {
-        title: 'Vendor Spend & GST Summary',
-        cols: ['Vendor', 'GSTIN', 'PO Count', 'Taxable Value', 'GST 18%', 'GST 28%', 'Total Invoiced'],
-        rows: [
-          { proj: 'LC-36', vendor: 'Tirupati Infra Traders', cells: ['Tirupati Infra Traders', '37AABCT8812K1Z9', '2', '₹10,50,000', '₹1,04,400', '₹1,11,880', '₹12,66,280'] },
-          { proj: 'LC-36', vendor: 'Balaji Steel & Cement', cells: ['Balaji Steel & Cement', '37AABCB4419M1Z2', '2', '₹5,46,610', '₹98,390', '₹0', '₹6,45,000'] },
-          { proj: 'LC-37', vendor: 'Sri Sai Pipes & Fittings', cells: ['Sri Sai Pipes & Fittings', '37AABCS7721P1Z4', '1', '₹1,99,576', '₹35,924', '₹0', '₹2,35,500'] },
-          { proj: 'LC-37', vendor: 'Deccan Safety Supplies', cells: ['Deccan Safety Supplies', '37AABCD9910L1Z8', '1', '₹1,69,492', '₹30,508', '₹0', '₹2,00,000'] }
-        ]
-      },
-      pay: {
-        title: 'Invoice Payment & Aging Report',
-        cols: ['Invoice No.', 'Vendor', 'Invoice Total', 'Advances', 'CN / DN', 'Net Payable', 'Aging', 'Status'],
-        rows: [
-          { proj: 'LC-36', vendor: 'Tirupati Infra Traders', cells: ['TIT/INV/2026-412', 'Tirupati Infra Traders', '₹7,62,400', '₹2,00,000', 'DN ₹34,810', '₹2,27,590', '30 Days Remaining', 'Partial / PDC Issued'] },
-          { proj: 'LC-36', vendor: 'Balaji Steel & Cement', cells: ['BSC/INV/2026-108', 'Balaji Steel & Cement', '₹5,17,750', '₹1,00,000', '₹0', '₹4,17,750', '16–30 Days Due', 'On Hold — QC'] },
-          { proj: 'LC-37', vendor: 'Deccan Safety Supplies', cells: ['DSS/INV/2026-119', 'Deccan Safety Supplies', '₹2,00,000', '₹0', '₹0', '₹2,00,000', 'Overdue >30d', 'Overdue'] }
-        ]
-      },
-      pdc: {
-        title: 'PDC Maturity & Cheque Clearance Report',
-        cols: ['PDC Cheque No.', 'Due Date', 'Vendor', 'PO / Invoice Ref', 'PDC Value', 'Status'],
-        rows: [
-          { proj: 'LC-36', vendor: 'Tirupati Infra Traders', cells: ['CHQ-448921', '13-01-2027', 'Tirupati Infra Traders', 'K/PO/0001 · TIT/INV/2026-412', '₹3,00,000', 'Issued'] },
-          { proj: 'LC-36', vendor: 'Balaji Steel & Cement', cells: ['CHQ-448955', '25-01-2027', 'Balaji Steel & Cement', 'K/PO/0002 · BSC/INV/2026-108', '₹4,00,000', 'Issued'] },
-          { proj: 'LC-37', vendor: 'Sri Sai Pipes & Fittings', cells: ['CHQ-448990', '30-01-2027', 'Sri Sai Pipes & Fittings', 'K/PO/0004 · SSP/INV/2026-088', '₹1,17,750', 'On Hold'] },
-          { proj: 'LC-36', vendor: 'Tirupati Infra Traders', cells: ['CHQ-448810', '05-12-2026', 'Tirupati Infra Traders', 'K/PO/0001 · TIT/INV/2026-390', '₹4,50,000', 'Cleared'] }
-        ]
-      }
-    };
 
     function selectReportType(key) {
       activeReportKey = key;
