@@ -4,6 +4,7 @@
   <title>Krishi Infratech | Procurement Portal</title>
   <link rel="icon" type="image/svg+xml" href="./favicon.svg">
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
   <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
 globalThis.tailwind = globalThis.tailwind || {};
 globalThis.tailwind.config = {
@@ -1017,115 +1018,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <span id="selected-items-count" class="text-label-sm text-primary tabular-nums" data-design-text-token="label-sm">0 selected</span>
           </div>
 
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-sm">
+          <div id="enq-items-groups" class="grid grid-cols-1 md:grid-cols-2 gap-gutter-sm">
             <!-- Steel Category -->
-            <div data-category="Steel" class="category-group bg-surface-container-low border border-outline-variant rounded-lg p-gutter-md flex flex-col gap-gutter-sm">
-              <div class="flex items-center justify-between border-b border-outline-variant pb-gutter-xs">
-                <label class="inline-flex items-center gap-2 cursor-pointer">
-                  <input type="checkbox" checked onchange="toggleGroup(this, &#39;Steel&#39;)" class="rounded bg-surface-container-lowest border-outline-variant text-primary-container focus:ring-0">
-                  <span class="font-headline text-title-sm text-on-surface" data-design-text-token="title-sm">Steel</span>
-                </label>
-                <span class="text-label-sm text-on-surface-variant tabular-nums" data-design-text-token="label-sm">4 items</span>
-              </div>
-              <div class="flex flex-col gap-gutter-xs">
-                <label class="flex items-center justify-between gap-2 py-1 cursor-pointer">
-                  <span class="inline-flex items-center gap-2">
-                    <input type="checkbox" class="item-check rounded bg-surface-container-lowest border-outline-variant text-primary-container focus:ring-0" onchange="updateCounts()">
-                    <span class="text-body-sm text-on-surface" data-design-text-token="body-sm">TMT Steel · 8 mm</span>
-                  </span>
-                  <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">5 MT</span>
-                </label>
-                <label class="flex items-center justify-between gap-2 py-1 cursor-pointer">
-                  <span class="inline-flex items-center gap-2">
-                    <input type="checkbox" class="item-check rounded bg-surface-container-lowest border-outline-variant text-primary-container focus:ring-0" onchange="updateCounts()">
-                    <span class="text-body-sm text-on-surface" data-design-text-token="body-sm">TMT Steel · 12 mm</span>
-                  </span>
-                  <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">10 MT</span>
-                </label>
-                <label class="flex items-center justify-between gap-2 py-1 cursor-pointer">
-                  <span class="inline-flex items-center gap-2">
-                    <input type="checkbox" class="item-check rounded bg-surface-container-lowest border-outline-variant text-primary-container focus:ring-0" onchange="updateCounts()">
-                    <span class="text-body-sm text-on-surface" data-design-text-token="body-sm">TMT Steel · 16 mm</span>
-                  </span>
-                  <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">15 MT</span>
-                </label>
-                <label class="flex items-center justify-between gap-2 py-1 cursor-pointer">
-                  <span class="inline-flex items-center gap-2">
-                    <input type="checkbox" class="item-check rounded bg-surface-container-lowest border-outline-variant text-primary-container focus:ring-0" onchange="updateCounts()">
-                    <span class="text-body-sm text-on-surface" data-design-text-token="body-sm">MS Plates</span>
-                  </span>
-                  <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">8 MT</span>
-                </label>
-              </div>
+            <p class="text-label-sm text-on-surface-variant col-span-full">Choose a PR first — its items will appear here for enquiry.</p>
             </div>
-
-            <!-- Cement Category -->
-            <div data-category="Cement" class="category-group bg-surface-container-low border border-outline-variant rounded-lg p-gutter-md flex flex-col gap-gutter-sm">
-              <div class="flex items-center justify-between border-b border-outline-variant pb-gutter-xs">
-                <label class="inline-flex items-center gap-2 cursor-pointer">
-                  <input type="checkbox" onchange="toggleGroup(this, &#39;Cement&#39;)" class="rounded bg-surface-container-lowest border-outline-variant text-primary-container focus:ring-0">
-                  <span class="font-headline text-title-sm text-on-surface" data-design-text-token="title-sm">Cement</span>
-                </label>
-                <span class="text-label-sm text-on-surface-variant tabular-nums" data-design-text-token="label-sm">2 items</span>
-              </div>
-              <div class="flex flex-col gap-gutter-xs">
-                <label class="flex items-center justify-between gap-2 py-1 cursor-pointer">
-                  <span class="inline-flex items-center gap-2">
-                    <input type="checkbox" class="item-check rounded bg-surface-container-lowest border-outline-variant text-primary-container focus:ring-0" onchange="updateCounts()">
-                    <span class="text-body-sm text-on-surface" data-design-text-token="body-sm">OPC Cement · 53 Grade</span>
-                  </span>
-                  <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">500 Bags</span>
-                </label>
-                <label class="flex items-center justify-between gap-2 py-1 cursor-pointer">
-                  <span class="inline-flex items-center gap-2">
-                    <input type="checkbox" class="item-check rounded bg-surface-container-lowest border-outline-variant text-primary-container focus:ring-0" onchange="updateCounts()">
-                    <span class="text-body-sm text-on-surface" data-design-text-token="body-sm">PPC Cement</span>
-                  </span>
-                  <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">200 Bags</span>
-                </label>
-              </div>
-            </div>
-
-            <!-- Pipes Category -->
-            <div data-category="Pipes" class="category-group bg-surface-container-low border border-outline-variant rounded-lg p-gutter-md flex flex-col gap-gutter-sm">
-              <div class="flex items-center justify-between border-b border-outline-variant pb-gutter-xs">
-                <label class="inline-flex items-center gap-2 cursor-pointer">
-                  <input type="checkbox" onchange="toggleGroup(this, &#39;Pipes&#39;)" class="rounded bg-surface-container-lowest border-outline-variant text-primary-container focus:ring-0">
-                  <span class="font-headline text-title-sm text-on-surface" data-design-text-token="title-sm">Pipes</span>
-                </label>
-                <span class="text-label-sm text-on-surface-variant tabular-nums" data-design-text-token="label-sm">1 item</span>
-              </div>
-              <div class="flex flex-col gap-gutter-xs">
-                <label class="flex items-center justify-between gap-2 py-1 cursor-pointer">
-                  <span class="inline-flex items-center gap-2">
-                    <input type="checkbox" class="item-check rounded bg-surface-container-lowest border-outline-variant text-primary-container focus:ring-0" onchange="updateCounts()">
-                    <span class="text-body-sm text-on-surface" data-design-text-token="body-sm">HDPE Pipe</span>
-                  </span>
-                  <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">250 Mtr</span>
-                </label>
-              </div>
-            </div>
-
-            <!-- Safety Material Category -->
-            <div data-category="Safety Material" class="category-group bg-surface-container-low border border-outline-variant rounded-lg p-gutter-md flex flex-col gap-gutter-sm">
-              <div class="flex items-center justify-between border-b border-outline-variant pb-gutter-xs">
-                <label class="inline-flex items-center gap-2 cursor-pointer">
-                  <input type="checkbox" onchange="toggleGroup(this, &#39;Safety Material&#39;)" class="rounded bg-surface-container-lowest border-outline-variant text-primary-container focus:ring-0">
-                  <span class="font-headline text-title-sm text-on-surface" data-design-text-token="title-sm">Safety Material</span>
-                </label>
-                <span class="text-label-sm text-on-surface-variant tabular-nums" data-design-text-token="label-sm">1 item</span>
-              </div>
-              <div class="flex flex-col gap-gutter-xs">
-                <label class="flex items-center justify-between gap-2 py-1 cursor-pointer">
-                  <span class="inline-flex items-center gap-2">
-                    <input type="checkbox" class="item-check rounded bg-surface-container-lowest border-outline-variant text-primary-container focus:ring-0" onchange="updateCounts()">
-                    <span class="text-body-sm text-on-surface" data-design-text-token="body-sm">Safety Helmet</span>
-                  </span>
-                  <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">50 Nos</span>
-                </label>
-              </div>
-            </div>
-          </div>
 
           <div class="flex flex-col gap-gutter-xs pt-gutter-xs">
             <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" onclick="sendEnquiry()" class="w-full inline-flex items-center justify-center gap-1.5 bg-primary-container text-on-primary-container px-3 py-2 rounded font-title text-title-sm hover:opacity-90 transition-opacity duration-state-change ease-state-change">
@@ -1144,46 +1040,42 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <h2 class="font-headline text-title-md text-on-surface">
               <span data-design-text-token="title-md">2. Enter Received Quotation</span>
             </h2>
-            <span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">ENQ/0001</span>
+            <span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm" id="enq-quote-ref">—</span>
           </div>
 
           <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-sm">
             <label data-component-id="select-native" data-component-type="select" data-component-variant="native" class="flex flex-col gap-gutter-xs">
               <span data-design-text-token="label-md" class="text-label-md text-on-surface">Vendor (from Master Lists)</span>
               <select id="enq-vendor-select" class="w-full bg-surface-container-lowest text-on-surface border border-outline-variant rounded px-2 py-1.5 text-body-sm focus:border-primary focus:ring-0">
-                <option selected>Sri Sai Steel &amp; Alloys</option>
-                <option>Tirupati Infra Traders</option>
-                <option>Kaveri Cement Distributors</option>
-                <option>Balaji Pipes &amp; Fittings</option>
-                <option>Deccan Safety Supplies</option>
+                <option value="" selected>Choose Vendor</option>
               </select>
             </label>
 
             <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
               <span data-design-text-token="label-md" class="text-label-md text-on-surface">Vendor Quote No.</span>
-              <input type="text" value="SSSA/Q/2026-84" class="w-full bg-surface-container-lowest text-on-surface border border-outline-variant rounded px-2 py-1.5 font-mono text-mono-sm focus:border-primary focus:ring-0">
+              <input type="text" placeholder="Enter quote no." class="w-full bg-surface-container-lowest text-on-surface border border-outline-variant rounded px-2 py-1.5 font-mono text-mono-sm focus:border-primary focus:ring-0">
             </label>
           </div>
 
           <div class="grid grid-cols-3 gap-gutter-sm">
             <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-gutter-xs">
               <span data-design-text-token="label-md" class="text-label-md text-on-surface">Quote Date</span>
-              <input type="text" value="12-12-2026" class="w-full bg-surface-container-lowest text-on-surface border border-outline-variant rounded px-2 py-1.5 text-body-sm tabular-nums focus:border-primary focus:ring-0">
+              <input type="text" placeholder="Choose date" class="w-full bg-surface-container-lowest text-on-surface border border-outline-variant rounded px-2 py-1.5 text-body-sm tabular-nums focus:border-primary focus:ring-0">
             </label>
 
             <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
               <span data-design-text-token="label-md" class="text-label-md text-on-surface">Lead Time</span>
-              <input type="text" value="3 Days" class="w-full bg-surface-container-lowest text-on-surface border border-outline-variant rounded px-2 py-1.5 text-body-sm focus:border-primary focus:ring-0">
+              <input type="text" placeholder="e.g. 3 Days" class="w-full bg-surface-container-lowest text-on-surface border border-outline-variant rounded px-2 py-1.5 text-body-sm focus:border-primary focus:ring-0">
             </label>
 
             <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
               <span data-design-text-token="label-md" class="text-label-md text-on-surface">Freight (₹)</span>
-              <input type="text" value="4,500" class="w-full bg-surface-container-lowest text-on-surface border border-outline-variant rounded px-2 py-1.5 text-body-sm tabular-nums focus:border-primary focus:ring-0">
+              <input type="text" placeholder="0" class="w-full bg-surface-container-lowest text-on-surface border border-outline-variant rounded px-2 py-1.5 text-body-sm tabular-nums focus:border-primary focus:ring-0">
             </label>
           </div>
 
           <!-- Manual Line Item Quote Entry -->
-          <div class="flex flex-col gap-gutter-sm pt-gutter-xs">
+          <div id="enq-quote-items" class="flex flex-col gap-gutter-sm pt-gutter-xs">
             <div class="bg-surface-container border border-outline-variant rounded p-gutter-sm flex flex-col gap-gutter-xs">
               <div class="flex items-center justify-between">
                 <span class="text-title-sm text-on-surface" data-design-text-token="title-sm">TMT Steel · 8 mm</span>
@@ -1299,10 +1191,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <h2 class="font-headline text-title-md text-on-surface">
                 <span data-design-text-token="title-md">Quotation Comparison</span>
               </h2>
-              <span class="font-mono text-mono-sm text-on-surface-variant bg-surface-container-low border border-outline-variant rounded px-2 py-0.5" data-design-text-token="mono-sm">ENQ/0001</span>
+              <span class="font-mono text-mono-sm text-on-surface-variant bg-surface-container-low border border-outline-variant rounded px-2 py-0.5" data-design-text-token="mono-sm" id="enq-comp-ref">—</span>
             </div>
             <p class="text-body-sm text-on-surface-variant text-pretty">
-              <span data-design-text-token="body-sm">Compare enquired quantities and specs against manual vendor quotations for K/PR/0001.</span>
+              <span id="enq-comp-pr-text" data-design-text-token="body-sm">Choose a PR to compare quotations for it.</span>
             </p>
           </div>
 
@@ -1310,15 +1202,15 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <section class="grid grid-cols-3 gap-gutter-sm">
           <div class="bg-surface-container-low border border-outline-variant rounded-lg p-gutter-sm flex flex-col gap-0.5">
             <span class="text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Enquired</span>
-            <span class="font-headline text-title-md text-on-surface tabular-nums" data-design-text-token="title-md">4 Items</span>
+            <span id="enq-metric-items" class="font-headline text-title-md text-on-surface tabular-nums" data-design-text-token="title-md">0 Items</span>
           </div>
           <div class="bg-surface-container-low border border-outline-variant rounded-lg p-gutter-sm flex flex-col gap-0.5">
             <span class="text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Quotes In</span>
-            <span class="font-headline text-title-md text-on-surface tabular-nums" data-design-text-token="title-md">2 Vendors</span>
+            <span id="enq-metric-vendors" class="font-headline text-title-md text-on-surface tabular-nums" data-design-text-token="title-md">0 Vendors</span>
           </div>
           <div class="bg-surface-container-low border border-outline-variant rounded-lg p-gutter-sm flex flex-col gap-0.5">
             <span class="text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Lowest Total</span>
-            <span class="font-headline text-title-md text-primary tabular-nums" data-design-text-token="title-md">₹22.58L</span>
+            <span id="enq-metric-lowest" class="font-headline text-title-md text-primary tabular-nums" data-design-text-token="title-md">₹0</span>
           </div>
         </section>
 
@@ -1343,176 +1235,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         </div>
 
         <!-- Item-by-Item Enquired vs Quoted Comparison (Click to Choose Vendor) -->
-        <section class="grid grid-cols-1 md:grid-cols-2 gap-gutter-sm">
-          <!-- Item 1 -->
-          <article data-category="Steel" data-item-id="1" class="comp-card bg-surface-container-low border border-outline-variant rounded-lg p-gutter-md flex flex-col gap-gutter-sm">
-            <div class="flex items-start justify-between gap-2 border-b border-outline-variant pb-gutter-xs">
-              <div class="flex flex-col">
-                <span class="text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Steel</span>
-                <h2 class="font-headline text-title-sm text-on-surface" data-design-text-token="title-sm">TMT Steel · 8 mm</h2>
-              </div>
-              <div class="text-right">
-                <span class="text-label-sm text-on-surface-variant block" data-design-text-token="label-sm">Enquired Qty</span>
-                <span class="font-mono text-mono-sm text-on-surface tabular-nums" data-design-text-token="mono-sm">5 MT</span>
-              </div>
-            </div>
-
-            <div class="grid grid-cols-2 gap-gutter-sm">
-              <label class="comp-option cursor-pointer bg-surface-container border-2 border-primary rounded p-gutter-sm flex flex-col gap-1 transition-colors" data-item="1" data-vendor="Sri Sai Steel &amp; Alloys" data-total="345150" data-l1="true">
-                <div class="flex items-center justify-between gap-1">
-                  <span class="inline-flex items-center gap-1.5">
-                    <input type="radio" name="comp-item-1" checked onchange="selectVendorForItem(this)" class="text-primary-container focus:ring-0">
-                    <span class="text-label-sm text-on-surface font-title" data-design-text-token="label-sm">Sri Sai Steel</span>
-                  </span>
-                  <span class="text-label-sm bg-primary-container text-on-primary-container px-1.5 py-0.5 rounded-sm" data-design-text-token="label-sm">L1</span>
-                </div>
-                <span class="font-mono text-mono-sm text-on-surface tabular-nums" data-design-text-token="mono-sm">₹58,500 / MT</span>
-                <span class="text-label-sm text-on-surface-variant tabular-nums" data-design-text-token="label-sm">Quoted: 5 MT · Match</span>
-                <span class="text-label-sm text-primary tabular-nums" data-design-text-token="label-sm">Total: ₹3,45,150</span>
-                <span class="text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Lead: 3 Days</span>
-              </label>
-
-              <label class="comp-option cursor-pointer bg-surface-container border border-outline-variant rounded p-gutter-sm flex flex-col gap-1 transition-colors" data-item="1" data-vendor="Tirupati Infra Traders" data-total="355180" data-l1="false">
-                <div class="flex items-center justify-between gap-1">
-                  <span class="inline-flex items-center gap-1.5">
-                    <input type="radio" name="comp-item-1" onchange="selectVendorForItem(this)" class="text-primary-container focus:ring-0">
-                    <span class="text-label-sm text-on-surface font-title" data-design-text-token="label-sm">Tirupati Infra</span>
-                  </span>
-                  <span class="text-label-sm text-on-surface-variant tabular-nums" data-design-text-token="label-sm">+2.9%</span>
-                </div>
-                <span class="font-mono text-mono-sm text-on-surface tabular-nums" data-design-text-token="mono-sm">₹60,200 / MT</span>
-                <span class="text-label-sm text-on-surface-variant tabular-nums" data-design-text-token="label-sm">Quoted: 5 MT · Match</span>
-                <span class="text-label-sm text-on-surface-variant tabular-nums" data-design-text-token="label-sm">Total: ₹3,55,180</span>
-                <span class="text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Lead: 5 Days</span>
-              </label>
-            </div>
-          </article>
-
-          <!-- Item 2 -->
-          <article data-category="Steel" data-item-id="2" class="comp-card bg-surface-container-low border border-outline-variant rounded-lg p-gutter-md flex flex-col gap-gutter-sm">
-            <div class="flex items-start justify-between gap-2 border-b border-outline-variant pb-gutter-xs">
-              <div class="flex flex-col">
-                <span class="text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Steel</span>
-                <h2 class="font-headline text-title-sm text-on-surface" data-design-text-token="title-sm">TMT Steel · 12 mm</h2>
-              </div>
-              <div class="text-right">
-                <span class="text-label-sm text-on-surface-variant block" data-design-text-token="label-sm">Enquired Qty</span>
-                <span class="font-mono text-mono-sm text-on-surface tabular-nums" data-design-text-token="mono-sm">10 MT</span>
-              </div>
-            </div>
-
-            <div class="grid grid-cols-2 gap-gutter-sm">
-              <label class="comp-option cursor-pointer bg-surface-container border-2 border-primary rounded p-gutter-sm flex flex-col gap-1 transition-colors" data-item="2" data-vendor="Sri Sai Steel &amp; Alloys" data-total="682040" data-l1="true">
-                <div class="flex items-center justify-between gap-1">
-                  <span class="inline-flex items-center gap-1.5">
-                    <input type="radio" name="comp-item-2" checked onchange="selectVendorForItem(this)" class="text-primary-container focus:ring-0">
-                    <span class="text-label-sm text-on-surface font-title" data-design-text-token="label-sm">Sri Sai Steel</span>
-                  </span>
-                  <span class="text-label-sm bg-primary-container text-on-primary-container px-1.5 py-0.5 rounded-sm" data-design-text-token="label-sm">L1</span>
-                </div>
-                <span class="font-mono text-mono-sm text-on-surface tabular-nums" data-design-text-token="mono-sm">₹57,800 / MT</span>
-                <span class="text-label-sm text-on-surface-variant tabular-nums" data-design-text-token="label-sm">Quoted: 10 MT · Match</span>
-                <span class="text-label-sm text-primary tabular-nums" data-design-text-token="label-sm">Total: ₹6,82,040</span>
-                <span class="text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Lead: 3 Days</span>
-              </label>
-
-              <label class="comp-option cursor-pointer bg-surface-container border border-outline-variant rounded p-gutter-sm flex flex-col gap-1 transition-colors" data-item="2" data-vendor="Tirupati Infra Traders" data-total="696200" data-l1="false">
-                <div class="flex items-center justify-between gap-1">
-                  <span class="inline-flex items-center gap-1.5">
-                    <input type="radio" name="comp-item-2" onchange="selectVendorForItem(this)" class="text-primary-container focus:ring-0">
-                    <span class="text-label-sm text-on-surface font-title" data-design-text-token="label-sm">Tirupati Infra</span>
-                  </span>
-                  <span class="text-label-sm text-on-surface-variant tabular-nums" data-design-text-token="label-sm">+2.1%</span>
-                </div>
-                <span class="font-mono text-mono-sm text-on-surface tabular-nums" data-design-text-token="mono-sm">₹59,000 / MT</span>
-                <span class="text-label-sm text-on-surface-variant tabular-nums" data-design-text-token="label-sm">Quoted: 10 MT · Match</span>
-                <span class="text-label-sm text-on-surface-variant tabular-nums" data-design-text-token="label-sm">Total: ₹6,96,200</span>
-                <span class="text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Lead: 5 Days</span>
-              </label>
-            </div>
-          </article>
-
-          <!-- Item 3 -->
-          <article data-category="Steel" data-item-id="3" class="comp-card bg-surface-container-low border border-outline-variant rounded-lg p-gutter-md flex flex-col gap-gutter-sm">
-            <div class="flex items-start justify-between gap-2 border-b border-outline-variant pb-gutter-xs">
-              <div class="flex flex-col">
-                <span class="text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Steel</span>
-                <h2 class="font-headline text-title-sm text-on-surface" data-design-text-token="title-sm">TMT Steel · 16 mm</h2>
-              </div>
-              <div class="text-right">
-                <span class="text-label-sm text-on-surface-variant block" data-design-text-token="label-sm">Enquired Qty</span>
-                <span class="font-mono text-mono-sm text-on-surface tabular-nums" data-design-text-token="mono-sm">15 MT</span>
-              </div>
-            </div>
-
-            <div class="grid grid-cols-2 gap-gutter-sm">
-              <label class="comp-option cursor-pointer bg-surface-container border-2 border-primary rounded p-gutter-sm flex flex-col gap-1 transition-colors" data-item="3" data-vendor="Sri Sai Steel &amp; Alloys" data-total="1017750" data-l1="true">
-                <div class="flex items-center justify-between gap-1">
-                  <span class="inline-flex items-center gap-1.5">
-                    <input type="radio" name="comp-item-3" checked onchange="selectVendorForItem(this)" class="text-primary-container focus:ring-0">
-                    <span class="text-label-sm text-on-surface font-title" data-design-text-token="label-sm">Sri Sai Steel</span>
-                  </span>
-                  <span class="text-label-sm bg-primary-container text-on-primary-container px-1.5 py-0.5 rounded-sm" data-design-text-token="label-sm">L1</span>
-                </div>
-                <span class="font-mono text-mono-sm text-on-surface tabular-nums" data-design-text-token="mono-sm">₹57,500 / MT</span>
-                <span class="text-label-sm text-on-surface-variant tabular-nums" data-design-text-token="label-sm">Quoted: 15 MT · Match</span>
-                <span class="text-label-sm text-primary tabular-nums" data-design-text-token="label-sm">Total: ₹10,17,750</span>
-                <span class="text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Lead: 3 Days</span>
-              </label>
-
-              <label class="comp-option cursor-pointer bg-surface-container border border-outline-variant rounded p-gutter-sm flex flex-col gap-1 transition-colors" data-item="3" data-vendor="Tirupati Infra Traders" data-total="826944" data-l1="false">
-                <div class="flex items-center justify-between gap-1">
-                  <span class="inline-flex items-center gap-1.5">
-                    <input type="radio" name="comp-item-3" onchange="selectVendorForItem(this)" class="text-primary-container focus:ring-0">
-                    <span class="text-label-sm text-on-surface font-title" data-design-text-token="label-sm">Tirupati Infra</span>
-                  </span>
-                  <span class="text-label-sm text-on-surface-variant tabular-nums" data-design-text-token="label-sm">+1.6%</span>
-                </div>
-                <span class="font-mono text-mono-sm text-on-surface tabular-nums" data-design-text-token="mono-sm">₹58,400 / MT</span>
-                <span class="text-label-sm text-error tabular-nums" data-design-text-token="label-sm">Quoted: 12 MT (-3)</span>
-                <span class="text-label-sm text-on-surface-variant tabular-nums" data-design-text-token="label-sm">Total: ₹8,26,944</span>
-                <span class="text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Lead: 5 Days</span>
-              </label>
-            </div>
-          </article>
-
-          <!-- Item 4 -->
-          <article data-category="Cement" data-item-id="4" class="comp-card bg-surface-container-low border border-outline-variant rounded-lg p-gutter-md flex flex-col gap-gutter-sm">
-            <div class="flex items-start justify-between gap-2 border-b border-outline-variant pb-gutter-xs">
-              <div class="flex flex-col">
-                <span class="text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Cement</span>
-                <h2 class="font-headline text-title-sm text-on-surface" data-design-text-token="title-sm">OPC Cement · 53 Grade</h2>
-              </div>
-              <div class="text-right">
-                <span class="text-label-sm text-on-surface-variant block" data-design-text-token="label-sm">Enquired Qty</span>
-                <span class="font-mono text-mono-sm text-on-surface tabular-nums" data-design-text-token="mono-sm">500 Bags</span>
-              </div>
-            </div>
-
-            <div class="grid grid-cols-2 gap-gutter-sm">
-              <div class="bg-surface-container border border-outline-variant rounded p-gutter-sm flex flex-col gap-1 opacity-60">
-                <div class="flex items-center justify-between gap-1">
-                  <span class="text-label-sm text-on-surface font-title" data-design-text-token="label-sm">Sri Sai Steel</span>
-                  <span class="text-label-sm text-on-surface-variant" data-design-text-token="label-sm">N/Q</span>
-                </div>
-                <span class="text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Not quoted for Cement</span>
-              </div>
-
-              <label class="comp-option cursor-pointer bg-surface-container border-2 border-primary rounded p-gutter-sm flex flex-col gap-1 transition-colors" data-item="4" data-vendor="Tirupati Infra Traders" data-total="212400" data-l1="true">
-                <div class="flex items-center justify-between gap-1">
-                  <span class="inline-flex items-center gap-1.5">
-                    <input type="radio" name="comp-item-4" checked onchange="selectVendorForItem(this)" class="text-primary-container focus:ring-0">
-                    <span class="text-label-sm text-on-surface font-title" data-design-text-token="label-sm">Tirupati Infra</span>
-                  </span>
-                  <span class="text-label-sm bg-primary-container text-on-primary-container px-1.5 py-0.5 rounded-sm" data-design-text-token="label-sm">L1</span>
-                </div>
-                <span class="font-mono text-mono-sm text-on-surface tabular-nums" data-design-text-token="mono-sm">₹360 / Bag</span>
-                <span class="text-label-sm text-on-surface-variant tabular-nums" data-design-text-token="label-sm">Quoted: 500 · Match</span>
-                <span class="text-label-sm text-primary tabular-nums" data-design-text-token="label-sm">Total: ₹2,12,400</span>
-                <span class="text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Lead: 2 Days</span>
-              </label>
-            </div>
-          </article>
+        <section id="enq-comparison-grid" class="grid grid-cols-1 md:grid-cols-2 gap-gutter-sm">
+          <p class="text-label-sm text-on-surface-variant col-span-full">No quotations yet. Choose a PR, enter a vendor quotation and save it as a draft.</p>
         </section>
 
         <!-- Overall Vendor Summary & Action -->
@@ -3451,18 +3175,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <span class="text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Project</span>
               <select id="rep-project-filter" onchange="renderActiveReportPreview()" class="w-full bg-surface-container-lowest text-on-surface border border-outline-variant rounded px-2.5 py-1.5 text-body-sm focus:border-primary focus:ring-0">
                 <option value="all" selected>All projects</option>
-                <option value="LC-36">LC-36 (Yerpedu)</option>
-                <option value="LC-37">LC-37 (Tirupati)</option>
               </select>
             </label>
             <label class="flex flex-col gap-1">
               <span class="text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Vendor</span>
               <select id="rep-vendor-filter" onchange="renderActiveReportPreview()" class="w-full bg-surface-container-lowest text-on-surface border border-outline-variant rounded px-2.5 py-1.5 text-body-sm focus:border-primary focus:ring-0">
                 <option value="all" selected>All vendors</option>
-                <option value="Tirupati Infra Traders">Tirupati Infra Traders</option>
-                <option value="Balaji Steel &amp; Cement">Balaji Steel &amp; Cement</option>
-                <option value="Sri Sai Pipes &amp; Fittings">Sri Sai Pipes &amp; Fittings</option>
-                <option value="Deccan Safety Supplies">Deccan Safety Supplies</option>
               </select>
             </label>
             <label class="flex flex-col gap-1">
@@ -3498,11 +3216,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             </label>
             <label class="flex flex-col gap-1">
               <span class="text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Date From</span>
-              <input id="rep-from-date" type="text" value="01-12-2026" onchange="renderActiveReportPreview()" class="w-full bg-surface-container-lowest text-on-surface border border-outline-variant rounded px-2.5 py-1.5 text-body-sm tabular-nums focus:border-primary focus:ring-0">
+              <input id="rep-from-date" type="text" placeholder="Choose date" onchange="renderActiveReportPreview()" class="w-full bg-surface-container-lowest text-on-surface border border-outline-variant rounded px-2.5 py-1.5 text-body-sm tabular-nums focus:border-primary focus:ring-0">
             </label>
             <label class="flex flex-col gap-1">
               <span class="text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Date Through</span>
-              <input id="rep-to-date" type="text" value="31-12-2026" onchange="renderActiveReportPreview()" class="w-full bg-surface-container-lowest text-on-surface border border-outline-variant rounded px-2.5 py-1.5 text-body-sm tabular-nums focus:border-primary focus:ring-0">
+              <input id="rep-to-date" type="text" placeholder="Choose date" onchange="renderActiveReportPreview()" class="w-full bg-surface-container-lowest text-on-surface border border-outline-variant rounded px-2.5 py-1.5 text-body-sm tabular-nums focus:border-primary focus:ring-0">
             </label>
             <button type="button" onclick="clearReportFilters()" class="inline-flex items-center justify-center gap-1.5 bg-secondary-container text-on-secondary-container border border-outline-variant px-3 py-1.5 rounded font-title text-label-md hover:bg-surface-container">
               <span class="material-symbols-outlined text-[15px]" aria-hidden="true">filter_alt_off</span>
@@ -4911,6 +4629,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     }
 
     function toggleMdPreview(show) {
+      if (show && typeof renderMdPreviewSheet === 'function') renderMdPreviewSheet();
       const md = document.getElementById('enq-md-preview-section');
       if (!md) return;
       md.classList.toggle('hidden', !show);
@@ -4994,17 +4713,16 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     function rebuildSelectOptions(sel, options, placeholderText) {
       if (!sel) return;
       var current = sel.value;
-      sel.innerHTML = '';
-      if (placeholderText) {
-        var ph = document.createElement('option');
-        ph.value = ''; ph.textContent = placeholderText;
-        sel.appendChild(ph);
-      }
+      var escA = function (v) { return String(v === undefined || v === null ? '' : v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); };
+      var html = '';
+      if (placeholderText) html += '<option value="">' + escA(placeholderText) + '</option>';
       options.forEach(function (o) {
-        var op = document.createElement('option');
-        op.value = o.value; op.textContent = o.text;
-        sel.appendChild(op);
+        html += '<option value="' + escA(o.value) + '">' + escA(o.text) + '</option>';
       });
+      // Skip the rebuild entirely when nothing changed (avoids DOM churn on
+      // every refresh — important on this large page).
+      if (sel.innerHTML === html) return;
+      sel.innerHTML = html;
       if (current && Array.from(sel.options).some(function (o) { return o.value === current; })) sel.value = current;
     }
     function getSelectedPrProject() {
@@ -5099,7 +4817,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       }).filter(Boolean);
       rebuildSelectOptions(sel, opts, 'Choose PR');
     }
-    function onEnquiryPrChange() { /* selection is read at Send Enquiry time */ }
+    function onEnquiryPrChange() {
+      if (typeof refreshEnquiryItemsFromPr === 'function') refreshEnquiryItemsFromPr();
+      if (typeof refreshQuoteEntryRows === 'function') refreshQuoteEntryRows();
+      if (typeof renderComparisonFromDrafts === 'function') renderComparisonFromDrafts();
+    }
     function refreshPaymentInvoiceDropdown() {
       var sel = document.getElementById('pay-invoice-select');
       if (!sel) return;
@@ -5115,7 +4837,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       var checked = document.querySelector('#panel-enq .comp-option input[type="radio"]:checked')
         || document.querySelector('.comp-option input[type="radio"]:checked');
       if (!checked) {
-        alert('Please select a vendor in the comparison first.');
+        const _m = document.getElementById('enquiry-sent-msg');
+        if (_m) { _m.textContent = 'Please select a vendor in the comparison first.'; _m.classList.remove('hidden'); }
         return;
       }
       var opt = checked.closest('.comp-option');
@@ -5149,10 +4872,380 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       if (typeof refreshPaymentInvoiceDropdown === 'function') refreshPaymentInvoiceDropdown();
       if (typeof syncMasterVendorsToDropdowns === 'function') syncMasterVendorsToDropdowns();
       if (typeof refreshPermissionsRoleDropdown === 'function') refreshPermissionsRoleDropdown();
+      if (typeof refreshEnquiryItemsFromPr === 'function') refreshEnquiryItemsFromPr();
+      if (typeof refreshReportFilterDropdowns === 'function') refreshReportFilterDropdowns();
+      if (typeof renderComparisonFromDrafts === 'function') renderComparisonFromDrafts();
     }
     // NOTE: refreshAllDropdowns() is intentionally NOT called here — this point
     // in the script runs before roleLabelToKey is initialized. It is called
     // after the main script finishes (see the sync script block at the end).
+
+    // ---- Enquiry items/quotes/comparison generated from entered data ----
+    function getPrItemsForEnquiry(prNo) {
+      if (!prNo) return [];
+      try {
+        if (window.__portalPrItems && Array.isArray(window.__portalPrItems[prNo])) return window.__portalPrItems[prNo];
+      } catch (e) {}
+      const row = Array.from(document.querySelectorAll('#submitted-pr-tbody tr')).find(tr => {
+        const tds = tr.querySelectorAll('td');
+        return tds[1] && tds[1].textContent.trim() === prNo;
+      });
+      if (row && row.dataset.itemsJson) {
+        try { return JSON.parse(row.dataset.itemsJson) || []; } catch (e) {}
+      }
+      return [];
+    }
+    var _lastEnqItemsPr = null;
+    var _lastQuotePrNo = null;
+    function refreshEnquiryItemsFromPr() {
+      const wrap = document.getElementById('enq-items-groups');
+      if (!wrap) return;
+      const prSel = document.getElementById('enq-pr-select');
+      const prNo = prSel ? prSel.value : '';
+      if (prNo && prNo === _lastEnqItemsPr && wrap.querySelector('.item-check')) return;
+      _lastEnqItemsPr = prNo;
+      if (!prNo) {
+        wrap.innerHTML = '<p class="text-label-sm text-on-surface-variant col-span-full">Choose a PR first — its items will appear here for enquiry.</p>';
+        if (typeof updateCounts === 'function') updateCounts();
+        return;
+      }
+      const items = getPrItemsForEnquiry(prNo);
+      if (!items.length) {
+        wrap.innerHTML = '<p class="text-label-sm text-on-surface-variant col-span-full">No line items found for ' + escRecHtml(prNo) + '.</p>';
+        if (typeof updateCounts === 'function') updateCounts();
+        return;
+      }
+      const groups = {};
+      items.forEach(it => {
+        let cat = (it.cat || '').trim();
+        if (!cat || cat.toLowerCase().includes('select')) {
+          const t = (it.type || '').toLowerCase();
+          cat = t.includes('steel') || t.includes('plate') ? 'Steel' : t.includes('cement') ? 'Cement' : t.includes('pipe') ? 'Pipes' : 'Safety Material';
+        }
+        if (!groups[cat]) groups[cat] = [];
+        groups[cat].push(it);
+      });
+      wrap.innerHTML = Object.keys(groups).map(cat => {
+        const rows = groups[cat].map(it => {
+          const typeText = (it.type || it.cat || 'Material') + (it.spec && it.spec !== '—' ? ' · ' + it.spec : '');
+          const qtyText = (it.qty || '0') + ' ' + (it.unit || 'Nos');
+          return '<label class="flex items-center justify-between gap-2 py-1 cursor-pointer">' +
+            '<span class="inline-flex items-center gap-2">' +
+            '<input type="checkbox" class="item-check rounded bg-surface-container-lowest border-outline-variant text-primary-container focus:ring-0" onchange="updateCounts()">' +
+            '<span class="text-body-sm text-on-surface" data-design-text-token="body-sm">' + escRecHtml(typeText) + '</span></span>' +
+            '<span class="font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">' + escRecHtml(qtyText) + '</span></label>';
+        }).join('');
+        return '<div data-category="' + escRecHtml(cat) + '" class="category-group bg-surface-container-low border border-outline-variant rounded-lg p-gutter-md flex flex-col gap-gutter-sm">' +
+          '<div class="flex items-center justify-between border-b border-outline-variant pb-gutter-xs">' +
+          '<label class="inline-flex items-center gap-2 cursor-pointer">' +
+          '<input type="checkbox" onchange="toggleGroup(this, \'' + cat.replace(/'/g, "\\'") + '\')" class="rounded bg-surface-container-lowest border-outline-variant text-primary-container focus:ring-0">' +
+          '<span class="font-headline text-title-sm text-on-surface" data-design-text-token="title-sm">' + escRecHtml(cat) + '</span></label>' +
+          '<span class="text-label-sm text-on-surface-variant tabular-nums" data-design-text-token="label-sm">' + groups[cat].length + (groups[cat].length === 1 ? ' item' : ' items') + '</span></div>' +
+          '<div class="flex flex-col gap-gutter-xs">' + rows + '</div></div>';
+      }).join('');
+      if (typeof updateCounts === 'function') updateCounts();
+      if (typeof refreshQuoteEntryRows === 'function') refreshQuoteEntryRows();
+    }
+    function refreshQuoteEntryRows() {
+      const wrap = document.getElementById('enq-quote-items');
+      if (!wrap) return;
+      const prSel = document.getElementById('enq-pr-select');
+      const prNo = prSel ? prSel.value : '';
+      if (prNo && prNo === _lastQuotePrNo && wrap.children.length) return;
+      _lastQuotePrNo = prNo;
+      const items = getPrItemsForEnquiry(prNo);
+      if (!items.length) { wrap.innerHTML = ''; return; }
+      wrap.innerHTML = items.map(it => {
+        const name = (it.type || it.cat || 'Material') + (it.spec && it.spec !== '—' ? ' · ' + it.spec : '');
+        const unit = it.unit || 'Nos';
+        return '<div class="bg-surface-container border border-outline-variant rounded p-gutter-sm flex flex-col gap-gutter-xs">' +
+          '<div class="flex items-center justify-between">' +
+          '<span class="text-title-sm text-on-surface" data-design-text-token="title-sm">' + escRecHtml(name) + '</span>' +
+          '<span class="text-label-sm text-on-surface-variant tabular-nums" data-design-text-token="label-sm">Enquired: ' + escRecHtml((it.qty || '0') + ' ' + unit) + '</span></div>' +
+          '<div class="grid grid-cols-3 gap-gutter-xs">' +
+          '<label class="flex flex-col gap-0.5"><span class="text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Quoted Qty</span>' +
+          '<input type="text" value="' + escRecHtml(it.qty || '') + '" class="w-full bg-surface-container-lowest text-on-surface border border-outline-variant rounded px-1.5 py-1 text-body-sm tabular-nums focus:border-primary focus:ring-0"></label>' +
+          '<label class="flex flex-col gap-0.5"><span class="text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Rate / ' + escRecHtml(unit) + ' (₹)</span>' +
+          '<input type="text" placeholder="0" class="w-full bg-surface-container-lowest text-on-surface border border-outline-variant rounded px-1.5 py-1 text-body-sm tabular-nums focus:border-primary focus:ring-0"></label>' +
+          '<label class="flex flex-col gap-0.5"><span class="text-label-sm text-on-surface-variant" data-design-text-token="label-sm">GST %</span>' +
+          '<input type="text" placeholder="0%" class="w-full bg-surface-container-lowest text-on-surface border border-outline-variant rounded px-1.5 py-1 text-body-sm tabular-nums focus:border-primary focus:ring-0"></label>' +
+          '</div></div>';
+      }).join('');
+    }
+    function _draftQuoteForItem(d, idx) {
+      const v = (d && d.values) || [];
+      const base = 4 + idx * 3;
+      const num = (x) => parseFloat(String(x || '').replace(/[^0-9.\-]/g, '')) || 0;
+      return { qty: num(v[base]), rate: num(v[base + 1]), gst: num(v[base + 2]) };
+    }
+    function _draftQuoteTotal(d, items) {
+      let total = 0;
+      const freight = parseFloat(String(((d && d.values) || [])[3] || '').replace(/[^0-9.\-]/g, '')) || 0;
+      (items || []).forEach((it, idx) => {
+        const q = _draftQuoteForItem(d, idx);
+        total += q.qty * q.rate * (1 + q.gst / 100);
+      });
+      return total + freight;
+    }
+    function renderComparisonFromDrafts() {
+      const grid = document.getElementById('enq-comparison-grid');
+      if (!grid) return;
+      const drafts = (typeof enqDraftsStore !== 'undefined') ? enqDraftsStore : [];
+      const prSel = document.getElementById('enq-pr-select');
+      const prNo = (prSel && prSel.value) || (drafts[0] ? (drafts[0].prRef || '') : '');
+      const items = getPrItemsForEnquiry(prNo);
+      const setMetric = (id, txt) => { const el = document.getElementById(id); if (el) el.textContent = txt; };
+      const seq = (typeof window.__portalEnqCount === 'number' ? window.__portalEnqCount : 0) + 1;
+      const enqPrefix = ((typeof receiptSettingsStore !== 'undefined' && receiptSettingsStore.enq && receiptSettingsStore.enq.prefix) || 'ENQ/');
+      const enqNoTxt = enqPrefix + String(seq).padStart(4, '0');
+      const compRef = document.getElementById('enq-comp-ref');
+      if (compRef) compRef.textContent = enqNoTxt;
+      const quoteRefEl = document.getElementById('enq-quote-ref');
+      if (quoteRefEl) quoteRefEl.textContent = enqNoTxt;
+      const prTextEl = document.getElementById('enq-comp-pr-text');
+      if (prTextEl) prTextEl.textContent = prNo ? ('Compare enquired quantities and specs against manual vendor quotations for ' + prNo + '.') : 'Choose a PR to compare quotations for it.';
+      const _compSig = prNo + '|' + drafts.map(d => d.id + ':' + d.vendor + ':' + (d.values || []).join(',')).join(';');
+      if (prNo && _compSig === window.__lastCompSig && grid.querySelector('.comp-card')) return;
+      window.__lastCompSig = _compSig;
+      if (!drafts.length || !items.length) {
+        grid.innerHTML = '<p class="text-label-sm text-on-surface-variant col-span-full">No quotations yet. Choose a PR, enter a vendor quotation and save it as a draft.</p>';
+        setMetric('enq-metric-items', '0 Items');
+        setMetric('enq-metric-vendors', '0 Vendors');
+        setMetric('enq-metric-lowest', '₹0');
+        if (typeof updateComparisonAward === 'function') updateComparisonAward();
+        return;
+      }
+      const inr = (n) => (typeof fmtInrNum === 'function' ? fmtInrNum(n) : ('₹' + Math.round(n).toLocaleString('en-IN')));
+      const minRates = items.map((it, idx) => {
+        let min = Infinity;
+        drafts.forEach(d => { const q = _draftQuoteForItem(d, idx); if (q.rate > 0 && q.rate < min) min = q.rate; });
+        return min;
+      });
+      let grandLowest = 0;
+      const cardsHtml = items.map((it, idx) => {
+        const cat = (it.cat || '').trim() || 'Material';
+        const name = (it.type || it.cat || 'Material') + (it.spec && it.spec !== '—' ? ' · ' + it.spec : '');
+        const enquired = (it.qty || '0') + ' ' + (it.unit || 'Nos');
+        let itemLowestTotal = Infinity;
+        const optionsHtml = drafts.map((d) => {
+          const q = _draftQuoteForItem(d, idx);
+          if (!(q.rate > 0)) return '';
+          const amt = q.qty * q.rate;
+          const tot = amt * (1 + q.gst / 100);
+          if (tot < itemLowestTotal) itemLowestTotal = tot;
+          const isL1 = q.rate === minRates[idx];
+          return '<label class="comp-option cursor-pointer ' + (isL1 ? 'border-2 border-primary' : 'border border-outline-variant') + ' bg-surface-container rounded p-gutter-sm flex flex-col gap-1 transition-colors" data-item="' + (idx + 1) + '" data-vendor="' + escRecHtml(d.vendor || 'Vendor') + '" data-total="' + Math.round(tot) + '" data-l1="' + (isL1 ? 'true' : 'false') + '">' +
+            '<div class="flex items-center justify-between gap-1"><span class="inline-flex items-center gap-1.5">' +
+            '<input type="radio" name="comp-item-' + (idx + 1) + '"' + (isL1 ? ' checked' : '') + ' onchange="selectVendorForItem(this)" class="text-primary-container focus:ring-0">' +
+            '<span class="text-label-sm text-on-surface font-title" data-design-text-token="label-sm">' + escRecHtml(d.vendor || 'Vendor') + '</span></span>' +
+            (isL1 ? '<span class="text-label-sm bg-primary-container text-on-primary-container px-1.5 py-0.5 rounded-sm" data-design-text-token="label-sm">L1</span>' : '') +
+            '</div>' +
+            '<span class="font-mono text-mono-sm text-on-surface tabular-nums" data-design-text-token="mono-sm">' + inr(q.rate) + ' / ' + escRecHtml(it.unit || 'Nos') + '</span>' +
+            '<span class="text-label-sm text-on-surface-variant tabular-nums" data-design-text-token="label-sm">Quoted: ' + escRecHtml(q.qty + ' ' + (it.unit || 'Nos')) + (d.leadTime ? ' · Lead: ' + escRecHtml(d.leadTime) : '') + (d.quoteNo ? ' · ' + escRecHtml(d.quoteNo) : '') + '</span>' +
+            '<span class="text-label-sm ' + (isL1 ? 'text-primary' : 'text-on-surface-variant') + ' tabular-nums" data-design-text-token="label-sm">Total: ' + inr(tot) + '</span>' +
+            '</label>';
+        }).join('');
+        if (!optionsHtml) return '';
+        if (itemLowestTotal < Infinity) grandLowest += itemLowestTotal;
+        return '<article data-category="' + escRecHtml(cat) + '" data-item-id="' + (idx + 1) + '" class="comp-card bg-surface-container-low border border-outline-variant rounded-lg p-gutter-md flex flex-col gap-gutter-sm">' +
+          '<div class="flex items-start justify-between gap-2 border-b border-outline-variant pb-gutter-xs"><div class="flex flex-col">' +
+          '<span class="text-label-sm text-on-surface-variant" data-design-text-token="label-sm">' + escRecHtml(cat) + '</span>' +
+          '<h2 class="font-headline text-title-sm text-on-surface" data-design-text-token="title-sm">' + escRecHtml(name) + '</h2></div>' +
+          '<div class="text-right"><span class="text-label-sm text-on-surface-variant block" data-design-text-token="label-sm">Enquired Qty</span>' +
+          '<span class="font-mono text-mono-sm text-on-surface tabular-nums" data-design-text-token="mono-sm">' + escRecHtml(enquired) + '</span></div></div>' +
+          '<div class="grid grid-cols-2 gap-gutter-sm">' + optionsHtml + '</div></article>';
+      }).filter(Boolean).join('');
+      grid.innerHTML = cardsHtml || '<p class="text-label-sm text-on-surface-variant col-span-full">No quotations with rates entered yet.</p>';
+      setMetric('enq-metric-items', items.length + (items.length === 1 ? ' Item' : ' Items'));
+      setMetric('enq-metric-vendors', drafts.length + (drafts.length === 1 ? ' Vendor' : ' Vendors'));
+      setMetric('enq-metric-lowest', inr(grandLowest));
+      document.querySelectorAll('.comp-chip').forEach(chip => {
+        const span = chip.querySelector('span');
+        if (!span) return;
+        const m = span.textContent.match(/^(.*?)\s*\(\d+\)\s*$/);
+        if (!m) return;
+        const label = m[1].trim();
+        let count = items.length;
+        if (label !== 'All') count = items.filter(it => (it.cat || '').trim() === label || (label === 'Safety' && (it.cat || '').indexOf('Safety') === 0)).length;
+        span.textContent = label + ' (' + count + ')';
+      });
+      if (typeof updateComparisonAward === 'function') updateComparisonAward();
+    }
+    function renderMdPreviewSheet() {
+      const md = document.getElementById('enq-md-preview-section');
+      if (!md) return;
+      const article = md.querySelector('article');
+      if (!article) return;
+      const prSel = document.getElementById('enq-pr-select');
+      const prNo = prSel ? prSel.value : '';
+      const drafts = (typeof enqDraftsStore !== 'undefined') ? enqDraftsStore : [];
+      const items = getPrItemsForEnquiry(prNo);
+      const inr = (n) => (typeof fmtInrNum === 'function' ? fmtInrNum(n) : ('₹' + Math.round(n).toLocaleString('en-IN')));
+      const enqPrefix = ((typeof receiptSettingsStore !== 'undefined' && receiptSettingsStore.enq && receiptSettingsStore.enq.prefix) || 'ENQ/');
+      const seq = (typeof window.__portalEnqCount === 'number' ? window.__portalEnqCount : 0) + 1;
+      const enqNo = enqPrefix + String(seq).padStart(4, '0');
+      const totals = drafts.map(d => _draftQuoteTotal(d, items));
+      const positives = totals.filter(t => t > 0);
+      const minTotal = positives.length ? Math.min.apply(null, positives) : 0;
+      const rowsHtml = items.map((it, idx) => {
+        const name = (it.type || it.cat || 'Material') + (it.spec && it.spec !== '—' ? ' · ' + it.spec : '');
+        const cells = drafts.map(d => {
+          const q = _draftQuoteForItem(d, idx);
+          if (!(q.rate > 0)) return '<td class="py-1 px-2 text-center text-on-surface-variant border-l border-outline">—</td>';
+          return '<td class="py-1 px-2 font-mono text-mono-sm text-surface text-right tabular-nums border-l border-outline">' + inr(q.rate) + ' (' + inr(q.qty * q.rate) + ')</td>';
+        }).join('');
+        return '<tr class="border-b border-outline"><td class="py-1 px-2 text-body-sm text-surface">' + escRecHtml(name) + '</td><td class="py-1 px-2 text-body-sm text-surface text-right tabular-nums">' + escRecHtml((it.qty || '0') + ' ' + (it.unit || 'Nos')) + '</td>' + cells + '</tr>';
+      }).join('');
+      article.innerHTML =
+        '<div class="flex items-start justify-between gap-4 border-b border-outline pb-gutter-sm">' +
+        '<div class="flex flex-col gap-0.5"><span class="font-headline text-title-md text-surface" data-design-text-token="title-md">KRISHI INFRATECH</span>' +
+        '<span class="text-label-md text-on-primary font-title" data-design-text-token="label-md">QUOTATION COMPARISON SHEET — FOR MD REVIEW &amp; APPROVAL</span></div>' +
+        '<div class="text-right flex flex-col gap-0.5 shrink-0"><span class="font-mono text-mono-sm text-surface" data-design-text-token="mono-sm">' + escRecHtml(enqNo) + '</span>' +
+        '<span class="text-label-sm text-surface" data-design-text-token="label-sm">Ref: ' + escRecHtml(prNo || '—') + '</span></div></div>' +
+        (drafts.length && items.length
+          ? '<div class="overflow-x-auto"><table class="w-full border-collapse text-left"><thead><tr class="border-b border-outline text-surface">' +
+            '<th scope="col" class="py-1.5 px-2 font-label text-label-sm">Item</th><th scope="col" class="py-1.5 px-2 font-label text-label-sm text-right">Enquired</th>' +
+            drafts.map(d => '<th scope="col" class="py-1.5 px-2 font-title text-label-md text-surface border-l border-outline">' + escRecHtml(d.vendor || 'Vendor') + (d.quoteNo ? ' (' + escRecHtml(d.quoteNo) + ')' : '') + '</th>').join('') +
+            '</tr></thead><tbody class="divide-y divide-outline">' + rowsHtml + '</tbody></table></div>' +
+            '<div class="flex flex-col gap-1 text-label-sm text-surface">' + drafts.map((d, i) => '<div class="flex items-center justify-between"><span>' + escRecHtml(d.vendor || 'Vendor') + (totals[i] === minTotal && totals[i] > 0 ? ' — L1' : '') + '</span><span class="font-mono text-mono-sm tabular-nums">' + inr(totals[i]) + '</span></div>').join('') + '</div>'
+          : '<p class="text-label-sm text-on-surface-variant text-center py-4">No quotations to compare yet.</p>');
+    }
+    function _repProjectForPr(prNo) {
+      const row = Array.from(document.querySelectorAll('#submitted-pr-tbody tr')).find(tr => {
+        const tds = tr.querySelectorAll('td');
+        return tds[1] && tds[1].textContent.trim() === prNo;
+      });
+      return row ? (row.dataset.project || '') : '';
+    }
+    function _repProjectForPo(poNo) {
+      const row = Array.from(document.querySelectorAll('#issued-po-tbody tr')).find(tr => {
+        const tds = tr.querySelectorAll('td');
+        return tds[1] && tds[1].textContent.trim() === poNo;
+      });
+      if (!row) return '';
+      const tds = row.querySelectorAll('td');
+      return _repProjectForPr(tds[3] ? tds[3].textContent.trim() : '');
+    }
+    function _repProjectForInvoice(invNo) {
+      const row = Array.from(document.querySelectorAll('#received-inv-tbody tr')).find(tr => {
+        const tds = tr.querySelectorAll('td');
+        return tds[2] && tds[2].textContent.trim() === invNo;
+      });
+      if (!row) return '';
+      const tds = row.querySelectorAll('td');
+      return _repProjectForPo(tds[4] ? tds[4].textContent.trim() : '');
+    }
+    function buildReportDatasets() {
+      const cell = (tr, i) => { const tds = tr.querySelectorAll('td'); return tds[i] ? tds[i].textContent.trim() : ''; };
+      const prRows = Array.from(document.querySelectorAll('#submitted-pr-tbody tr')).map(tr => ({
+        proj: tr.dataset.project || '', vendor: 'all', date: cell(tr, 2),
+        cells: [cell(tr, 1), cell(tr, 2), cell(tr, 4), cell(tr, 5), cell(tr, 6), cell(tr, 7), cell(tr, 8)]
+      })).filter(r => r.cells[0]);
+      const enqDrafts = (typeof enqDraftsStore !== 'undefined') ? enqDraftsStore : [];
+      const enq = {
+        title: 'Enquiry & Quote Comparison Report',
+        cols: ['Quote No.', 'PR Ref', 'Vendor', 'Quote Date', 'Lead Time'],
+        rows: enqDrafts.map(d => ({
+          proj: _repProjectForPr(d.prRef || ''), vendor: d.vendor || '', date: d.quoteDate || '',
+          cells: [d.quoteNo || '', d.prRef || '—', d.vendor || '', d.quoteDate || '', d.leadTime || '']
+        })).filter(r => r.cells[0] || r.cells[2])
+      };
+      const po = {
+        title: 'Purchase Order (PO) Register',
+        cols: ['PO No.', 'PO Date', 'Vendor', 'PR Ref', 'Delivery By', 'Grand Total', 'Status'],
+        rows: Array.from(document.querySelectorAll('#issued-po-tbody tr')).map(tr => ({
+          proj: _repProjectForPr(cell(tr, 3)), vendor: tr.dataset.vendor || cell(tr, 2), date: cell(tr, 4),
+          cells: [cell(tr, 1), cell(tr, 4), cell(tr, 2), cell(tr, 3), cell(tr, 5), cell(tr, 6), cell(tr, 7)]
+        })).filter(r => r.cells[0])
+      };
+      const grn = {
+        title: 'GRN & QC / Short-Supply Report',
+        cols: ['GRN No.', 'Invoice No.', 'Recv. Date', 'PO Ref', 'Vendor', 'Total Amount', 'QC Status'],
+        rows: Array.from(document.querySelectorAll('#received-inv-tbody tr')).map(tr => ({
+          proj: _repProjectForPo(cell(tr, 4)), vendor: tr.dataset.vendor || cell(tr, 5), date: cell(tr, 3),
+          cells: [cell(tr, 1), cell(tr, 2), cell(tr, 3), cell(tr, 4), cell(tr, 5), cell(tr, 6), cell(tr, 7)]
+        })).filter(r => r.cells[1])
+      };
+      const gstByVendor = {};
+      Array.from(document.querySelectorAll('#received-inv-tbody tr')).forEach(tr => {
+        const v = tr.dataset.vendor || cell(tr, 5);
+        if (!v) return;
+        if (!gstByVendor[v]) gstByVendor[v] = { count: 0, total: 0 };
+        gstByVendor[v].count++;
+        gstByVendor[v].total += parseFloat(cell(tr, 6).replace(/[^0-9.\-]/g, '')) || 0;
+      });
+      const gstinByVendor = {};
+      Array.from(document.querySelectorAll('#vendors-saved-list .vendor-item')).forEach(el => {
+        gstinByVendor[el.dataset.name || ''] = el.dataset.gstin || '';
+      });
+      const gst = {
+        title: 'Vendor Spend & GST Summary',
+        cols: ['Vendor', 'GSTIN', 'Invoices', 'Total Invoiced'],
+        rows: Object.keys(gstByVendor).map(v => ({
+          proj: 'all', vendor: v, date: '',
+          cells: [v, gstinByVendor[v] || '—', String(gstByVendor[v].count), '₹' + Math.round(gstByVendor[v].total).toLocaleString('en-IN')]
+        }))
+      };
+      const pay = {
+        title: 'Invoice Payment & Aging Report',
+        cols: ['Invoice No.', 'Vendor', 'Invoice Total', 'Advances', 'CN / DN', 'PDC No.', 'PDC Value', 'Balance', 'Aging', 'Status'],
+        rows: Array.from(document.querySelectorAll('#payment-ledger-tbody tr')).map(tr => ({
+          proj: _repProjectForInvoice(cell(tr, 1)), vendor: tr.dataset.vendor || cell(tr, 2), date: tr.dataset.due || '',
+          cells: [cell(tr, 1), cell(tr, 2), cell(tr, 3), cell(tr, 4), cell(tr, 5), cell(tr, 6), cell(tr, 7), cell(tr, 8), cell(tr, 9), cell(tr, 10)]
+        })).filter(r => r.cells[0])
+      };
+      const pdc = {
+        title: 'PDC Maturity & Cheque Clearance Report',
+        cols: ['PDC Cheque No.', 'Due Date', 'Vendor', 'PO / Invoice Ref', 'PDC Value', 'Status'],
+        rows: Array.from(document.querySelectorAll('#pdc-tracking-tbody tr')).map(tr => {
+          const sel = tr.querySelector('select');
+          const ref = cell(tr, 4);
+          const invRef = ref.split('·').map(x => x.trim())[1] || '';
+          return {
+            proj: _repProjectForInvoice(invRef), vendor: tr.dataset.vendor || cell(tr, 3), date: cell(tr, 2),
+            cells: [cell(tr, 1), cell(tr, 2), cell(tr, 3), ref, cell(tr, 5), sel ? sel.value : (tr.dataset.status || '')]
+          };
+        }).filter(r => r.cells[0])
+      };
+      return {
+        pr: { title: 'Site Requirement (PR) Register', cols: ['PR No.', 'Date', 'Project', 'Contact', 'Categories', 'Items', 'Status'], rows: prRows },
+        enq: enq, po: po, grn: grn, gst: gst, pay: pay, pdc: pdc
+      };
+    }
+    function getFilteredReportRows(ds) {
+      const search = (document.getElementById('rep-search-input')?.value || '').trim().toLowerCase();
+      const proj = document.getElementById('rep-project-filter')?.value || 'all';
+      const vendor = document.getElementById('rep-vendor-filter')?.value || 'all';
+      const status = document.getElementById('rep-status-filter')?.value || 'all';
+      const cat = document.getElementById('rep-cat-filter')?.value || 'all';
+      const fromTs = (typeof parseDmy === 'function') ? parseDmy(document.getElementById('rep-from-date')?.value || '') : 0;
+      const toTs = (typeof parseDmy === 'function') ? parseDmy(document.getElementById('rep-to-date')?.value || '') : 0;
+      return ds.rows.filter(r => {
+        const rowText = r.cells.join(' ').toLowerCase();
+        const matchSearch = !search || rowText.includes(search);
+        const matchProj = proj === 'all' || r.proj === proj || r.proj === 'all';
+        const matchVendor = vendor === 'all' || r.vendor === 'all' || r.vendor === vendor;
+        const matchStatus = status === 'all' || rowText.includes(status.toLowerCase());
+        const matchCat = cat === 'all' || rowText.includes(cat.toLowerCase());
+        let matchDate = true;
+        if ((fromTs || toTs) && r.date) {
+          const ts = (typeof parseDmy === 'function') ? parseDmy(r.date) : 0;
+          if (ts) {
+            if (fromTs && ts < fromTs) matchDate = false;
+            if (toTs && ts > toTs) matchDate = false;
+          }
+        }
+        return matchSearch && matchProj && matchVendor && matchStatus && matchCat && matchDate;
+      });
+    }
+    function refreshReportFilterDropdowns() {
+      const projSel = document.getElementById('rep-project-filter');
+      if (projSel) {
+        const projects = getMasterProjects();
+        const opts = [{ value: 'all', text: 'All projects' }].concat(projects.map(p => ({ value: p.code, text: p.name })));
+        rebuildSelectOptions(projSel, opts, null);
+      }
+    }
 
     function renumberRows(tbody) {
       const target = tbody || document.getElementById('line-items-body');
@@ -5465,6 +5558,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         tr.dataset.project = projectText.split(',')[0].split(' ')[0].trim() || 'LC-36';
         tr.dataset.categories = catStr;
         tr.dataset.date = prDate;
+        tr.dataset.itemsJson = JSON.stringify(snap.rows);
         tr.className = 'border-t border-outline-variant hover:bg-surface-container/60';
         tr.innerHTML = `
           <td class="border-r border-outline-variant bg-surface-container px-2 py-2 font-mono text-label-sm text-on-surface-variant text-center tabular-nums"><span data-design-text-token="label-sm">${nextIdx}</span></td>
@@ -5811,10 +5905,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           </td>
         </tr>
       `).join('');
+      if (typeof renderComparisonFromDrafts === 'function') renderComparisonFromDrafts();
     }
 
     function saveEnqDraft() {
       const panel = document.getElementById('panel-enq');
+      // (renderComparisonFromDrafts is called from renderEnqDrafts below)
       if (!panel) return;
       const _prSel = document.getElementById('enq-pr-select');
       if (!_prSel || !_prSel.value) {
@@ -5822,7 +5918,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         if (_m) { _m.textContent = 'Please choose a submitted PR first (Site Requirement).'; _m.classList.remove('hidden'); }
         return;
       }
-      const quoteForm = panel.querySelectorAll('section')[2];
+      const quoteForm = panel.querySelectorAll('section')[1]; // 0=select items, 1=quote entry, 2=comparison
       const sel = quoteForm?.querySelector('select');
       const inputs = quoteForm ? Array.from(quoteForm.querySelectorAll('input[type="text"]')) : [];
       const values = inputs.map(i => i.value);
@@ -5836,11 +5932,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       if (editingId) {
         const idx = enqDraftsStore.findIndex(d => d.id === editingId);
         if (idx >= 0) {
-          enqDraftsStore[idx] = { id: editingId, quoteNo, quoteDate, leadTime, vendor, values };
+          enqDraftsStore[idx] = { id: editingId, quoteNo, quoteDate, leadTime, vendor, values, prRef: document.getElementById('enq-pr-select')?.value || '' };
         }
         editInput.value = '';
       } else {
-        enqDraftsStore.push({ id: `enq-draft-${enqDraftSeq++}`, quoteNo, quoteDate, leadTime, vendor, values });
+        enqDraftsStore.push({ id: `enq-draft-${enqDraftSeq++}`, quoteNo, quoteDate, leadTime, vendor, values, prRef: document.getElementById('enq-pr-select')?.value || '' });
       }
       renderEnqDrafts();
       const msg = document.getElementById('quote-saved-msg');
@@ -5854,7 +5950,13 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       const d = enqDraftsStore.find(x => x.id === draftId);
       const panel = document.getElementById('panel-enq');
       if (!d || !panel) return;
-      const quoteForm = panel.querySelectorAll('section')[2];
+      if (d.prRef) {
+        const _prSel = document.getElementById('enq-pr-select');
+        if (_prSel) _prSel.value = d.prRef;
+        if (typeof refreshEnquiryItemsFromPr === 'function') refreshEnquiryItemsFromPr();
+        if (typeof refreshQuoteEntryRows === 'function') refreshQuoteEntryRows();
+      }
+      const quoteForm = panel.querySelectorAll('section')[1]; // 0=select items, 1=quote entry, 2=comparison
       const sel = quoteForm?.querySelector('select');
       const inputs = quoteForm ? Array.from(quoteForm.querySelectorAll('input[type="text"]')) : [];
       if (sel) sel.value = d.vendor;
@@ -6943,6 +7045,19 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     }
 
     function showUserEntryWorkspace() {
+      // Always open as a fresh "Add Portal User" entry — never carry over a
+      // previous edit's values/mode (that made New User update existing users).
+      // (editAdminUser() calls this first, then fills the form for editing.)
+      const _f = document.getElementById('admin-user-form');
+      if (_f) _f.reset();
+      const _idx = document.getElementById('edit-user-row-idx');
+      if (_idx) _idx.value = '-1';
+      const _title = document.getElementById('admin-user-form-title');
+      if (_title) _title.innerHTML = '<span data-design-text-token="title-md">Add Portal User</span>';
+      const _lbl = document.getElementById('admin-user-submit-label');
+      if (_lbl) _lbl.textContent = 'Save User';
+      const _cancel = document.querySelector('#admin-user-form button[onclick*="cancelEditAdminUser"]');
+      if (_cancel) _cancel.classList.add('hidden');
       const entry = document.getElementById('user-entry-workspace');
       const filterBar = document.getElementById('user-filter-bar');
       const showBtn = document.getElementById('btn-show-user-entry');
@@ -8965,11 +9080,14 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         .map(el => (el.dataset.name || el.querySelector('.vendor-title')?.textContent?.split('·')[0] || '').trim())
         .filter(Boolean);
       const enqSel = document.getElementById('enq-vendor-select');
-      if (enqSel && vendorNames.length) {
+      if (enqSel) {
         const cur = enqSel.value;
-        enqSel.innerHTML = vendorNames.map((v, idx) => `<option value="${v}" ${(v === cur || (!vendorNames.includes(cur) && idx === 0)) ? 'selected' : ''}>${v}</option>`).join('');
+        const nextHtml = vendorNames.length
+          ? vendorNames.map((v, idx) => `<option value="${v}" ${(v === cur || (!vendorNames.includes(cur) && idx === 0)) ? 'selected' : ''}>${v}</option>`).join('')
+          : '<option value="" selected>Choose Vendor</option>';
+        if (enqSel.innerHTML !== nextHtml) enqSel.innerHTML = nextHtml;
       }
-      ['po-vendor-filter', 'inv-vendor-filter', 'pay-vendor-filter', 'pdc-vendor-filter'].forEach(selId => {
+      ['po-vendor-filter', 'inv-vendor-filter', 'pay-vendor-filter', 'pdc-vendor-filter', 'rep-vendor-filter'].forEach(selId => {
         const sel = document.getElementById(selId);
         if (!sel) return;
         const cur = sel.value;
@@ -9170,28 +9288,15 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       setVal('rep-vendor-filter', 'all');
       setVal('rep-status-filter', 'all');
       setVal('rep-cat-filter', 'all');
-      setVal('rep-from-date', '01-12-2026');
-      setVal('rep-to-date', '31-12-2026');
+      setVal('rep-from-date', '');
+      setVal('rep-to-date', '');
       renderActiveReportPreview();
     }
 
     function renderActiveReportPreview() {
-      const ds = reportDatasets[activeReportKey] || reportDatasets.pr;
-      const search = (document.getElementById('rep-search-input')?.value || '').trim().toLowerCase();
-      const proj = document.getElementById('rep-project-filter')?.value || 'all';
-      const vendor = document.getElementById('rep-vendor-filter')?.value || 'all';
-      const status = document.getElementById('rep-status-filter')?.value || 'all';
-      const cat = document.getElementById('rep-cat-filter')?.value || 'all';
-
-      const filtered = ds.rows.filter(r => {
-        const rowText = r.cells.join(' ').toLowerCase();
-        const matchSearch = !search || rowText.includes(search);
-        const matchProj = proj === 'all' || r.proj === proj;
-        const matchVendor = vendor === 'all' || r.vendor === 'all' || r.vendor === vendor;
-        const matchStatus = status === 'all' || rowText.includes(status.toLowerCase());
-        const matchCat = cat === 'all' || rowText.includes(cat.toLowerCase());
-        return matchSearch && matchProj && matchVendor && matchStatus && matchCat;
-      });
+      const _allDs = buildReportDatasets();
+      const ds = _allDs[activeReportKey] || _allDs.pr;
+      const filtered = getFilteredReportRows(ds);
 
       const titleEl = document.getElementById('rep-preview-title');
       const countEl = document.getElementById('rep-preview-count');
@@ -9215,21 +9320,92 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       }
     }
 
+    function _reportCsvText(ds, rows) {
+      const esc = (v) => '"' + String(v === undefined || v === null ? '' : v).replace(/"/g, '""') + '"';
+      const lines = [ds.cols.map(esc).join(',')];
+      rows.forEach(r => lines.push(r.cells.map(esc).join(',')));
+      return lines.join('\n');
+    }
+    function _downloadBlob(blob, filename) {
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = filename;
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 4000);
+    }
+    function _reportFileSuffix() {
+      const from = (document.getElementById('rep-from-date')?.value || '').trim();
+      const to = (document.getElementById('rep-to-date')?.value || '').trim();
+      if (!from && !to) return '';
+      return ' (' + (from || '...') + ' to ' + (to || '...') + ')';
+    }
     function triggerReportExport(fmt) {
-      const ds = reportDatasets[activeReportKey] || reportDatasets.pr;
+      const allDs = buildReportDatasets();
+      const ds = allDs[activeReportKey] || allDs.pr;
       const statusEl = document.getElementById('reports-export-status');
-      const from = document.getElementById('rep-from-date')?.value || '01-12-2026';
-      const to = document.getElementById('rep-to-date')?.value || '31-12-2026';
-      const selectedCount = document.querySelectorAll('.rep-zip-chk:checked').length;
       if (!statusEl) return;
+      const rangeTxt = _reportFileSuffix();
+      const showStatus = (t) => { statusEl.textContent = t; statusEl.classList.remove('hidden'); };
       if (fmt === 'zip') {
-        statusEl.textContent = `ZIP Bundle prepared (${selectedCount} selected reports, ${from} to ${to}). Use the canvas Export toolbar to download.`;
-      } else if (fmt === 'pdf') {
-        statusEl.textContent = `PDF Report prepared: ${ds.title} (${from} to ${to}). Use the canvas Export toolbar to download.`;
-      } else {
-        statusEl.textContent = `Excel Spreadsheet (.xlsx) prepared: ${ds.title} (${from} to ${to}). Use the canvas Export toolbar to download.`;
+        const checkedKeys = Array.from(document.querySelectorAll('.rep-zip-chk:checked'))
+          .map(c => c.closest('[data-rep]')?.dataset.rep).filter(Boolean);
+        const keys = checkedKeys.length ? Array.from(new Set(checkedKeys)) : [activeReportKey];
+        if (typeof JSZip === 'undefined') {
+          showStatus('ZIP library could not be loaded. Please check your internet connection and retry.');
+          return;
+        }
+        const zip = new JSZip();
+        let fileCount = 0;
+        keys.forEach(k => {
+          const d = allDs[k];
+          if (!d) return;
+          const rws = getFilteredReportRows(d);
+          zip.file(d.title.replace(/[^A-Za-z0-9]+/g, '_') + '.csv', '﻿' + _reportCsvText(d, rws));
+          fileCount++;
+        });
+        if (!fileCount) { showStatus('No reports selected for ZIP export.'); return; }
+        zip.generateAsync({ type: 'blob' }).then((blob) => {
+          _downloadBlob(blob, 'procurement-reports' + rangeTxt.replace(/[^A-Za-z0-9]+/g, '-') + '.zip');
+          showStatus('ZIP downloaded: ' + fileCount + ' report file(s)' + rangeTxt + '.');
+        }).catch((e) => showStatus('ZIP creation failed: ' + e.message));
+        return;
       }
-      statusEl.classList.remove('hidden');
+      const rows = getFilteredReportRows(ds);
+      if (!rows.length) {
+        showStatus('No records to export for ' + ds.title + rangeTxt + '. Enter records in the section first.');
+        return;
+      }
+      if (fmt === 'pdf') {
+        const w = window.open('', '_blank');
+        if (!w) {
+          showStatus('Popup blocked. Please allow popups for this site to download the PDF report.');
+          return;
+        }
+        let twConfig = '{}';
+        try { twConfig = JSON.stringify(window.tailwind.config); } catch (e) {}
+        const thead = ds.cols.map(c => '<th scope="col" class="border border-outline-variant px-3 py-2 text-left">' + escRecHtml(c) + '</th>').join('');
+        const tbodyRows = rows.map(r => '<tr>' + r.cells.map(c => '<td class="border border-outline-variant px-3 py-2">' + escRecHtml(c) + '</td>').join('') + '</tr>').join('');
+        w.document.write(
+          '<!DOCTYPE html><html><head><meta charset="UTF-8">' +
+          '<title>' + escRecHtml(ds.title) + '</title>' +
+          '<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"><\/script>' +
+          '<script>globalThis.tailwind = globalThis.tailwind || {}; globalThis.tailwind.config = ' + twConfig + ';<\/script>' +
+          '<link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600;700&family=Schibsted+Grotesk:wght@600;700&family=Source+Code+Pro:wght@500&display=swap" rel="stylesheet">' +
+          '<style>body{background:#ffffff;padding:24px;color:#13102A;font-family:Commissioner,sans-serif;}@media print{body{padding:0;}}</style>' +
+          '</head><body>' +
+          '<h1 style="font-size:20px;font-weight:700;margin:0 0 4px;">' + escRecHtml(ds.title) + '</h1>' +
+          '<p style="margin:0 0 16px;color:#555;">Krishi Infratech — Procurement Portal' + escRecHtml(rangeTxt) + ' · ' + rows.length + ' row(s)</p>' +
+          '<table class="w-full border-collapse text-sm"><thead><tr>' + thead + '</tr></thead><tbody>' + tbodyRows + '</tbody></table>' +
+          '</body></html>'
+        );
+        w.document.close();
+        setTimeout(() => { try { w.focus(); w.print(); } catch (e) {} }, 900);
+        showStatus('Opening print dialog for ' + ds.title + rangeTxt + ' — choose "Save as PDF" to download.');
+        return;
+      }
+      _downloadBlob(new Blob(['﻿' + _reportCsvText(ds, rows)], { type: 'text/csv;charset=utf-8' }),
+        ds.title.replace(/[^A-Za-z0-9]+/g, '_') + rangeTxt.replace(/[^A-Za-z0-9]+/g, '-') + '.csv');
+      showStatus('Excel (CSV) downloaded: ' + ds.title + ' (' + rows.length + ' row' + (rows.length === 1 ? '' : 's') + rangeTxt + ').');
     }
 
     // =========================================================================
