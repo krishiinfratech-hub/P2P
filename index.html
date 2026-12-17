@@ -783,17 +783,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                       <th scope="col" class="py-1.5 pl-1 w-6"><span class="sr-only">Delete</span></th>
                     </tr>
                   </thead>
-                  <tbody id="line-items-body" class="divide-y divide-outline-variant">
-                      <tr>
-                      <td class="py-1.5 pr-1 text-body-sm tabular-nums text-on-surface"><span data-design-text-token="body-sm">1</span></td>
-                      <td class="py-1.5 px-1"><select aria-label="Category row 1" onchange="refreshLineItemDropdowns()" class="w-full bg-surface-container-lowest text-on-surface border border-outline-variant rounded px-1.5 py-1 text-label-sm focus:border-primary focus:ring-0"><option selected>Steel</option><option>Cement</option><option>Pipes</option><option>Safety Material</option></select></td>
-                      <td class="py-1.5 px-1"><select aria-label="Type row 1" onchange="refreshLineItemDropdowns()" class="w-full bg-surface-container-lowest text-on-surface border border-outline-variant rounded px-1.5 py-1 text-label-sm focus:border-primary focus:ring-0"><option selected>TMT Steel</option><option>MS Plates</option></select></td>
-                      <td class="py-1.5 px-1"><select aria-label="Specification row 1" class="w-full bg-surface-container-lowest text-on-surface border border-outline-variant rounded px-1.5 py-1 text-label-sm focus:border-primary focus:ring-0"><option value="" selected>Choose Specification</option></select></td>
-                      <td class="py-1.5 px-1"><input type="text" value="" aria-label="Qty row 1" class="w-full bg-surface-container-lowest text-on-surface border border-outline-variant rounded px-1.5 py-1 text-label-sm tabular-nums focus:border-primary focus:ring-0"></td>
-                      <td class="py-1.5 px-1"><select aria-label="Unit row 1" class="w-full bg-surface-container-lowest text-on-surface border border-outline-variant rounded px-1 py-1 text-label-sm focus:border-primary focus:ring-0"><option selected>MT</option><option>Bags</option><option>Mtr</option><option>Nos</option></select></td>
-                      <td class="py-1.5 pl-1 text-right"><button type="button" onclick="removeRow(this)" aria-label="Delete row 1" class="text-error p-0.5 rounded hover:bg-surface-container-high"><span class="material-symbols-outlined text-[14px]" aria-hidden="true">delete</span></button></td>
-                    </tr>
-                    </tbody>
+                  <tbody id="line-items-body" class="divide-y divide-outline-variant"></tbody>
                 </table>
               </div>
 
@@ -827,9 +817,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                 <span data-design-text-token="label-md">Submit</span>
               </button>
 
-              <button data-component-id="button-secondary" data-component-type="button" onclick="resetPrFormFresh()" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center bg-surface-container-low text-on-surface border border-outline-variant px-2.5 py-1.5 rounded font-title text-label-md hover:bg-surface-container transition-colors duration-state-change ease-state-change">
-                <span data-design-text-token="label-md">New</span>
-              </button>
+              
 
               <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" onclick="openDynamicReceipt(&#39;req&#39;)" class="inline-flex items-center justify-center gap-1 bg-secondary-container text-on-secondary-container border border-outline-variant px-2.5 py-1.5 rounded font-title text-label-md hover:bg-surface-container transition-colors duration-state-change ease-state-change">
                 <span class="material-symbols-outlined text-[13px]" aria-hidden="true">receipt_long</span>
@@ -1065,7 +1053,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
             <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
               <span data-design-text-token="label-md" class="text-label-md text-on-surface">Lead Time</span>
-              <input type="text" placeholder="e.g. 3 Days" class="w-full bg-surface-container-lowest text-on-surface border border-outline-variant rounded px-2 py-1.5 text-body-sm focus:border-primary focus:ring-0">
+              <input type="text" placeholder="Enter lead time" class="w-full bg-surface-container-lowest text-on-surface border border-outline-variant rounded px-2 py-1.5 text-body-sm focus:border-primary focus:ring-0">
             </label>
 
             <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
@@ -1076,68 +1064,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
           <!-- Manual Line Item Quote Entry -->
           <div id="enq-quote-items" class="flex flex-col gap-gutter-sm pt-gutter-xs">
-            <div class="bg-surface-container border border-outline-variant rounded p-gutter-sm flex flex-col gap-gutter-xs">
-              <div class="flex items-center justify-between">
-                <span class="text-title-sm text-on-surface" data-design-text-token="title-sm">TMT Steel · 8 mm</span>
-                <span class="text-label-sm text-on-surface-variant tabular-nums" data-design-text-token="label-sm">Enquired: 5 MT</span>
-              </div>
-              <div class="grid grid-cols-3 gap-gutter-xs">
-                <label class="flex flex-col gap-0.5">
-                  <span class="text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Quoted Qty</span>
-                  <input type="text" value="5" class="w-full bg-surface-container-lowest text-on-surface border border-outline-variant rounded px-1.5 py-1 text-body-sm tabular-nums focus:border-primary focus:ring-0">
-                </label>
-                <label class="flex flex-col gap-0.5">
-                  <span class="text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Rate / MT (₹)</span>
-                  <input type="text" value="58,500" class="w-full bg-surface-container-lowest text-on-surface border border-outline-variant rounded px-1.5 py-1 text-body-sm tabular-nums focus:border-primary focus:ring-0">
-                </label>
-                <label class="flex flex-col gap-0.5">
-                  <span class="text-label-sm text-on-surface-variant" data-design-text-token="label-sm">GST %</span>
-                  <input type="text" value="18%" class="w-full bg-surface-container-lowest text-on-surface border border-outline-variant rounded px-1.5 py-1 text-body-sm tabular-nums focus:border-primary focus:ring-0">
-                </label>
-              </div>
-            </div>
-
-            <div class="bg-surface-container border border-outline-variant rounded p-gutter-sm flex flex-col gap-gutter-xs">
-              <div class="flex items-center justify-between">
-                <span class="text-title-sm text-on-surface" data-design-text-token="title-sm">TMT Steel · 12 mm</span>
-                <span class="text-label-sm text-on-surface-variant tabular-nums" data-design-text-token="label-sm">Enquired: 10 MT</span>
-              </div>
-              <div class="grid grid-cols-3 gap-gutter-xs">
-                <label class="flex flex-col gap-0.5">
-                  <span class="text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Quoted Qty</span>
-                  <input type="text" value="10" class="w-full bg-surface-container-lowest text-on-surface border border-outline-variant rounded px-1.5 py-1 text-body-sm tabular-nums focus:border-primary focus:ring-0">
-                </label>
-                <label class="flex flex-col gap-0.5">
-                  <span class="text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Rate / MT (₹)</span>
-                  <input type="text" value="57,800" class="w-full bg-surface-container-lowest text-on-surface border border-outline-variant rounded px-1.5 py-1 text-body-sm tabular-nums focus:border-primary focus:ring-0">
-                </label>
-                <label class="flex flex-col gap-0.5">
-                  <span class="text-label-sm text-on-surface-variant" data-design-text-token="label-sm">GST %</span>
-                  <input type="text" value="18%" class="w-full bg-surface-container-lowest text-on-surface border border-outline-variant rounded px-1.5 py-1 text-body-sm tabular-nums focus:border-primary focus:ring-0">
-                </label>
-              </div>
-            </div>
-
-            <div class="bg-surface-container border border-outline-variant rounded p-gutter-sm flex flex-col gap-gutter-xs">
-              <div class="flex items-center justify-between">
-                <span class="text-title-sm text-on-surface" data-design-text-token="title-sm">TMT Steel · 16 mm</span>
-                <span class="text-label-sm text-on-surface-variant tabular-nums" data-design-text-token="label-sm">Enquired: 15 MT</span>
-              </div>
-              <div class="grid grid-cols-3 gap-gutter-xs">
-                <label class="flex flex-col gap-0.5">
-                  <span class="text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Quoted Qty</span>
-                  <input type="text" value="15" class="w-full bg-surface-container-lowest text-on-surface border border-outline-variant rounded px-1.5 py-1 text-body-sm tabular-nums focus:border-primary focus:ring-0">
-                </label>
-                <label class="flex flex-col gap-0.5">
-                  <span class="text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Rate / MT (₹)</span>
-                  <input type="text" value="57,500" class="w-full bg-surface-container-lowest text-on-surface border border-outline-variant rounded px-1.5 py-1 text-body-sm tabular-nums focus:border-primary focus:ring-0">
-                </label>
-                <label class="flex flex-col gap-0.5">
-                  <span class="text-label-sm text-on-surface-variant" data-design-text-token="label-sm">GST %</span>
-                  <input type="text" value="18%" class="w-full bg-surface-container-lowest text-on-surface border border-outline-variant rounded px-1.5 py-1 text-body-sm tabular-nums focus:border-primary focus:ring-0">
-                </label>
-              </div>
-            </div>
+            <p class="text-label-sm text-on-surface-variant">Choose a PR first — quotation items will appear here.</p>
           </div>
 
           <div class="grid grid-cols-2 gap-gutter-sm pt-gutter-xs">
@@ -4936,12 +4863,16 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       _lastEnqItemsPr = prNo;
       if (!prNo) {
         wrap.innerHTML = '<p class="text-label-sm text-on-surface-variant col-span-full">Choose a PR first — its items will appear here for enquiry.</p>';
+        if (typeof updateEnquiryCategoryChips === 'function') updateEnquiryCategoryChips([]);
+        if (typeof refreshQuoteEntryRows === 'function') refreshQuoteEntryRows();
         if (typeof updateCounts === 'function') updateCounts();
         return;
       }
       const items = getPrItemsForEnquiry(prNo);
       if (!items.length) {
         wrap.innerHTML = '<p class="text-label-sm text-on-surface-variant col-span-full">No line items found for ' + escRecHtml(prNo) + '.</p>';
+        if (typeof updateEnquiryCategoryChips === 'function') updateEnquiryCategoryChips([]);
+        if (typeof refreshQuoteEntryRows === 'function') refreshQuoteEntryRows();
         if (typeof updateCounts === 'function') updateCounts();
         return;
       }
@@ -4986,8 +4917,31 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           (g.address ? '<p class="text-label-sm text-on-surface-variant">' + escRecHtml(g.address) + '</p>' : '') +
           '<div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-sm">' + catHtml + '</div></div>';
       }).join('');
+      if (typeof updateEnquiryCategoryChips === 'function') updateEnquiryCategoryChips(items);
       if (typeof updateCounts === 'function') updateCounts();
       if (typeof refreshQuoteEntryRows === 'function') refreshQuoteEntryRows();
+    }
+    function updateEnquiryCategoryChips(items) {
+      const counts = {};
+      (items || []).forEach(it => {
+        let c = (it.cat || '').trim();
+        if (!c || c.toLowerCase().includes('select')) {
+          const t = (it.type || '').toLowerCase();
+          c = t.includes('steel') || t.includes('plate') ? 'Steel' : t.includes('cement') ? 'Cement' : t.includes('pipe') ? 'Pipes' : 'Safety Material';
+        }
+        counts[c] = (counts[c] || 0) + 1;
+      });
+      document.querySelectorAll('#panel-enq .cat-chip').forEach(chip => {
+        const span = chip.querySelector('span');
+        if (!span) return;
+        const m = span.textContent.match(/^(.*?)\s*\(\d+\)\s*$/);
+        const label = m ? m[1].trim() : span.textContent.trim();
+        let n = 0;
+        if (label === 'All') n = (items || []).length;
+        else if (label === 'Safety') n = Object.keys(counts).filter(k => k.indexOf('Safety') === 0).reduce((sum, k) => sum + counts[k], 0);
+        else n = counts[label] || 0;
+        span.textContent = label + ' (' + n + ')';
+      });
     }
     function refreshQuoteEntryRows() {
       const wrap = document.getElementById('enq-quote-items');
@@ -4997,7 +4951,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       if (prNo && prNo === _lastQuotePrNo && wrap.children.length) return;
       _lastQuotePrNo = prNo;
       const items = getMergedPrItems(prNo);
-      if (!items.length) { wrap.innerHTML = ''; return; }
+      if (!items.length) { wrap.innerHTML = '<p class="text-label-sm text-on-surface-variant">Choose a PR first — quotation items will appear here.</p>'; return; }
       wrap.innerHTML = items.map(it => {
         const name = (it.type || it.cat || 'Material') + (it.spec && it.spec !== '—' ? ' · ' + it.spec : '');
         const unit = it.unit || 'Nos';
@@ -5007,11 +4961,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           '<span class="text-label-sm text-on-surface-variant tabular-nums" data-design-text-token="label-sm">Enquired: ' + escRecHtml((it.qty || '0') + ' ' + unit) + '</span></div>' +
           '<div class="grid grid-cols-3 gap-gutter-xs">' +
           '<label class="flex flex-col gap-0.5"><span class="text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Quoted Qty</span>' +
-          '<input type="text" value="' + escRecHtml(it.qty || '') + '" class="w-full bg-surface-container-lowest text-on-surface border border-outline-variant rounded px-1.5 py-1 text-body-sm tabular-nums focus:border-primary focus:ring-0"></label>' +
+          '<input type="text" placeholder="Enter qty" value="' + escRecHtml(it.qty || '') + '" class="w-full bg-surface-container-lowest text-on-surface border border-outline-variant rounded px-1.5 py-1 text-body-sm tabular-nums focus:border-primary focus:ring-0"></label>' +
           '<label class="flex flex-col gap-0.5"><span class="text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Rate / ' + escRecHtml(unit) + ' (₹)</span>' +
-          '<input type="text" placeholder="0" class="w-full bg-surface-container-lowest text-on-surface border border-outline-variant rounded px-1.5 py-1 text-body-sm tabular-nums focus:border-primary focus:ring-0"></label>' +
+          '<input type="text" placeholder="Enter rate" class="w-full bg-surface-container-lowest text-on-surface border border-outline-variant rounded px-1.5 py-1 text-body-sm tabular-nums focus:border-primary focus:ring-0"></label>' +
           '<label class="flex flex-col gap-0.5"><span class="text-label-sm text-on-surface-variant" data-design-text-token="label-sm">GST %</span>' +
-          '<input type="text" placeholder="0%" class="w-full bg-surface-container-lowest text-on-surface border border-outline-variant rounded px-1.5 py-1 text-body-sm tabular-nums focus:border-primary focus:ring-0"></label>' +
+          '<input type="text" placeholder="Enter GST %" class="w-full bg-surface-container-lowest text-on-surface border border-outline-variant rounded px-1.5 py-1 text-body-sm tabular-nums focus:border-primary focus:ring-0"></label>' +
           '</div></div>';
       }).join('');
     }
@@ -5332,7 +5286,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         rebuildSelectOptions(typeSel, types.map(t => ({ value: t, text: t })), 'Choose Type');
         if (curType && types.includes(curType)) typeSel.value = curType;
         else if (types.length) typeSel.value = types[0];
-        const specs = Array.from(new Set(mats.filter(m => (!catSel.value || m.cat === catSel.value) && (!typeSel.value || m.type === typeSel.value)).map(m => m.spec).filter(Boolean)));
+        const specs = Array.from(new Set(mats.filter(m => (!catSel.value || m.cat === catSel.value) && (!typeSel.value || m.type === typeSel.value)).flatMap(m => String(m.spec || '').split(',').map(x => x.trim()).filter(Boolean))));
         rebuildSelectOptions(specSel, specs.map(x => ({ value: x, text: x })), 'Choose Specification');
         if (curSpec && specs.includes(curSpec)) specSel.value = curSpec;
         else if (specs.length) specSel.value = specs[0];
@@ -5356,13 +5310,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       const projSel = document.getElementById('pr-project-select');
       if (projSel) projSel.value = '';
       const firstBody = document.querySelector('#line-items-body');
-      if (firstBody) {
-        const tpl = firstBody.querySelector('tr');
-        const html = tpl ? tpl.innerHTML : '';
-        firstBody.innerHTML = html ? '<tr>' + html + '</tr>' : '';
-        firstBody.querySelectorAll('input').forEach(i => { i.value = ''; });
-        if (typeof renumberRows === 'function') renumberRows(firstBody);
-      }
+      if (firstBody) firstBody.innerHTML = '';
       document.querySelectorAll('#pr-form .pr-location-card').forEach(card => {
         const sel = card.querySelector('select');
         if (sel) sel.value = '';
@@ -5480,10 +5428,20 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
     function removeRow(btn) {
       const tbody = btn?.closest('tbody') || document.getElementById('line-items-body');
-      if (tbody && tbody.children.length > 1) {
+      if (tbody && tbody.children.length >= 1) {
         btn.closest('tr').remove();
         renumberRows(tbody);
       }
+    }
+
+    function prLineCellsHtml(nextNum) {
+      return '<td class="py-1.5 pr-1 text-body-sm tabular-nums text-on-surface"><span data-design-text-token="body-sm">' + nextNum + '</span></td>' +
+        '<td class="py-1.5 px-1"><select aria-label="Category row ' + nextNum + '" onchange="refreshLineItemDropdowns()" class="w-full bg-surface-container-lowest text-on-surface placeholder-on-surface-variant border border-outline-variant rounded px-1.5 py-1 text-label-sm focus:border-primary focus:ring-0"><option value="" selected>Choose Category</option></select></td>' +
+        '<td class="py-1.5 px-1"><select aria-label="Type row ' + nextNum + '" onchange="refreshLineItemDropdowns()" class="w-full bg-surface-container-lowest text-on-surface placeholder-on-surface-variant border border-outline-variant rounded px-1.5 py-1 text-label-sm focus:border-primary focus:ring-0"><option value="" selected>Choose Type</option></select></td>' +
+        '<td class="py-1.5 px-1"><select aria-label="Specification row ' + nextNum + '" class="w-full bg-surface-container-lowest text-on-surface placeholder-on-surface-variant border border-outline-variant rounded px-1.5 py-1 text-label-sm focus:border-primary focus:ring-0"><option value="" selected>Choose Specification</option></select></td>' +
+        '<td class="py-1.5 px-1"><input type="text" placeholder="0" aria-label="Qty row ' + nextNum + '" class="w-full bg-surface-container-lowest text-on-surface placeholder-on-surface-variant border border-outline-variant rounded px-1.5 py-1 text-label-sm tabular-nums focus:border-primary focus:ring-0"></td>' +
+        '<td class="py-1.5 px-1"><select aria-label="Unit row ' + nextNum + '" class="w-full bg-surface-container-lowest text-on-surface placeholder-on-surface-variant border border-outline-variant rounded px-1 py-1 text-label-sm focus:border-primary focus:ring-0"><option value="" selected>Choose Unit</option></select></td>' +
+        '<td class="py-1.5 pl-1 text-right"><button type="button" onclick="removeRow(this)" aria-label="Delete row ' + nextNum + '" class="text-error p-0.5 rounded hover:bg-surface-container-high"><span class="material-symbols-outlined text-[14px]" aria-hidden="true">delete</span></button></td>';
     }
 
     function addRow(btn) {
@@ -5491,15 +5449,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       if (!tbody) return;
       const nextNum = tbody.children.length + 1;
       const tr = document.createElement('tr');
-      tr.innerHTML = `
-        <td class="py-1.5 pr-1 text-body-sm tabular-nums text-on-surface"><span data-design-text-token="body-sm">${nextNum}</span></td>
-        <td class="py-1.5 px-1"><select aria-label="Category row ${nextNum}" onchange="refreshLineItemDropdowns()" class="w-full bg-surface-container-lowest text-on-surface-variant border border-outline-variant rounded px-1.5 py-1 text-label-sm focus:border-primary focus:ring-0"><option value="" selected>Choose Category</option></select></td>
-        <td class="py-1.5 px-1"><select aria-label="Type row ${nextNum}" onchange="refreshLineItemDropdowns()" class="w-full bg-surface-container-lowest text-on-surface-variant border border-outline-variant rounded px-1.5 py-1 text-label-sm focus:border-primary focus:ring-0"><option value="" selected>Choose Type</option></select></td>
-        <td class="py-1.5 px-1"><select aria-label="Specification row ${nextNum}" class="w-full bg-surface-container-lowest text-on-surface placeholder-on-surface-variant border border-outline-variant rounded px-1.5 py-1 text-label-sm focus:border-primary focus:ring-0"><option value="" selected>Choose Specification</option></select></td>
-        <td class="py-1.5 px-1"><input type="text" placeholder="0" aria-label="Qty row ${nextNum}" class="w-full bg-surface-container-lowest text-on-surface-variant border border-outline-variant rounded px-1.5 py-1 text-label-sm tabular-nums focus:border-primary focus:ring-0"></td>
-        <td class="py-1.5 px-1"><select aria-label="Unit row ${nextNum}" class="w-full bg-surface-container-lowest text-on-surface border border-outline-variant rounded px-1 py-1 text-label-sm focus:border-primary focus:ring-0"><option value="" selected>Choose Unit</option></select></td>
-        <td class="py-1.5 pl-1 text-right"><button type="button" onclick="removeRow(this)" aria-label="Delete row ${nextNum}" class="text-error p-0.5 rounded hover:bg-surface-container-high"><span class="material-symbols-outlined text-[14px]" aria-hidden="true">delete</span></button></td>
-      `;
+      tr.innerHTML = prLineCellsHtml(nextNum);
       tbody.appendChild(tr);
       if (typeof refreshLineItemDropdowns === 'function') refreshLineItemDropdowns();
     }
@@ -5557,7 +5507,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                 <td class="py-1.5 px-1"><select aria-label="Category row 1" onchange="refreshLineItemDropdowns()" class="w-full bg-surface-container-lowest text-on-surface border border-outline-variant rounded px-1.5 py-1 text-label-sm focus:border-primary focus:ring-0"><option selected>Cement</option><option>Steel</option><option>Pipes</option><option>Safety Material</option></select></td>
                 <td class="py-1.5 px-1"><select aria-label="Type row 1" onchange="refreshLineItemDropdowns()" class="w-full bg-surface-container-lowest text-on-surface border border-outline-variant rounded px-1.5 py-1 text-label-sm focus:border-primary focus:ring-0"><option selected>OPC Cement</option><option>TMT Steel</option><option>HDPE Pipe</option></select></td>
                 <td class="py-1.5 px-1"><select aria-label="Specification row 1" class="w-full bg-surface-container-lowest text-on-surface border border-outline-variant rounded px-1.5 py-1 text-label-sm focus:border-primary focus:ring-0"><option value="" selected>Choose Specification</option></select></td>
-                <td class="py-1.5 px-1"><input type="text" value="250" aria-label="Qty row 1" class="w-full bg-surface-container-lowest text-on-surface border border-outline-variant rounded px-1.5 py-1 text-label-sm tabular-nums focus:border-primary focus:ring-0"></td>
+                <td class="py-1.5 px-1"><input type="text" placeholder="0" aria-label="Qty row 1" class="w-full bg-surface-container-lowest text-on-surface border border-outline-variant rounded px-1.5 py-1 text-label-sm tabular-nums focus:border-primary focus:ring-0"></td>
                 <td class="py-1.5 px-1"><select aria-label="Unit row 1" class="w-full bg-surface-container-lowest text-on-surface border border-outline-variant rounded px-1 py-1 text-label-sm focus:border-primary focus:ring-0"><option selected>Bags</option><option>MT</option><option>Mtr</option><option>Nos</option></select></td>
                 <td class="py-1.5 pl-1 text-right"><button type="button" onclick="removeRow(this)" aria-label="Delete row 1" class="text-error p-0.5 rounded hover:bg-surface-container-high"><span class="material-symbols-outlined text-[14px]" aria-hidden="true">delete</span></button></td>
               </tr>
@@ -5573,6 +5523,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       `;
       container.appendChild(card);
       if (typeof refreshPrSiteDropdowns === 'function') refreshPrSiteDropdowns();
+      if (typeof refreshLineItemDropdowns === 'function') refreshLineItemDropdowns();
     }
 
     function removePrLocation(btn) {
@@ -5720,8 +5671,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         const tbody = document.querySelector('#line-items-body');
         if (tbody) {
           const templateRow = tbody.querySelector('tr');
-          const rowHtml = templateRow ? templateRow.innerHTML : '';
-          tbody.innerHTML = draft.rows.map(() => '<tr>' + rowHtml + '</tr>').join('');
+          const rowHtml = templateRow ? templateRow.innerHTML : null;
+          tbody.innerHTML = draft.rows.map((r, i) => '<tr>' + (rowHtml || prLineCellsHtml(i + 1)) + '</tr>').join('');
           if (typeof refreshLineItemDropdowns === 'function') refreshLineItemDropdowns();
           draft.rows.forEach((r, i) => {
             const tr = tbody.children[i];
