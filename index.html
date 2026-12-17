@@ -5281,19 +5281,15 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         const cats = Array.from(new Set(mats.map(m => m.cat).filter(Boolean)));
         rebuildSelectOptions(catSel, cats.map(c => ({ value: c, text: c })), 'Choose Category');
         if (curCat && cats.includes(curCat)) catSel.value = curCat;
-        else if (cats.length) catSel.value = cats[0];
         const types = Array.from(new Set(mats.filter(m => !catSel.value || m.cat === catSel.value).map(m => m.type).filter(Boolean)));
         rebuildSelectOptions(typeSel, types.map(t => ({ value: t, text: t })), 'Choose Type');
         if (curType && types.includes(curType)) typeSel.value = curType;
-        else if (types.length) typeSel.value = types[0];
         const specs = Array.from(new Set(mats.filter(m => (!catSel.value || m.cat === catSel.value) && (!typeSel.value || m.type === typeSel.value)).flatMap(m => String(m.spec || '').split(',').map(x => x.trim()).filter(Boolean))));
         rebuildSelectOptions(specSel, specs.map(x => ({ value: x, text: x })), 'Choose Specification');
         if (curSpec && specs.includes(curSpec)) specSel.value = curSpec;
-        else if (specs.length) specSel.value = specs[0];
         const units = Array.from(new Set(mats.filter(m => (!catSel.value || m.cat === catSel.value) && (!typeSel.value || m.type === typeSel.value)).flatMap(m => m.units)));
         rebuildSelectOptions(unitSel, units.map(u => ({ value: u, text: u })), 'Choose Unit');
         if (curUnit && units.includes(curUnit)) unitSel.value = curUnit;
-        else if (units.length) unitSel.value = units[0];
       });
     }
     function resetPrFormFresh() {
@@ -5502,15 +5498,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               </tr>
             </thead>
             <tbody class="divide-y divide-outline-variant">
-              <tr>
-                <td class="py-1.5 pr-1 text-body-sm tabular-nums text-on-surface"><span>1</span></td>
-                <td class="py-1.5 px-1"><select aria-label="Category row 1" onchange="refreshLineItemDropdowns()" class="w-full bg-surface-container-lowest text-on-surface border border-outline-variant rounded px-1.5 py-1 text-label-sm focus:border-primary focus:ring-0"><option selected>Cement</option><option>Steel</option><option>Pipes</option><option>Safety Material</option></select></td>
-                <td class="py-1.5 px-1"><select aria-label="Type row 1" onchange="refreshLineItemDropdowns()" class="w-full bg-surface-container-lowest text-on-surface border border-outline-variant rounded px-1.5 py-1 text-label-sm focus:border-primary focus:ring-0"><option selected>OPC Cement</option><option>TMT Steel</option><option>HDPE Pipe</option></select></td>
-                <td class="py-1.5 px-1"><select aria-label="Specification row 1" class="w-full bg-surface-container-lowest text-on-surface border border-outline-variant rounded px-1.5 py-1 text-label-sm focus:border-primary focus:ring-0"><option value="" selected>Choose Specification</option></select></td>
-                <td class="py-1.5 px-1"><input type="text" placeholder="0" aria-label="Qty row 1" class="w-full bg-surface-container-lowest text-on-surface border border-outline-variant rounded px-1.5 py-1 text-label-sm tabular-nums focus:border-primary focus:ring-0"></td>
-                <td class="py-1.5 px-1"><select aria-label="Unit row 1" class="w-full bg-surface-container-lowest text-on-surface border border-outline-variant rounded px-1 py-1 text-label-sm focus:border-primary focus:ring-0"><option selected>Bags</option><option>MT</option><option>Mtr</option><option>Nos</option></select></td>
-                <td class="py-1.5 pl-1 text-right"><button type="button" onclick="removeRow(this)" aria-label="Delete row 1" class="text-error p-0.5 rounded hover:bg-surface-container-high"><span class="material-symbols-outlined text-[14px]" aria-hidden="true">delete</span></button></td>
-              </tr>
             </tbody>
           </table>
         </div>
