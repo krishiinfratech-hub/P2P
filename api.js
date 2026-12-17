@@ -140,6 +140,107 @@
     } catch (e) {}
   }
 
+  /* -------- Session countdown timer + 2-minute warning popup -------- */
+  var sessionTimerId = null;
+  var sessionWarnShownFor = null;
+  function fmtRemaining(ms) {
+    var s = Math.max(0, Math.ceil(ms / 1000));
+    var p = function (x) { return String(x).padStart(2, '0'); };
+    return p(Math.floor(s / 3600)) + ':' + p(Math.floor((s % 3600) / 60)) + ':' + p(s % 60);
+  }
+  function ensureSessionWarningModal() {
+    var modal = $('session-warning-modal');
+    if (modal) return modal;
+    modal = document.createElement('div');
+    modal.id = 'session-warning-modal';
+    modal.className = 'fixed inset-0 z-[95] bg-surface/80 backdrop-blur-sm hidden items-center justify-center p-gutter-sm';
+    modal.innerHTML =
+      '<div class="w-full max-w-sm bg-surface-container-low border border-outline-variant rounded-xl p-gutter-lg flex flex-col gap-gutter-md shadow-lg text-center" role="alertdialog" aria-label="Session expiring">' +
+      '<span class="material-symbols-outlined text-[32px] text-error self-center">timer_off</span>' +
+      '<h2 class="font-headline text-title-md text-on-surface">Session Expiring</h2>' +
+      '<p id="session-warning-text" class="text-body-sm text-on-surface-variant">Your session will expire soon.</p>' +
+      '<div class="flex items-center justify-center gap-2">' +
+      '<button type="button" id="session-continue-btn" class="inline-flex items-center gap-1.5 bg-primary-container text-on-primary-container px-4 py-2 rounded font-title text-label-md hover:opacity-90"><span class="material-symbols-outlined text-[15px]">play_arrow</span>Continue Session</button>' +
+      '<button type="button" id="session-end-btn" class="inline-flex items-center gap-1.5 bg-secondary-container text-on-secondary-container border border-outline-variant px-4 py-2 rounded font-title text-label-md hover:bg-surface-container">End Session</button>' +
+      '</div></div>';
+    document.body.appendChild(modal);
+    $('session-continue-btn').addEventListener('click', renewCurrentSession);
+    $('session-end-btn').addEventListener('click', function () {
+      hideSessionWarning();
+      window.handlePortalLogout();
+    });
+    return modal;
+  }
+  function showSessionWarning(remainingMs) {
+    var modal = ensureSessionWarningModal();
+    var txt = $('session-warning-text');
+    if (txt) txt.textContent = 'Your session will expire in ' + fmtRemaining(remainingMs) + '. Continue working?';
+    modal.classList.remove('hidden');
+    modal.classList.add('flex');
+  }
+  function hideSessionWarning() {
+    var modal = $('session-warning-modal');
+    if (modal) { modal.classList.add('hidden'); modal.classList.remove('flex'); }
+  }
+  function renewCurrentSession() {
+    if (!session || !session.token) return;
+    apiCall('renewSession', {}, { label: 'Extending your session…' }).then(function (res) {
+      session = { token: res.token, user: res.user || session.user, expiresAt: res.expiresAt };
+      saveSession();
+      sessionWarnShownFor = null;
+      hideSessionWarning();
+      tickSessionTimer();
+      toast('Session extended.');
+    }).catch(function (e) {
+      toast('Could not extend session: ' + e.message, true);
+    });
+  }
+  function tickSessionTimer() {
+    var el = $('session-timer');
+    if (!session || !session.expiresAt) {
+      if (el) el.classList.add('hidden');
+      return;
+    }
+    var remaining = new Date(session.expiresAt).getTime() - Date.now();
+    if (el) {
+      el.classList.remove('hidden');
+      el.textContent = 'Session: ' + fmtRemaining(remaining);
+      el.classList.toggle('text-error', remaining <= 120000);
+      el.classList.toggle('text-primary', remaining > 120000);
+    }
+    if (remaining <= 0) {
+      stopSessionTimer();
+      session = null;
+      saveSession();
+      window.handlePortalLogout();
+      var err = $('login-error-msg');
+      if (err) {
+        err.textContent = 'Session expired. Please sign in again.';
+        err.classList.remove('hidden');
+      }
+      return;
+    }
+    if (remaining <= 120000) {
+      if (sessionWarnShownFor !== session.expiresAt) {
+        sessionWarnShownFor = session.expiresAt;
+        showSessionWarning(remaining);
+      } else {
+        var modal = $('session-warning-modal');
+        if (modal && !modal.classList.contains('hidden')) showSessionWarning(remaining);
+      }
+    }
+  }
+  function startSessionTimer() {
+    tickSessionTimer();
+    if (!sessionTimerId) sessionTimerId = setInterval(tickSessionTimer, 1000);
+  }
+  function stopSessionTimer() {
+    if (sessionTimerId) { clearInterval(sessionTimerId); sessionTimerId = null; }
+    hideSessionWarning();
+    var el = $('session-timer');
+    if (el) el.classList.add('hidden');
+  }
+
   /* --------------------------- record cache ---------------------------- */
   var KEYFIELDS = {
     users: ['username'], projects: ['name'], locations: ['project', 'name'],
@@ -1040,6 +1141,7 @@
     loadDrafts(data);
     renderInbox();
     refreshTableFilters();
+    safeCall('refreshAllDropdowns');
   }
   function processBootstrapData(data) {
     data = data || {};
@@ -1113,6 +1215,7 @@
       .then(function (got) {
         session = { token: got.token, user: got.user, expiresAt: got.expiresAt };
         saveSession();
+        startSessionTimer();
         enterPortalWithUser(got.user);
         var form = $('portal-login-form'); if (form) form.reset();
         safeCall('closeLoginModal');
@@ -1125,6 +1228,7 @@
   };
 
   window.handlePortalLogout = function () {
+    stopSessionTimer();
     var token = session && session.token;
     session = null; saveSession();
     cache = {}; cacheSettings = {};
@@ -1164,6 +1268,7 @@
     return function () {
       renderInbox();
       refreshTableFilters();
+      safeCall('refreshAllDropdowns');
       if (label) toast(label);
     };
   }
@@ -1213,6 +1318,11 @@
       window.sendEnquiry = function () {
         var r = origSendEnquiry.apply(this, arguments);
         Promise.resolve(r).then(function () {
+          // Respect the original function's validation gate: no PR chosen or
+          // no items selected -> the original did not send, so do not sync.
+          var prSel = $('enq-pr-select');
+          if (!prSel || !prSel.value) return null;
+          if (document.querySelectorAll('#panel-enq .item-check:checked').length === 0) return null;
           var items = Array.from(document.querySelectorAll('#panel-enq .item-check:checked')).map(function (cb) {
             var tr = cb.closest('tr');
             var group = cb.closest('.category-group');
@@ -1285,7 +1395,12 @@
       window.submitGrn = function () {
         var r = origSubmitGrn.apply(this, arguments);
         Promise.resolve(r).then(function () {
-          var invNo = ($('inv-no') ? $('inv-no').value.trim() : '') || 'TIT/INV/2026-412';
+          // Respect the original validation gate (PO + location + number + date).
+          if (!$('grn-po') || !$('grn-po').value) return null;
+          if (!$('grn-loc') || !$('grn-loc').value) return null;
+          if (!$('inv-no') || !$('inv-no').value.trim()) return null;
+          if (!$('inv-date') || !$('inv-date').value.trim()) return null;
+          var invNo = $('inv-no').value.trim();
           var poRef = $('grn-po') ? $('grn-po').value : '';
           var poRec = cacheGet('pos', { poNo: poRef }) || {};
           var locLabel = '';
@@ -1357,7 +1472,7 @@
         var r = origSavePayment.apply(this, arguments);
         Promise.resolve(r).then(function () {
           var sel = $('pay-invoice-select');
-          var label = sel && sel.selectedIndex >= 0 ? sel.options[sel.selectedIndex].text.split(' · ')[0].trim() : '';
+          var label = (sel && sel.value && sel.selectedIndex >= 0) ? sel.options[sel.selectedIndex].text.split(' · ')[0].trim() : '';
           if (!label) return null;
           var invRec = cacheGet('invoices', { invNo: label }) || {};
           var balanceText = $('pay-balance') ? $('pay-balance').value : '';
@@ -1551,6 +1666,7 @@
       return;
     }
     enterPortalWithUser(session.user || {});
+    startSessionTimer();
     bootstrapAndRender().then(function () {
       toast('Connected to Google Sheets — portal data loaded.');
     }).catch(function (err) {
