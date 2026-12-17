@@ -513,7 +513,7 @@
     return store.map(function (d) {
       return {
         id: d.id, quoteNo: d.quoteNo || '', quoteDate: d.quoteDate || '', leadTime: d.leadTime || '',
-        vendor: d.vendor || '', valuesJson: JSON.stringify(d.values || [])
+        vendor: d.vendor || '', valuesJson: JSON.stringify(d.values || []), prRef: d.prRef || ''
       };
     });
   }
@@ -1109,7 +1109,7 @@
         enqDraftsStore.length = 0;
         (data.enqDrafts || []).forEach(function (r) {
           var values = []; try { values = JSON.parse(r.valuesJson || '[]'); } catch (e) {}
-          enqDraftsStore.push({ id: r.id, quoteNo: r.quoteNo, quoteDate: r.quoteDate, leadTime: r.leadTime, vendor: r.vendor, values: values });
+          enqDraftsStore.push({ id: r.id, quoteNo: r.quoteNo, quoteDate: r.quoteDate, leadTime: r.leadTime, vendor: r.vendor, values: values, prRef: r.prRef || '' });
         });
         try { enqDraftSeq = nextSeq(enqDraftsStore); } catch (e) {}
         safeCall('renderEnqDrafts');
@@ -1150,6 +1150,11 @@
       else cacheSet(entity, data[entity]);
     });
     cacheSettings = data.settings || {};
+    // Expose PR line items by PR number for the Enquiry section item list.
+    window.__portalPrItems = {};
+    (data.prs || []).forEach(function (r) {
+      try { window.__portalPrItems[r.prNo] = JSON.parse(r.itemsJson || '[]'); } catch (e) {}
+    });
     // Receipt numbering counters (Enquiry / GRN / Payment voucher numbers).
     window.__portalEnqCount = (data.enquiries || []).length;
     window.__portalGrnCount = (data.invoices || []).length;
@@ -1284,6 +1289,8 @@
         Promise.resolve(r).then(function () {
           var records = scrPRs();
           if (snap && snap.prNo) {
+            window.__portalPrItems = window.__portalPrItems || {};
+            window.__portalPrItems[snap.prNo] = snap.rows || [];
             records = records.map(function (rec) {
               if (rec.prNo === snap.prNo) {
                 rec.itemsJson = JSON.stringify(snap.rows || []);
