@@ -554,9 +554,9 @@
         : (r.status === 'Enquiry Sent'
           ? 'bg-surface-container border border-outline-variant text-primary'
           : 'bg-surface-container border border-outline-variant text-on-surface-variant');
-      return '<tr data-status="' + esc(r.status) + '" data-project="' + esc(r.projectCode) + '" data-categories="' + esc(r.categories) + '" data-date="' + esc(r.prDate) + '" class="border-b border-outline-variant hover:bg-surface-container/60">' +
+      return '<tr data-status="' + esc(r.status) + '" data-project="' + esc(r.projectCode) + '" data-categories="' + esc(r.categories) + '" data-date="' + esc(r.prDate) + '" data-items-json="' + esc(r.itemsJson || '') + '" class="border-b border-outline-variant hover:bg-surface-container/60">' +
         '<td class="border-r border-outline-variant bg-surface-container px-2 py-2 font-mono text-label-sm text-on-surface-variant text-center tabular-nums"><span data-design-text-token="label-sm">' + (i + 1) + '</span></td>' +
-        '<td class="border-r border-outline-variant px-3 py-2 font-mono text-mono-sm text-primary whitespace-nowrap"><span data-design-text-token="mono-sm">' + esc(r.prNo) + '</span></td>' +
+        '<td class="border-r border-outline-variant px-3 py-2 font-mono text-mono-sm text-primary whitespace-nowrap cursor-pointer" title="Click to view PR details"><span data-design-text-token="mono-sm">' + esc(r.prNo) + '</span></td>' +
         '<td class="border-r border-outline-variant px-3 py-2 text-body-sm text-on-surface tabular-nums whitespace-nowrap"><span data-design-text-token="body-sm">' + esc(r.prDate) + '</span></td>' +
         '<td class="border-r border-outline-variant px-3 py-2 text-body-sm text-on-surface tabular-nums whitespace-nowrap"><span data-design-text-token="body-sm">' + esc(r.neededBy) + '</span></td>' +
         '<td class="border-r border-outline-variant px-3 py-2 text-body-sm text-on-surface whitespace-nowrap"><span data-design-text-token="body-sm">' + esc(r.projectText) + '</span></td>' +
@@ -585,7 +585,7 @@
       var statusCls = r.status === 'Pending Delivery' ? 'text-error' : '';
       return '<tr data-status="' + esc(r.status) + '" data-vendor="' + esc(r.vendor) + '" data-pr="' + esc(r.prRef) + '" data-date="' + esc(r.orderDate) + '" class="' + rowAlt(i, 'border-b border-outline-variant hover:bg-surface-container/60') + '">' +
         '<td class="border-r border-outline-variant bg-surface-container px-2 py-2 font-mono text-label-sm text-on-surface-variant text-center tabular-nums"><span data-design-text-token="label-sm">' + (i + 1) + '</span></td>' +
-        '<td class="border-r border-outline-variant px-3 py-2 font-mono text-mono-sm text-primary whitespace-nowrap">' + poCell + '</td>' +
+        '<td class="border-r border-outline-variant px-3 py-2 font-mono text-mono-sm text-primary whitespace-nowrap cursor-pointer" title="Click to view PO details">' + poCell + '</td>' +
         '<td class="border-r border-outline-variant px-3 py-2 text-body-sm text-on-surface whitespace-nowrap"><span data-design-text-token="body-sm">' + esc(r.vendor) + '</span></td>' +
         '<td class="border-r border-outline-variant px-3 py-2 font-mono text-mono-sm text-on-surface-variant whitespace-nowrap"><span data-design-text-token="mono-sm">' + esc(r.prRef) + '</span></td>' +
         '<td class="border-r border-outline-variant px-3 py-2 text-body-sm text-on-surface-variant tabular-nums whitespace-nowrap"><span data-design-text-token="body-sm">' + esc(r.orderDate) + '</span></td>' +
@@ -605,10 +605,10 @@
       var pdfCell = r.pdfFileId
         ? '<button type="button" data-pdf-file-id="' + esc(r.pdfFileId) + '" class="underline hover:opacity-80" title="Download from Google Drive">' + esc(pdfLabel) + '</button>'
         : '<span data-design-text-token="label-sm">' + esc(pdfLabel) + '</span>';
-      return '<tr data-status="' + esc(r.qcStatus) + '" data-vendor="' + esc(r.vendor) + '" data-po="' + esc(r.poRef) + '" data-date="' + esc(r.recvDate) + '" class="' + rowAlt(i, 'border-b border-outline-variant hover:bg-surface-container/60') + '">' +
+      return '<tr data-status="' + esc(r.qcStatus) + '" data-vendor="' + esc(r.vendor) + '" data-po="' + esc(r.poRef) + '" data-date="' + esc(r.recvDate) + '" data-taxable="' + esc(r.taxable || '') + '" data-gst-amt="' + esc(r.gstAmt || '') + '" class="' + rowAlt(i, 'border-b border-outline-variant hover:bg-surface-container/60') + '">' +
         '<td class="border-r border-outline-variant bg-surface-container px-2 py-2 font-mono text-label-sm text-on-surface-variant text-center tabular-nums"><span data-design-text-token="label-sm">' + (i + 1) + '</span></td>' +
         '<td class="border-r border-outline-variant px-3 py-2 font-mono text-mono-sm text-on-surface-variant whitespace-nowrap"><span data-design-text-token="mono-sm">' + esc(r.grnNo) + '</span></td>' +
-        '<td class="border-r border-outline-variant px-3 py-2 font-mono text-mono-sm text-primary whitespace-nowrap"><span data-design-text-token="mono-sm">' + esc(r.invNo) + '</span></td>' +
+        '<td class="border-r border-outline-variant px-3 py-2 font-mono text-mono-sm text-primary whitespace-nowrap cursor-pointer" title="Click to view invoice details"><span data-design-text-token="mono-sm">' + esc(r.invNo) + '</span></td>' +
         '<td class="border-r border-outline-variant px-3 py-2 text-body-sm text-on-surface tabular-nums whitespace-nowrap"><span data-design-text-token="body-sm">' + esc(r.recvDate) + '</span></td>' +
         '<td class="border-r border-outline-variant px-3 py-2 font-mono text-mono-sm text-on-surface-variant whitespace-nowrap"><span data-design-text-token="mono-sm">' + esc(r.poRef) + '</span></td>' +
         '<td class="border-r border-outline-variant px-3 py-2 text-body-sm text-on-surface whitespace-nowrap"><span data-design-text-token="body-sm">' + esc(r.vendor) + '</span></td>' +
@@ -628,7 +628,7 @@
         : 'bg-surface-container border border-outline-variant text-on-surface-variant';
       return '<tr data-status="' + esc(r.status) + '" data-vendor="' + esc(r.vendor) + '" data-aging="' + esc(r.aging) + '" data-due="' + esc(r.dueDate) + '" class="' + rowAlt(i, 'border-b border-outline-variant hover:bg-surface-container/60') + '">' +
         '<td class="border-r border-outline-variant bg-surface-container px-2 py-2 font-mono text-label-sm text-on-surface-variant text-center tabular-nums"><span data-design-text-token="label-sm">' + (i + 1) + '</span></td>' +
-        '<td class="border-r border-outline-variant px-3 py-2 font-mono text-mono-sm text-primary whitespace-nowrap"><span data-design-text-token="mono-sm">' + esc(r.invoiceLabel) + '</span></td>' +
+        '<td class="border-r border-outline-variant px-3 py-2 font-mono text-mono-sm text-primary whitespace-nowrap cursor-pointer" title="Click to view payment details"><span data-design-text-token="mono-sm">' + esc(r.invoiceLabel) + '</span></td>' +
         '<td class="border-r border-outline-variant px-3 py-2 text-body-sm text-on-surface whitespace-nowrap"><span data-design-text-token="body-sm">' + esc(r.vendor) + '</span></td>' +
         '<td class="border-r border-outline-variant px-3 py-2 font-mono text-mono-sm text-on-surface text-right tabular-nums whitespace-nowrap"><span data-design-text-token="mono-sm">' + esc(fmtInr(r.invoiceTotal)) + '</span></td>' +
         '<td class="border-r border-outline-variant px-3 py-2 font-mono text-mono-sm text-on-surface text-right tabular-nums whitespace-nowrap"><span data-design-text-token="mono-sm">' + esc(fmtInr(r.advance)) + '</span></td>' +
@@ -777,7 +777,7 @@
       return inboxRow(idxCell(i) + monoCell(r.prNo, true) + textCell(r.neededBy) +
         textCell(r.projectText) + textCell(r.categories, 'text-on-surface-variant') +
         '<td class="border-r border-outline-variant px-2.5 py-1.5 font-mono text-mono-sm text-on-surface text-right tabular-nums"><span data-design-text-token="mono-sm">' + esc(r.itemCount) + '</span></td>',
-        actionBtn('Send Enquiry →', "switchModule('enq')"));
+        actionBtn('Send Enquiry →', "openEnquiryForPr('" + esc(r.prNo) + "')"));
     }).join('');
     t = $('inbox-tbl-enq') && $('inbox-tbl-enq').querySelector('tbody');
     if (t) t.innerHTML = enqPending.map(function (r, i) {

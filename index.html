@@ -1016,9 +1016,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <span class="material-symbols-outlined text-[15px]" aria-hidden="true">send</span>
               <span id="send-enquiry-label" data-design-text-token="title-sm">Send Enquiry (4 items)</span>
             </button>
-            <p id="enquiry-sent-msg" class="hidden text-label-sm text-primary" data-design-text-token="label-sm">
-              Enquiry ENQ/0001 created. Receipt generated for selected items.
-            </p>
+            <p id="enquiry-sent-msg" class="hidden text-label-sm text-primary" data-design-text-token="label-sm"></p>
           </div>
         </section>
 
@@ -4898,7 +4896,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           const rows = groups[cat].map(it => {
             const typeText = (it.type || it.cat || 'Material') + (it.spec && it.spec !== '—' ? ' · ' + it.spec : '');
             const qtyText = (it.qty || '0') + ' ' + (it.unit || 'Nos');
-            return '<label class="flex items-center justify-between gap-2 py-1 cursor-pointer">' +
+            return '<label class="flex items-center justify-between gap-2 py-1 cursor-pointer" data-item-type="' + escRecHtml(it.type || it.cat || '') + '" data-item-spec="' + escRecHtml(it.spec || '—') + '" data-item-qty="' + escRecHtml(it.qty || '0') + '" data-item-unit="' + escRecHtml(it.unit || 'Nos') + '" data-item-cat="' + escRecHtml(cat) + '">' +
               '<span class="inline-flex items-center gap-2">' +
               '<input type="checkbox" class="item-check rounded bg-surface-container-lowest border-outline-variant text-primary-container focus:ring-0" onchange="updateCounts()">' +
               '<span class="text-body-sm text-on-surface" data-design-text-token="body-sm">' + escRecHtml(typeText) + '</span></span>' +
@@ -4922,26 +4920,28 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       if (typeof refreshQuoteEntryRows === 'function') refreshQuoteEntryRows();
     }
     function updateEnquiryCategoryChips(items) {
+      const firstChip = document.querySelector('#panel-enq .cat-chip');
+      const wrap = firstChip ? firstChip.parentElement : null;
+      if (!wrap) return;
       const counts = {};
+      const order = [];
       (items || []).forEach(it => {
         let c = (it.cat || '').trim();
         if (!c || c.toLowerCase().includes('select')) {
           const t = (it.type || '').toLowerCase();
           c = t.includes('steel') || t.includes('plate') ? 'Steel' : t.includes('cement') ? 'Cement' : t.includes('pipe') ? 'Pipes' : 'Safety Material';
         }
-        counts[c] = (counts[c] || 0) + 1;
+        if (!counts[c]) { counts[c] = 0; order.push(c); }
+        counts[c]++;
       });
-      document.querySelectorAll('#panel-enq .cat-chip').forEach(chip => {
-        const span = chip.querySelector('span');
-        if (!span) return;
-        const m = span.textContent.match(/^(.*?)\s*\(\d+\)\s*$/);
-        const label = m ? m[1].trim() : span.textContent.trim();
-        let n = 0;
-        if (label === 'All') n = (items || []).length;
-        else if (label === 'Safety') n = Object.keys(counts).filter(k => k.indexOf('Safety') === 0).reduce((sum, k) => sum + counts[k], 0);
-        else n = counts[label] || 0;
-        span.textContent = label + ' (' + n + ')';
+      const activeChip = wrap.querySelector('.cat-chip.bg-primary-container');
+      const activeCat = activeChip ? activeChip.textContent.replace(/\(\d+\)\s*$/, '').trim() : 'All';
+      const chipCls = (active) => 'cat-chip ' + (active ? 'bg-primary-container text-on-primary-container' : 'bg-secondary-container text-on-secondary-container border border-outline-variant') + ' px-2.5 py-1 rounded-full text-label-md font-title';
+      let html = '<button type="button" onclick="filterCategory(\'all\', this)" class="' + chipCls(activeCat === 'All') + '"><span data-design-text-token="label-md">All (' + (items || []).length + ')</span></button>';
+      order.forEach(c => {
+        html += '<button type="button" onclick="filterCategory(\'' + c.replace(/'/g, String.fromCharCode(92, 39)) + '\', this)" class="' + chipCls(c === activeCat) + '"><span data-design-text-token="label-md">' + escRecHtml(c) + ' (' + counts[c] + ')</span></button>';
       });
+      wrap.innerHTML = html;
     }
     function refreshQuoteEntryRows() {
       const wrap = document.getElementById('enq-quote-items');
@@ -5413,6 +5413,16 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       else if (typeof recalcPoTotals === 'function') recalcPoTotals();
     }
 
+    function openEnquiryForPr(prNo) {
+      if (typeof refreshEnquiryPrDropdown === 'function') refreshEnquiryPrDropdown();
+      const sel = document.getElementById('enq-pr-select');
+      if (sel && prNo) {
+        sel.value = prNo;
+        if (typeof onEnquiryPrChange === 'function') onEnquiryPrChange();
+      }
+      switchModule('enq');
+    }
+
     function renumberRows(tbody) {
       const target = tbody || document.getElementById('line-items-body');
       if (!target) return;
@@ -5732,7 +5742,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         tr.className = 'border-t border-outline-variant hover:bg-surface-container/60';
         tr.innerHTML = `
           <td class="border-r border-outline-variant bg-surface-container px-2 py-2 font-mono text-label-sm text-on-surface-variant text-center tabular-nums"><span data-design-text-token="label-sm">${nextIdx}</span></td>
-          <td class="border-r border-outline-variant px-3 py-2 font-mono text-mono-sm text-primary whitespace-nowrap"><span data-design-text-token="mono-sm">${prNo}</span></td>
+          <td class="border-r border-outline-variant px-3 py-2 font-mono text-mono-sm text-primary whitespace-nowrap cursor-pointer" title="Click to view PR details"><span data-design-text-token="mono-sm">${prNo}</span></td>
           <td class="border-r border-outline-variant px-3 py-2 text-body-sm text-on-surface tabular-nums whitespace-nowrap"><span data-design-text-token="body-sm">${prDate}</span></td>
           <td class="border-r border-outline-variant px-3 py-2 text-body-sm text-on-surface tabular-nums whitespace-nowrap"><span data-design-text-token="body-sm">${neededBy}</span></td>
           <td class="border-r border-outline-variant px-3 py-2 text-body-sm text-on-surface whitespace-nowrap"><span data-design-text-token="body-sm">${projectText}</span></td>
@@ -5864,6 +5874,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       if (document.querySelectorAll('#panel-enq .item-check:checked').length === 0) { _warn('Please select at least one item to enquire.'); return; }
       document.getElementById('enquiry-sent-msg').classList.remove('hidden');
       toggleEnquiryReceipt(true);
+      const _pill = document.getElementById('enq-rec-no-pill');
+      const _mn = document.getElementById('enquiry-sent-msg');
+      if (_mn) _mn.textContent = 'Enquiry ' + (_pill ? _pill.textContent : '') + ' created. Receipt generated for selected items.';
     }
 
     // =========================================================================
@@ -6646,6 +6659,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             : '<span class="inline-block text-label-sm bg-surface-container border border-outline-variant text-error px-2 py-0.5 rounded" data-design-text-token="label-sm">QC Hold</span>';
           const _tr = document.createElement('tr');
           _tr.dataset.status = _qc; _tr.dataset.vendor = _vendorLbl; _tr.dataset.po = _poRef; _tr.dataset.date = _recvDate;
+          _tr.dataset.taxable = document.getElementById('inv-taxable')?.value || '';
+          _tr.dataset.gstAmt = document.getElementById('inv-gst-amt')?.value || '';
           _tr.className = 'border-b border-outline-variant hover:bg-surface-container/60';
           _tr.innerHTML =
             '<td class="border-r border-outline-variant bg-surface-container px-2 py-2 font-mono text-label-sm text-on-surface-variant text-center tabular-nums"><span data-design-text-token="label-sm">' + _nextIdx + '</span></td>' +
@@ -7125,23 +7140,88 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     function bindRowClickAutofill() {
       const prTbody = document.getElementById('submitted-pr-tbody');
       if (prTbody) {
-        prTbody.querySelectorAll('tr').forEach(tr => tr.classList.add('cursor-pointer'));
         prTbody.addEventListener('click', e => {
           const tr = e.target.closest('tr');
           if (!tr) return;
+          const clickedTd = e.target.closest('td');
           const cells = tr.querySelectorAll('td');
-          if (cells.length < 6) return;
+          if (!clickedTd || clickedTd !== cells[1] || cells.length < 6) return;
           showPrEntryWorkspace();
           const form = document.getElementById('pr-form');
           if (form) {
-            const inputs = form.querySelectorAll('input');
-            if (inputs[0]) inputs[0].value = cells[1].textContent.trim();
-            if (inputs[1]) inputs[1].value = cells[2].textContent.trim();
-            if (inputs[2]) inputs[2].value = cells[3].textContent.trim();
-            if (inputs[3]) inputs[3].value = cells[5].textContent.trim();
-            const projSel = form.querySelector('select');
-            if (projSel) projSel.value = (tr.dataset.project || '').includes('LC-37') ? 'lc37' : 'lc36';
+            const textInputs = Array.from(form.querySelectorAll('input[type="text"]'));
+            const prNoInput = document.getElementById('pr-number-input');
+            if (prNoInput) prNoInput.value = cells[1].textContent.trim();
+            if (textInputs[0]) textInputs[0].value = cells[5].textContent.trim();
+            if (textInputs[2]) textInputs[2].value = cells[2].textContent.trim();
+            if (textInputs[3]) textInputs[3].value = cells[3].textContent.trim();
+            const projSel = document.getElementById('pr-project-select');
+            if (projSel) {
+              const wantText = cells[4].textContent.trim();
+              const wantCode = tr.dataset.project || '';
+              const matched = Array.from(projSel.options).find(o => o.text === wantText || o.value === wantCode);
+              if (matched) projSel.value = matched.value;
+            }
+            try {
+              const b = getProjectBillingForReceipt(cells[4].textContent.trim());
+              const ta = form.querySelector('textarea');
+              if (ta) ta.value = `${b.entity}\nRegistered billing address\n${b.address}`;
+              if (textInputs[4] && b.gstin) textInputs[4].value = b.gstin;
+            } catch (err) {}
+            try {
+              let items = [];
+              try {
+                if (window.__portalPrItems && window.__portalPrItems[cells[1].textContent.trim()]) items = window.__portalPrItems[cells[1].textContent.trim()];
+                else if (tr.dataset.itemsJson) items = JSON.parse(tr.dataset.itemsJson) || [];
+              } catch (err) {}
+              const container = document.getElementById('pr-locations-section');
+              if ( container && items.length) {
+                const groups = [];
+                const byLoc = {};
+                items.forEach(it => {
+                  const site = it.locSite || cells[4].textContent.trim();
+                  if (!byLoc[site]) { byLoc[site] = { site: site, address: it.locAddress || '', contact: it.locContact || '', items: [] }; groups.push(byLoc[site]); }
+                  byLoc[site].items.push(it);
+                });
+                while (container.querySelectorAll('.pr-location-card').length < groups.length) addPrLocation();
+                const allCards = Array.from(container.querySelectorAll('.pr-location-card'));
+                allCards.slice(groups.length).forEach(c => c.remove());
+                if (typeof refreshPrSiteDropdowns === 'function') refreshPrSiteDropdowns();
+                groups.forEach((g, gi) => {
+                  const card = container.querySelectorAll('.pr-location-card')[gi];
+                  if (!card) return;
+                  const siteSel = card.querySelector('select');
+                  if (siteSel) {
+                    const opt = Array.from(siteSel.options).find(o => o.text === g.site || o.value === g.site);
+                    if (opt) { siteSel.value = opt.value; if (typeof onPrLocationChange === 'function') onPrLocationChange(siteSel); }
+                  }
+                  const ta2 = card.querySelector('textarea');
+                  if (ta2 && g.address) ta2.value = g.address;
+                  const cInp = card.querySelector('input[type="text"]');
+                  if (cInp && g.contact) cInp.value = g.contact;
+                  const tbody2 = card.querySelector('tbody');
+                  if (tbody2) {
+                    tbody2.innerHTML = g.items.map((r, ii) => '<tr>' + prLineCellsHtml(ii + 1) + '</tr>').join('');
+                    if (typeof refreshLineItemDropdowns === 'function') refreshLineItemDropdowns();
+                    g.items.forEach((r, ii) => {
+                      const tr2 = tbody2.children[ii];
+                      if (!tr2) return;
+                      const sels2 = tr2.querySelectorAll('select');
+                      const inps2 = tr2.querySelectorAll('input');
+                      const setSel2 = (el, val) => { if (!el || !val) return; for (let j = 0; j < el.options.length; j++) { if (el.options[j].text === val || el.options[j].value === val) { el.selectedIndex = j; break; } } };
+                      setSel2(sels2[0], r.cat); setSel2(sels2[1], r.type); setSel2(sels2[2], r.spec); setSel2(sels2[3], r.unit);
+                      if (inps2[0]) inps2[0].value = r.qty || '';
+                    });
+                    if (typeof renumberRows === 'function') renumberRows(tbody2);
+                  }
+                });
+              }
+            } catch (err) {}
           }
+          // onPrLocationChange() may have overwritten the PR number with the
+          // next-number suggestion — restore the clicked PR number for viewing.
+          const _pn = document.getElementById('pr-number-input');
+          if (_pn) _pn.value = cells[1].textContent.trim();
           setWorkspaceLock('pr', true);
           window.scrollTo({ top: 0, behavior: 'smooth' });
         });
@@ -7149,22 +7229,23 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
       const poTbody = document.getElementById('issued-po-tbody');
       if (poTbody) {
-        poTbody.querySelectorAll('tr').forEach(tr => tr.classList.add('cursor-pointer'));
         poTbody.addEventListener('click', e => {
+          if (e.target.closest('button')) return;
           const tr = e.target.closest('tr');
           if (!tr) return;
+          const clickedTd = e.target.closest('td');
           const cells = tr.querySelectorAll('td');
-          if (cells.length < 5) return;
+          if (!clickedTd || clickedTd !== cells[1] || cells.length < 5) return;
           showPoEntryWorkspace();
           const ws = document.getElementById('po-entry-workspace');
           if (ws) {
             const poNum = document.getElementById('po-number');
             if (poNum) poNum.value = cells[1].textContent.trim();
             const metaInputs = ws.querySelectorAll('section input[type="text"]');
-            if (metaInputs[1]) metaInputs[1].value = cells[2].textContent.trim();
-            if (metaInputs[2]) metaInputs[2].value = cells[3].textContent.trim();
+            if (metaInputs[1]) metaInputs[1].value = cells[4].textContent.trim();
+            if (metaInputs[2]) metaInputs[2].value = cells[5].textContent.trim();
             const vName = document.getElementById('vendor-name');
-            if (vName) vName.textContent = cells[4].textContent.trim();
+            if (vName) vName.textContent = cells[2].textContent.trim();
           }
           setWorkspaceLock('po', true);
           window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -7173,19 +7254,20 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
       const invTbody = document.getElementById('received-inv-tbody');
       if (invTbody) {
-        invTbody.querySelectorAll('tr').forEach(tr => tr.classList.add('cursor-pointer'));
         invTbody.addEventListener('click', e => {
+          if (e.target.closest('button')) return;
           const tr = e.target.closest('tr');
           if (!tr) return;
+          const clickedTd = e.target.closest('td');
           const cells = tr.querySelectorAll('td');
-          if (cells.length < 8) return;
+          if (!clickedTd || clickedTd !== cells[2] || cells.length < 8) return;
           showInvEntryWorkspace();
           const poSel = document.getElementById('grn-po');
-          const poRef = cells[3].textContent.trim();
+          const poRef = cells[4].textContent.trim();
           if (poSel) {
-            Array.from(poSel.options).forEach(opt => {
-              if (opt.text.trim() === poRef) poSel.value = opt.value;
-            });
+            const matched = Array.from(poSel.options).find(opt => opt.value === poRef || opt.text.trim() === poRef);
+            if (matched) poSel.value = matched.value;
+            if (typeof onGrnPoChange === 'function') onGrnPoChange(poSel.value);
           }
           const invNo = document.getElementById('inv-no');
           const invDate = document.getElementById('inv-date');
@@ -7194,9 +7276,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           const invAmt = document.getElementById('inv-amt');
           if (invNo) invNo.value = cells[2].textContent.trim();
           if (invDate && tr.dataset.date) invDate.value = tr.dataset.date;
-          if (taxable) taxable.value = parseRupeeInt(cells[5].textContent);
-          if (gstAmt) gstAmt.value = parseRupeeInt(cells[6].textContent);
-          if (invAmt) invAmt.value = cells[7].textContent.trim();
+          if (taxable) taxable.value = tr.dataset.taxable || '';
+          if (gstAmt) gstAmt.value = tr.dataset.gstAmt || '';
+          if (invAmt) invAmt.value = cells[6].textContent.trim();
           setWorkspaceLock('inv', true);
           window.scrollTo({ top: 0, behavior: 'smooth' });
         });
@@ -7204,19 +7286,17 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
       const payTbody = document.getElementById('payment-ledger-tbody');
       if (payTbody) {
-        payTbody.querySelectorAll('tr').forEach(tr => tr.classList.add('cursor-pointer'));
         payTbody.addEventListener('click', e => {
+          if (e.target.closest('button')) return;
           const tr = e.target.closest('tr');
           if (!tr) return;
+          const clickedTd = e.target.closest('td');
           const cells = tr.querySelectorAll('td');
-          if (cells.length < 11) return;
+          if (!clickedTd || clickedTd !== cells[1] || cells.length < 11) return;
           showPayEntryWorkspace();
           const invNo = cells[1].textContent.trim();
           const paySel = document.getElementById('pay-invoice-select');
-          if (paySel) {
-            if (invNo.includes('SSSA')) paySel.value = 'inv2';
-            else paySel.value = 'inv1';
-          }
+          if (paySel) paySel.value = invNo;
           const cnDnParts = cells[5].textContent.split('/');
           const setVal = (id, val) => { const el = document.getElementById(id); if (el) el.value = val; };
           setVal('pay-inv-total', parseRupeeInt(cells[3].textContent));
@@ -7226,7 +7306,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           setVal('pay-pdc-no', cells[6].textContent.trim());
           setVal('pay-pdc-val', parseRupeeInt(cells[7].textContent));
           setVal('pay-balance', cells[8].textContent.trim());
-          setVal('pay-due-date', tr.dataset.due || '13-01-2027');
+          setVal('pay-due-date', tr.dataset.due || '');
           setVal('pay-aging', cells[9].textContent.trim());
           const statusSel = document.getElementById('pay-status');
           const rowStatus = (tr.dataset.status || '').replace('—', '(').includes('On Hold') ? 'On Hold (QC)' : (tr.dataset.status || 'Partial / PDC Issued');
@@ -8533,16 +8613,24 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       const _byLoc = {};
       panel?.querySelectorAll('.item-check:checked').forEach(chk => {
         const label = chk.closest('label');
-        const spans = label ? Array.from(label.querySelectorAll('span')) : [];
-        const rawName = spans[0]?.textContent?.trim() || 'Material Item';
-        const rawQty = spans[1]?.textContent?.trim() || '0 Nos';
-        const parts = rawName.split('·').map(s => s.trim());
-        const type = parts[0] || rawName;
-        const spec = parts[1] || '—';
-        const qMatch = rawQty.match(/^([0-9.]+)\s*(.*)$/);
-        const qty = qMatch ? parseFloat(qMatch[1]) : 1;
-        const unit = qMatch && qMatch[2] ? qMatch[2] : 'Nos';
-        const cat = label?.closest('[data-category]')?.dataset?.category
+        let type = '', spec = '—', qty = 1, unit = 'Nos';
+        if (label && label.dataset.itemType) {
+          type = label.dataset.itemType;
+          spec = label.dataset.itemSpec || '—';
+          qty = parseFloat(label.dataset.itemQty) || 0;
+          unit = label.dataset.itemUnit || 'Nos';
+        } else {
+          const spans = label ? Array.from(label.querySelectorAll('span')) : [];
+          const rawName = spans[0]?.textContent?.trim() || 'Material Item';
+          const rawQty = spans[spans.length - 1]?.textContent?.trim() || '0 Nos';
+          const parts = rawName.split('·').map(s => s.trim());
+          type = parts[0] || rawName;
+          spec = parts[1] || '—';
+          const qMatch = rawQty.match(/^([0-9.]+)\s*(.*)$/);
+          qty = qMatch ? parseFloat(qMatch[1]) : 1;
+          unit = qMatch && qMatch[2] ? qMatch[2] : 'Nos';
+        }
+        const cat = (label && label.dataset.itemCat) || label?.closest('[data-category]')?.dataset?.category
           || (type.toLowerCase().includes('steel') || type.toLowerCase().includes('plate') ? 'Steel'
             : type.toLowerCase().includes('cement') ? 'Cement'
             : type.toLowerCase().includes('pipe') ? 'Pipes'
