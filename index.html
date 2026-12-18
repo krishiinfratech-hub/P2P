@@ -83,7 +83,20 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 </script>
   <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600;700&amp;family=Schibsted+Grotesk:wght@600;700&amp;family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
-  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+  /* Mobile layout: stack multi-column sections, keep tables scrolling inside
+     their cards instead of widening/zooming the whole page. */
+  @media (max-width: 767px) {
+    html, body { overflow-x: hidden; width: 100%; }
+    #portal-app-shell { min-width: 0 !important; }
+    main { padding-left: 8px !important; padding-right: 8px !important; }
+    .grid > * { min-width: 0; }
+    .overflow-x-auto { max-width: 100%; }
+    body .grid-cols-3 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    #panel-enq .grid-cols-2 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    input, select, textarea, button { max-width: 100%; }
+  }
+  </style>
 </head>
 <body class="bg-surface text-on-surface font-body antialiased">
   <div id="portal-app-shell" class="min-h-[1024px] w-full flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
@@ -5418,6 +5431,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       const sel = document.getElementById('enq-pr-select');
       if (sel && prNo) {
         sel.value = prNo;
+        if (sel.value !== prNo && typeof refreshEnquiryPrDropdown === 'function') {
+          refreshEnquiryPrDropdown();
+          sel.value = prNo;
+        }
         if (typeof onEnquiryPrChange === 'function') onEnquiryPrChange();
       }
       switchModule('enq');
@@ -5843,9 +5860,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     }
 
     function toggleGroup(master, cat) {
-      const group = document.querySelector(`.category-group[data-category="${cat}"]`);
-      if (!group) return;
-      group.querySelectorAll('.item-check').forEach(cb => { cb.checked = master.checked; });
+      const group = (master && master.closest) ? master.closest('.category-group') : null;
+      const target = group || document.querySelector(`.category-group[data-category="${cat}"]`);
+      if (!target) return;
+      target.querySelectorAll('.item-check').forEach(cb => { cb.checked = master.checked; });
       updateCounts();
     }
 
@@ -10011,6 +10029,20 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     }
     portalDecorateAll();
     try { if (typeof refreshAllDropdowns === 'function') refreshAllDropdowns(); } catch (e) {}
+    // Approval Inbox -> Site Requirement action: always open Enquiry with that
+    // PR selected, regardless of which button handler version is deployed.
+    document.addEventListener('click', function (ev) {
+      var btn = ev.target.closest ? ev.target.closest('#inbox-tbl-req tbody button') : null;
+      if (!btn) return;
+      var tr = btn.closest('tr');
+      if (!tr) return;
+      var tds = tr.querySelectorAll('td');
+      var prNo = tds[1] ? tds[1].textContent.trim() : '';
+      if (!prNo) return;
+      setTimeout(function () {
+        if (typeof openEnquiryForPr === 'function') openEnquiryForPr(prNo);
+      }, 0);
+    });
     if (window.MutationObserver) {
       // Observe only the saved-data table bodies (not the whole page body).
       var decoObserver = new MutationObserver(function (muts) {
