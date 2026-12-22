@@ -10261,7 +10261,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       else if (tbId === 'pdc-tracking-tbody') { entity = 'pdcs'; var ref = cell(4).split('·'); key = { pdcNo: cell(1), invoiceRef: (ref[1] || '').trim() }; }
       else if (tbId === 'admin-users-tbody') { entity = 'users'; key = { username: (tr.dataset.username || cell(5)).toLowerCase() }; }
       else return;
-      if (!confirm('Delete this record? This cannot be undone.')) return;
+      var _cf = (tbId === 'submitted-pr-tbody') ? 'Delete this PR? Its related enquiry and quotation drafts will also be deleted. This cannot be undone.' : 'Delete this record? This cannot be undone.';
+      if (!confirm(_cf)) return;
       function finish() {
         tr.remove();
         ['filterSubmittedPrs','filterIssuedPos','filterReceivedInvs','filterPaymentLedger','filterPdcRows','filterAdminUsers','updateDashboardKpis'].forEach(function (n) {

@@ -1372,9 +1372,11 @@
               byVendor[vendor].count++; byVendor[vendor].total += total; grand += total;
             }
           });
-          var prRef = '';
-          var chip = document.querySelector('#panel-enq header .font-mono');
-          if (chip) prRef = chip.textContent.trim();
+          var prRef = (prSel && prSel.value) || '';
+          if (!prRef) {
+            var chip = document.querySelector('#panel-enq header .font-mono');
+            if (chip) prRef = chip.textContent.trim();
+          }
           var record = {
             id: 'ENQ/' + new Date().toISOString().replace(/\D/g, '').slice(2, 14),
             prRef: prRef, title: items.length + ' item(s) · ' + Object.keys(byVendor).length + ' vendor(s)',
@@ -1737,11 +1739,94 @@
   // Delete hook used by the delete buttons in index.html (portalRemoveRow).
   // Deletes the record in Google Sheets first; the caller removes the DOM row
   // only after this resolves, so a failed delete leaves the row visible.
+  // Cascade for PR deletion: related enquiries + quotation drafts go too.
+  function collectPrCascade(prNo) {
+    var deletedPr = cacheGet('prs', { prNo: prNo }) || {};
+    var prItems = [];
+    try { prItems = JSON.parse(deletedPr.itemsJson || '[]'); } catch (e) {}
+    if (!prItems.length || !deletedPr.projectText) {
+      try {
+        var row = Array.from(document.querySelectorAll('#submitted-pr-tbody tr')).find(function (tr) {
+          var tds = tr.querySelectorAll('td');
+          return tds[1] && tds[1].textContent.trim() === prNo;
+        });
+        if (row && row.dataset.itemsJson) prItems = JSON.parse(row.dataset.itemsJson) || [];
+        if (row && !deletedPr.projectText) {
+          var _tds = row.querySelectorAll('td');
+          deletedPr = { projectText: _tds[4] ? _tds[4].textContent.trim() : '' };
+        }
+      } catch (e) {}
+    }
+    var enqs = cacheRecords('enquiries');
+    var related = enqs.filter(function (r) {
+      var ref = String(r.prRef || r.prNo || '').trim();
+      return ref === prNo || ref.indexOf(prNo + ' ·') === 0;
+    });
+    if (!related.length && deletedPr.projectText && prItems.length) {
+      var projTxt = String(deletedPr.projectText).trim();
+      related = enqs.filter(function (r) {
+        if (String(r.prRef || '').trim() !== projTxt) return false;
+        var sel = [];
+        try { sel = JSON.parse(r.selectedItemsJson || '[]'); } catch (e) {}
+        if (!sel.length) return false;
+        return sel.every(function (s) {
+          var txt = String(s.text || '').replace(/\s+/g, ' ').trim();
+          return prItems.some(function (it) {
+            var ty = String(it.type || it.cat || '').trim();
+            var qu = String(it.qty || '').trim() + ' ' + String(it.unit || 'Nos').trim();
+            return !!ty && txt.indexOf(ty) !== -1 && txt.indexOf(qu) !== -1;
+          });
+        });
+      });
+    }
+    var draftIds = [];
+    try {
+      (enqDraftsStore || []).forEach(function (d) { if (String(d.prRef || '').trim() === prNo) draftIds.push(d.id); });
+    } catch (e) {}
+    return { prNo: prNo, enquiryIds: related.map(function (r) { return r.id; }), draftIds: draftIds };
+  }
+  function applyPrCascade(cascade) {
+    var chain = Promise.resolve();
+    (cascade.enquiryIds || []).forEach(function (id) {
+      chain = chain.then(function () {
+        return apiCall('delete', { entity: 'enquiries', key: { id: id } }).catch(function () {});
+      }).then(function () {
+        if (cache['enquiries']) delete cache['enquiries'][keyOf('enquiries', { id: id })];
+      });
+    });
+    chain = chain.then(function () {
+      if (!(cascade.draftIds || []).length) return null;
+      try {
+        var keep = (enqDraftsStore || []).filter(function (d) { return String(d.prRef || '').trim() !== cascade.prNo; });
+        enqDraftsStore.length = 0;
+        keep.forEach(function (d) { enqDraftsStore.push(d); });
+      } catch (e) {}
+      return syncCollection('enqDrafts', scrEnqDrafts()).catch(function () {});
+    });
+    return chain.then(function () {
+      try { window.__portalEnqCount = cacheRecords('enquiries').length; } catch (e) {}
+      try { if (window.__portalPrItems) delete window.__portalPrItems[cascade.prNo]; } catch (e) {}
+      try {
+        var prSelNow = $('enq-pr-select');
+        if (prSelNow) {
+          if (prSelNow.value === cascade.prNo) prSelNow.value = '';
+          Array.from(prSelNow.options).forEach(function (o) { if (o.value === cascade.prNo) o.remove(); });
+          if (prSelNow.value === '') safeCall('onEnquiryPrChange');
+        }
+      } catch (e) {}
+    });
+  }
   window.__portalApiSyncDelete = function (entity, keyObj) {
     if (!session || !session.token) return Promise.resolve();
+    var cascade = null;
+    try { if (entity === 'prs' && keyObj && keyObj.prNo) cascade = collectPrCascade(keyObj.prNo); } catch (e) {}
     return apiCall('delete', { entity: entity, key: keyObj }, { label: 'Deleting record…' })
       .then(function () {
         if (cache[entity]) delete cache[entity][keyOf(entity, keyObj)];
+        if (cascade) return applyPrCascade(cascade);
+        return null;
+      })
+      .then(function () {
         renderInbox();
         refreshTableFilters();
         toast('Record deleted from Google Sheets.');
