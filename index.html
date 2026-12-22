@@ -1201,9 +1201,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           </div>
 
           <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-xs">
-            <button type="button" onclick="toggleMdPreview(true)" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="w-full inline-flex items-center justify-center gap-1.5 bg-secondary-container text-on-secondary-container border border-outline-variant px-3 py-2 rounded font-title text-title-sm hover:bg-surface-container transition-colors duration-state-change ease-state-change">
+            <button id="enq-preview-comparison-btn" type="button" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="w-full inline-flex items-center justify-center gap-1.5 bg-secondary-container text-on-secondary-container border border-outline-variant px-3 py-2 rounded font-title text-title-sm hover:bg-surface-container transition-colors duration-state-change ease-state-change">
               <span class="material-symbols-outlined text-[15px]" aria-hidden="true">visibility</span>
-              <span data-design-text-token="title-sm">Preview Comparison for MD</span>
+              <span data-design-text-token="title-sm">Preview Comparison</span>
             </button>
 
             <button type="button" onclick="proceedToPoFromComparison()" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center gap-1.5 bg-primary-container text-on-primary-container px-3 py-2 rounded font-title text-title-sm hover:opacity-90 transition-opacity duration-state-change ease-state-change">
@@ -4569,13 +4569,41 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     }
 
     function toggleMdPreview(show) {
-      if (show && typeof renderMdPreviewSheet === 'function') renderMdPreviewSheet();
       const md = document.getElementById('enq-md-preview-section');
       if (!md) return;
-      md.classList.toggle('hidden', !show);
-      md.classList.toggle('flex', show);
-      document.body.classList.toggle('overflow-hidden', show);
+      if (show) {
+        if (typeof renderMdPreviewSheet === 'function') {
+          try { renderMdPreviewSheet(); }
+          catch (e) {
+            const art = md.querySelector('article');
+            if (art) art.innerHTML = '<p class="text-label-sm text-on-surface-variant text-center py-4">Preview could not be generated: ' + escRecHtml(e.message || e) + '</p>';
+          }
+        }
+        md.classList.remove('hidden');
+        md.classList.add('flex');
+        md.style.display = 'flex';
+        document.body.classList.add('overflow-hidden');
+      } else {
+        md.classList.add('hidden');
+        md.classList.remove('flex');
+        md.style.display = 'none';
+        document.body.classList.remove('overflow-hidden');
+      }
     }
+    function openPreviewComparison() {
+      // Fresh-render at click time so the sheet always matches the saved
+      // quotations for the currently selected PR.
+      if (typeof renderComparisonFromDrafts === 'function') renderComparisonFromDrafts();
+      toggleMdPreview(true);
+    }
+    // Delegated click for the Preview Comparison button (works even if the
+    // inline handler is unavailable for any reason).
+    document.addEventListener('click', function (e) {
+      const b = e.target && e.target.closest ? e.target.closest('#enq-preview-comparison-btn') : null;
+      if (!b) return;
+      e.preventDefault();
+      openPreviewComparison();
+    });
 
     function openComparisonInEnquiry() {
       switchModule('enq');
