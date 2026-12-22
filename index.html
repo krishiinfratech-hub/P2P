@@ -5043,12 +5043,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       });
       wrap.innerHTML = html;
     }
-    function refreshQuoteEntryRows() {
+    function refreshQuoteEntryRows(force) {
       const wrap = document.getElementById('enq-quote-items');
       if (!wrap) return;
       const prSel = document.getElementById('enq-pr-select');
       const prNo = prSel ? prSel.value : '';
-      if (prNo && prNo === _lastQuotePrNo && wrap.children.length) return;
+      if (!force && prNo && prNo === _lastQuotePrNo && wrap.children.length) return;
       _lastQuotePrNo = prNo;
       const items = getMergedPrItems(prNo);
       if (!items.length) { wrap.innerHTML = '<p class="text-label-sm text-on-surface-variant">Choose a PR first — quotation items will appear here.</p>'; return; }
@@ -5444,6 +5444,13 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         unitSel.dataset.autoUnit = _keepManual ? _prevAuto : (_autoUnit || '');
       });
     }
+    // New vendor chosen in_received quotation: rebuild quote entry rows so
+    // Quoted Qty defaults come from the PR enquired quantities (not blank).
+    document.addEventListener('change', function (e) {
+      const t = e.target;
+      if (!t || t.id !== 'enq-vendor-select') return;
+      if (typeof refreshQuoteEntryRows === 'function') refreshQuoteEntryRows(true);
+    });
     // Delegated Save Quotation click (keeps the button working even if the
     // inline onclick is unavailable for any reason).
     document.addEventListener('click', function (e) {
@@ -6345,8 +6352,15 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         msg.classList.remove('hidden');
       }
       // Ready for the next vendor: clear quote number/date/lead/freight and
-      // per-item qty/rate/GST, keep the PR selection and item rows intact.
-      inputs.forEach(inp => { inp.value = ''; });
+      // per-item rate/GST, but restore the Quoted Qty defaults from the PR
+      // enquired quantities (fresh rows normally do this automatically).
+      // Rebuilding the rows handles the case where some quantities were
+      // edited differently for the previous vendor.
+      if (typeof refreshQuoteEntryRows === 'function') refreshQuoteEntryRows(true);
+      inputs.forEach(inp => {
+        if (inp.closest && inp.closest('#enq-quote-items')) return;
+        inp.value = '';
+      });
       if (sel) {
         const _ph = Array.from(sel.options).find(o => o.value === '' || (o.textContent || '').trim().toLowerCase() === 'choose vendor');
         if (_ph) sel.value = _ph.value;
