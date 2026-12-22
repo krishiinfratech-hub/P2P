@@ -4688,6 +4688,51 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       sel.innerHTML = html;
       if (current && Array.from(sel.options).some(function (o) { return o.value === current; })) sel.value = current;
     }
+    function matchOptionInSelect(sel, candidates, useTextCode) {
+      if (!sel || !sel.options) return null;
+      var norm = function (s) { return String(s || '').trim().replace(/\s+/g, ' ').toLowerCase(); };
+      var codeOf = function (s) { return (String(s || '').trim().split(/[\s(,]+/)[0] || '').toUpperCase().replace(/[^A-Z0-9-]/g, ''); };
+      var opts = Array.from(sel.options);
+      var cands = (candidates || []).filter(function (c) { return c !== undefined && c !== null && String(c).trim() !== ''; });
+      var i, c, hit;
+      for (i = 0; i < cands.length; i++) {
+        c = String(cands[i]).trim();
+        hit = opts.find(function (o) { return o.text.trim() === c || o.value === c || norm(o.text) === norm(c) || norm(o.value) === norm(c); });
+        if (hit) return hit;
+      }
+      if (useTextCode) {
+        for (i = 0; i < cands.length; i++) {
+          var dc = codeOf(cands[i]);
+          if (!dc) continue;
+          hit = opts.find(function (o) { return codeOf(o.text) === dc || String(o.value).toUpperCase() === dc || codeOf(o.value) === dc; });
+          if (hit) return hit;
+        }
+      }
+      for (i = 0; i < cands.length; i++) {
+        var parts = String(cands[i]).split(' — ');
+        var last = parts.length ? parts[parts.length - 1].trim() : '';
+        if (!last) continue;
+        hit = opts.find(function (o) { return o.value.trim() === last || norm(o.value) === norm(last) || norm(o.text).endsWith(norm(last)); });
+        if (hit) return hit;
+      }
+      for (i = 0; i < cands.length; i++) {
+        hit = opts.find(function (o) { return o.value && norm(String(cands[i])).indexOf(norm(o.value)) >= 0; });
+        if (hit) return hit;
+      }
+      return null;
+    }
+    function selectOptionByCandidates(sel, candidates, useTextCode, fallbackText) {
+      if (!sel) return null;
+      var opt = matchOptionInSelect(sel, candidates, useTextCode);
+      if (!opt && fallbackText) {
+        opt = document.createElement('option');
+        opt.value = fallbackText;
+        opt.textContent = fallbackText;
+        sel.appendChild(opt);
+      }
+      if (opt) sel.value = opt.value;
+      return opt;
+    }
     function getSelectedPrProject() {
       var sel = document.getElementById('pr-project-select');
       if (!sel || !sel.value || sel.selectedIndex < 0) return null;
@@ -5318,6 +5363,17 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         };
       }).filter(function (m) { return m.cat || m.type; });
     }
+    function getAutoUnitForMaterial(catVal, typeVal, specVal) {
+      if (!typeVal && !specVal) return '';
+      let mats = getMaterialsMaster().filter(m => (!catVal || m.cat === catVal) && (!typeVal || m.type === typeVal));
+      if (specVal) {
+        mats = mats.filter(m => String(m.spec || '').split(',').map(x => x.trim()).filter(Boolean).indexOf(specVal) >= 0);
+      }
+      if (!mats.length) return '';
+      if (specVal) return mats[0].units[0] || '';
+      const allUnits = Array.from(new Set(mats.flatMap(m => m.units)));
+      return allUnits.length === 1 ? allUnits[0] : '';
+    }
     function refreshLineItemDropdowns() {
       const mats = getMaterialsMaster();
       document.querySelectorAll('#pr-form tbody tr').forEach(tr => {
@@ -5339,8 +5395,35 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         const units = Array.from(new Set(mats.filter(m => (!catSel.value || m.cat === catSel.value) && (!typeSel.value || m.type === typeSel.value)).flatMap(m => m.units)));
         rebuildSelectOptions(unitSel, units.map(u => ({ value: u, text: u })), 'Choose Unit');
         if (curUnit && units.includes(curUnit)) unitSel.value = curUnit;
+        // Auto unit from Materials Master based on Category + Type + Specification.
+        // A manually changed unit is kept while the same type/spec stays selected;
+        // changing type/spec re-applies the master unit for the new selection.
+        const _autoKey = [catSel.value, typeSel.value, specSel.value].join('|');
+        const _autoUnit = getAutoUnitForMaterial(catSel.value, typeSel.value, specSel.value);
+        const _prevAuto = unitSel.dataset.autoUnit || '';
+        const _prevKey = unitSel.dataset.autoKey || '';
+        const _keepManual = !!curUnit && _prevKey === _autoKey && curUnit !== _prevAuto;
+        if (_autoUnit && !_keepManual) {
+          if (units.indexOf(_autoUnit) === -1) {
+            const _op = document.createElement('option');
+            _op.value = _autoUnit; _op.textContent = _autoUnit;
+            unitSel.appendChild(_op);
+          }
+          unitSel.value = _autoUnit;
+        }
+        unitSel.dataset.autoKey = _autoKey;
+        unitSel.dataset.autoUnit = _keepManual ? _prevAuto : (_autoUnit || '');
       });
     }
+    // Safety net for every location card (Location 1, 2, ...): any line-item
+    // dropdown change re-runs the master lookup so Unit follows Type+Spec
+    // even on rows created by any template path.
+    document.addEventListener('change', function (e) {
+      const t = e.target;
+      if (!t || t.tagName !== 'SELECT' || !t.closest) return;
+      if (!t.closest('#pr-form tbody tr')) return;
+      if (typeof refreshLineItemDropdowns === 'function') refreshLineItemDropdowns();
+    });
     function resetPrFormFresh() {
       const form = document.getElementById('pr-form');
       if (!form) return;
@@ -5497,7 +5580,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       return '<td class="py-1.5 pr-1 text-body-sm tabular-nums text-on-surface"><span data-design-text-token="body-sm">' + nextNum + '</span></td>' +
         '<td class="py-1.5 px-1"><select aria-label="Category row ' + nextNum + '" onchange="refreshLineItemDropdowns()" class="w-full bg-surface-container-lowest text-on-surface placeholder-on-surface-variant border border-outline-variant rounded px-1.5 py-1 text-label-sm focus:border-primary focus:ring-0"><option value="" selected>Choose Category</option></select></td>' +
         '<td class="py-1.5 px-1"><select aria-label="Type row ' + nextNum + '" onchange="refreshLineItemDropdowns()" class="w-full bg-surface-container-lowest text-on-surface placeholder-on-surface-variant border border-outline-variant rounded px-1.5 py-1 text-label-sm focus:border-primary focus:ring-0"><option value="" selected>Choose Type</option></select></td>' +
-        '<td class="py-1.5 px-1"><select aria-label="Specification row ' + nextNum + '" class="w-full bg-surface-container-lowest text-on-surface placeholder-on-surface-variant border border-outline-variant rounded px-1.5 py-1 text-label-sm focus:border-primary focus:ring-0"><option value="" selected>Choose Specification</option></select></td>' +
+        '<td class="py-1.5 px-1"><select aria-label="Specification row ' + nextNum + '" onchange="refreshLineItemDropdowns()" class="w-full bg-surface-container-lowest text-on-surface placeholder-on-surface-variant border border-outline-variant rounded px-1.5 py-1 text-label-sm focus:border-primary focus:ring-0"><option value="" selected>Choose Specification</option></select></td>' +
         '<td class="py-1.5 px-1"><input type="text" placeholder="0" aria-label="Qty row ' + nextNum + '" class="w-full bg-surface-container-lowest text-on-surface placeholder-on-surface-variant border border-outline-variant rounded px-1.5 py-1 text-label-sm tabular-nums focus:border-primary focus:ring-0"></td>' +
         '<td class="py-1.5 px-1"><select aria-label="Unit row ' + nextNum + '" class="w-full bg-surface-container-lowest text-on-surface placeholder-on-surface-variant border border-outline-variant rounded px-1 py-1 text-label-sm focus:border-primary focus:ring-0"><option value="" selected>Choose Unit</option></select></td>' +
         '<td class="py-1.5 pl-1 text-right"><button type="button" onclick="removeRow(this)" aria-label="Delete row ' + nextNum + '" class="text-error p-0.5 rounded hover:bg-surface-container-high"><span class="material-symbols-outlined text-[14px]" aria-hidden="true">delete</span></button></td>';
@@ -5712,7 +5795,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       if (textInputs[2]) textInputs[2].value = draft.prDate;
       if (textInputs[3]) textInputs[3].value = draft.neededBy;
       const projectSel = form.querySelector('#pr-project-select') || form.querySelector('select');
-      if (projectSel) projectSel.value = draft.projectVal;
+      if (projectSel) {
+        const _m = matchOptionInSelect(projectSel, [draft.projectText, draft.projectVal], true);
+        projectSel.value = _m ? _m.value : (draft.projectVal || '');
+      }
       if (textInputs[0]) textInputs[0].value = draft.contact;
 
       // Restore line items (category/type/spec/qty/unit) into the first card,
@@ -5723,6 +5809,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           const templateRow = tbody.querySelector('tr');
           const rowHtml = templateRow ? templateRow.innerHTML : null;
           tbody.innerHTML = draft.rows.map((r, i) => '<tr>' + (rowHtml || prLineCellsHtml(i + 1)) + '</tr>').join('');
+          if (typeof refreshPrSiteDropdowns === 'function') refreshPrSiteDropdowns();
+          const _draftSiteSel = tbody.closest('.pr-location-card')?.querySelector('select');
+          if (_draftSiteSel && draft.rows[0] && draft.rows[0].locSite) {
+            selectOptionByCandidates(_draftSiteSel, [draft.rows[0].locSite], false, draft.rows[0].locSite);
+            if (_draftSiteSel.value && typeof onPrLocationChange === 'function') onPrLocationChange(_draftSiteSel);
+          }
           if (typeof refreshLineItemDropdowns === 'function') refreshLineItemDropdowns();
           draft.rows.forEach((r, i) => {
             const tr = tbody.children[i];
@@ -7296,7 +7388,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             if (projSel) {
               const wantText = cells[4].textContent.trim();
               const wantCode = tr.dataset.project || '';
-              const matched = Array.from(projSel.options).find(o => o.text === wantText || o.value === wantCode);
+              const matched = matchOptionInSelect(projSel, [wantText, wantCode], true);
               if (matched) projSel.value = matched.value;
             }
             try {
@@ -7329,8 +7421,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                   if (!card) return;
                   const siteSel = card.querySelector('select');
                   if (siteSel) {
-                    const opt = Array.from(siteSel.options).find(o => o.text === g.site || o.value === g.site);
-                    if (opt) { siteSel.value = opt.value; if (typeof onPrLocationChange === 'function') onPrLocationChange(siteSel); }
+                    const opt = selectOptionByCandidates(siteSel, [g.site], false, g.site);
+                    if (opt && typeof onPrLocationChange === 'function') onPrLocationChange(siteSel);
                   }
                   const ta2 = card.querySelector('textarea');
                   if (ta2 && g.address) ta2.value = g.address;
