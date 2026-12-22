@@ -992,7 +992,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         </header>
 
         <!-- Category Filter Chips -->
-        <div class="flex flex-wrap gap-gutter-xs" role="tablist" aria-label="Filter by category">
+        <div id="enq-cat-chips" class="flex flex-wrap gap-gutter-xs" role="tablist" aria-label="Filter by category">
           <button type="button" onclick="filterCategory(&#39;all&#39;, this)" class="cat-chip bg-primary-container text-on-primary-container px-2.5 py-1 rounded-full text-label-md font-title">
             <span data-design-text-token="label-md">All (8)</span>
           </button>
@@ -1154,7 +1154,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
         <!-- Category Filter & Default Lowest Action -->
         <div class="flex flex-wrap items-center justify-between gap-gutter-xs">
-          <div class="flex flex-wrap gap-gutter-xs">
+          <div id="enq-comp-chips" class="flex flex-wrap gap-gutter-xs">
             <button type="button" onclick="filterComparison(&#39;all&#39;, this)" class="comp-chip bg-primary-container text-on-primary-container px-2.5 py-1 rounded-full text-label-md font-title">
               <span data-design-text-token="label-md">All (4)</span>
             </button>
@@ -5015,8 +5015,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     }
     function updateEnquiryCategoryChips(items) {
       const firstChip = document.querySelector('#panel-enq .cat-chip');
-      const wrap = firstChip ? firstChip.parentElement : null;
+      const wrap = document.getElementById('enq-cat-chips') || (firstChip ? firstChip.parentElement : null);
       if (!wrap) return;
+      if (!(items || []).length) { wrap.innerHTML = ''; wrap.style.display = 'none'; return; }
+      wrap.style.display = '';
       const counts = {};
       const order = [];
       (items || []).forEach(it => {
@@ -5078,6 +5080,35 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       });
       return total + freight;
     }
+    function updateComparisonChips(items) {
+      const firstChip = document.querySelector('#panel-enq .comp-chip');
+      const wrap = document.getElementById('enq-comp-chips') || (firstChip ? firstChip.parentElement : null);
+      if (!wrap) return;
+      const list = items || [];
+      if (!list.length) { wrap.innerHTML = ''; wrap.style.display = 'none'; return; }
+      wrap.style.display = '';
+      const counts = {};
+      const order = [];
+      list.forEach(it => {
+        let c = (it.cat || '').trim();
+        if (!c || c.toLowerCase().includes('select')) {
+          const t = (it.type || '').toLowerCase();
+          c = t.includes('steel') || t.includes('plate') ? 'Steel' : t.includes('cement') ? 'Cement' : t.includes('pipe') ? 'Pipes' : 'Safety Material';
+        }
+        if (!counts[c]) { counts[c] = 0; order.push(c); }
+        counts[c]++;
+      });
+      const activeChip = wrap.querySelector('.comp-chip.bg-primary-container');
+      let activeCat = activeChip ? activeChip.textContent.replace(/\(\d+\)\s*$/, '').trim() : 'All';
+      if (activeCat !== 'All' && !counts[activeCat]) activeCat = 'All';
+      const chipCls = (active) => 'comp-chip ' + (active ? 'bg-primary-container text-on-primary-container' : 'bg-secondary-container text-on-secondary-container border border-outline-variant') + ' px-2.5 py-1 rounded-full text-label-md font-title';
+      const escq = (s) => String(s).replace(/'/g, String.fromCharCode(92, 39));
+      let html = '<button type="button" onclick="filterComparison(\'all\', this)" class="' + chipCls(activeCat === 'All') + '"><span data-design-text-token="label-md">All (' + list.length + ')</span></button>';
+      order.forEach(c => {
+        html += '<button type="button" onclick="filterComparison(\'' + escq(c) + '\', this)" class="' + chipCls(c === activeCat) + '"><span data-design-text-token="label-md">' + escRecHtml(c) + ' (' + counts[c] + ')</span></button>';
+      });
+      wrap.innerHTML = html;
+    }
     function renderComparisonFromDrafts() {
       const grid = document.getElementById('enq-comparison-grid');
       if (!grid) return;
@@ -5103,6 +5134,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         setMetric('enq-metric-items', '0 Items');
         setMetric('enq-metric-vendors', '0 Vendors');
         setMetric('enq-metric-lowest', '₹0');
+        if (typeof updateComparisonChips === 'function') updateComparisonChips([]);
         if (typeof updateComparisonAward === 'function') updateComparisonAward();
         return;
       }
@@ -5150,16 +5182,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       setMetric('enq-metric-items', items.length + (items.length === 1 ? ' Item' : ' Items'));
       setMetric('enq-metric-vendors', drafts.length + (drafts.length === 1 ? ' Vendor' : ' Vendors'));
       setMetric('enq-metric-lowest', inr(grandLowest));
-      document.querySelectorAll('.comp-chip').forEach(chip => {
-        const span = chip.querySelector('span');
-        if (!span) return;
-        const m = span.textContent.match(/^(.*?)\s*\(\d+\)\s*$/);
-        if (!m) return;
-        const label = m[1].trim();
-        let count = items.length;
-        if (label !== 'All') count = items.filter(it => (it.cat || '').trim() === label || (label === 'Safety' && (it.cat || '').indexOf('Safety') === 0)).length;
-        span.textContent = label + ' (' + count + ')';
-      });
+      if (typeof updateComparisonChips === 'function') updateComparisonChips(items);
       if (typeof updateComparisonAward === 'function') updateComparisonAward();
     }
     function renderMdPreviewSheet() {
