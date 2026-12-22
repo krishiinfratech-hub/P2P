@@ -393,13 +393,22 @@
   }
   function scrPOs() {
     return Array.from(document.querySelectorAll('#issued-po-tbody tr')).map(function (tr) {
-      var totalText = cellText(tr, 6);
+      var tds = tr.querySelectorAll('td');
+      var poNo = cellText(tr, 1);
+      var prev = cacheGet('pos', { poNo: poNo }) || {};
+      var deliveryBy = '', grandTotalText = '', source = '';
+      if (tds.length >= 9) {
+        deliveryBy = cellText(tr, 5); grandTotalText = cellText(tr, 6); source = cellText(tr, 8);
+      } else {
+        grandTotalText = cellText(tr, 5);
+      }
       return {
-        poNo: cellText(tr, 1), vendor: tr.dataset.vendor || cellText(tr, 2),
+        poNo: poNo, vendor: tr.dataset.vendor || cellText(tr, 2),
         prRef: tr.dataset.pr || cellText(tr, 3), orderDate: tr.dataset.date || cellText(tr, 4),
-        deliveryBy: cellText(tr, 5), grandTotalText: totalText, grandTotalNum: parseNum(totalText),
+        deliveryBy: deliveryBy, grandTotalText: grandTotalText, grandTotalNum: parseNum(grandTotalText),
         status: tr.dataset.status || cellText(tr, 7) || 'Pending Delivery',
-        source: cellText(tr, 8)
+        source: source,
+        itemsJson: tr.dataset.itemsJson || prev.itemsJson || ''
       };
     }).filter(function (r) { return r.poNo; });
   }
@@ -1150,12 +1159,29 @@
       else cacheSet(entity, data[entity]);
     });
     cacheSettings = data.settings || {};
+    // Repair legacy PO records saved by the old 7-cell issuePo template
+    // (delivery/total fields swapped) so displays and re-saves are correct.
+    (data.pos || []).forEach(function (r) {
+      if (r.deliveryBy && String(r.deliveryBy).indexOf('₹') === 0 && String(r.grandTotalText || '').indexOf('₹') !== 0) {
+        r.grandTotalText = r.deliveryBy;
+        r.grandTotalNum = parseNum(r.deliveryBy);
+        r.deliveryBy = '';
+      }
+    });
     // Expose PR line items by PR number for the Enquiry section item list.
     window.__portalPrItems = {};
     (data.prs || []).forEach(function (r) {
       try { window.__portalPrItems[r.prNo] = JSON.parse(r.itemsJson || '[]'); } catch (e) {}
     });
     // Receipt numbering counters (Enquiry / GRN / Payment voucher numbers).
+    window.__portalPoItems = {};
+    (data.pos || []).forEach(function (r) {
+      try { if (r.itemsJson) window.__portalPoItems[r.poNo] = JSON.parse(r.itemsJson); } catch (e) {}
+    });
+    window.__portalInvItems = {};
+    (data.invoices || []).forEach(function (r) {
+      try { if (r.itemsJson) window.__portalInvItems[r.invNo] = JSON.parse(r.itemsJson); } catch (e) {}
+    });
     window.__portalEnqCount = (data.enquiries || []).length;
     window.__portalGrnCount = (data.invoices || []).length;
     window.__portalPayCount = (data.payments || []).length;
@@ -1301,6 +1327,7 @@
           }
           return syncCollection('prs', records)
             .then(function () { return syncCollection('prDrafts', scrPrDrafts()); })
+            .then(function () { return setSetting('prNumbering', cloneStore('prProjectSiteNumberingStore')); })
             .then(function () { afterSync('PR saved to Google Sheets.'); });
         }).catch(function (e) { console.warn('[Portal sync] submitPrForm', e); });
         return r;
@@ -1417,6 +1444,17 @@
           document.querySelectorAll('#grn-cat-totals-body .cat-qc-badge').forEach(function (b) {
             if (/^-\s*[\d.]+\s*QC/.test(b.textContent.trim())) qc = 'QC Hold';
           });
+          var grnItems = Array.from(document.querySelectorAll('#grn-items-body tr')).map(function (tr) {
+            var inp = tr.querySelector('input[type="number"]');
+            var qcEl = tr.querySelector('.qc-badge');
+            return {
+              item: ((tr.querySelector('td:nth-child(1)') || {}).textContent || '').trim(),
+              poQty: inp ? (inp.dataset.po || '') : '',
+              recvQty: inp ? (inp.value || '') : '',
+              unit: inp ? (inp.dataset.unit || '') : '',
+              qc: qcEl ? qcEl.textContent.trim() : ''
+            };
+          });
           var totalText = $('inv-amt') ? $('inv-amt').value : '';
           return uploadSelectedInvoicePdf('invoices', invNo).then(function (meta) {
             var record = {
@@ -1433,12 +1471,18 @@
               eway: $('inv-eway') ? $('inv-eway').value : '',
               taxable: $('inv-taxable') ? $('inv-taxable').value : '',
               gstAmt: $('inv-gst-amt') ? $('inv-gst-amt').value : '',
-              status: qc
+              status: qc,
+              itemsJson: JSON.stringify({ items: grnItems, location: locLabel, poRef: poRef })
             };
             return upsertOne('invoices', record).then(function () {
               window.__portalGrnCount = cacheRecords('invoices').length;
+              try {
+                window.__portalInvItems = window.__portalInvItems || {};
+                window.__portalInvItems[invNo] = { items: grnItems, location: locLabel, poRef: poRef };
+              } catch (e) {}
               renderInvoices(cacheRecords('invoices'));
-              return syncCollection('invDrafts', scrInvDrafts());
+              return syncCollection('invDrafts', scrInvDrafts())
+                .then(function () { return syncCollection('pos', scrPOs()); });
             });
           }).then(function () { afterSync('Invoice saved to Google Sheets' + (selectedInvoicePdf() ? ' and Drive.' : '.')); });
         }).catch(function (e) { console.warn('[Portal sync] submitGrn', e); });

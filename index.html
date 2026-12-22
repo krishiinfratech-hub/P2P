@@ -4740,6 +4740,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     function refreshGrnLocationDropdown() {
       var sel = document.getElementById('grn-loc');
       if (!sel) return;
+      var _poNo = document.getElementById('grn-po')?.value || '';
+      if (_poNo && typeof refreshGrnLocationsForPo === 'function' && getPoItemsData(_poNo)) { refreshGrnLocationsForPo(_poNo); return; }
       var locs = Array.from(document.querySelectorAll('#locations-list .loc-item'));
       rebuildSelectOptions(sel, locs.map(function (el, i) {
         return { value: 'loc' + (i + 1), text: (el.dataset.project || '') + ' — ' + (el.dataset.name || ('Location ' + (i + 1))) };
@@ -4755,19 +4757,53 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       }).filter(Boolean);
       rebuildSelectOptions(sel, opts, 'Choose PO');
     }
+    function getPoItemsData(poNo) {
+      if (!poNo) return null;
+      try {
+        if (window.__portalPoItems && window.__portalPoItems[poNo]) return window.__portalPoItems[poNo];
+      } catch (e) {}
+      const row = Array.from(document.querySelectorAll('#issued-po-tbody tr')).find(tr => {
+        const tds = tr.querySelectorAll('td');
+        return tds[1] && tds[1].textContent.trim() === poNo;
+      });
+      if (row && row.dataset.itemsJson) {
+        try { return JSON.parse(row.dataset.itemsJson); } catch (e) {}
+      }
+      return null;
+    }
+    function refreshGrnLocationsForPo(poNo) {
+      const sel = document.getElementById('grn-loc');
+      if (!sel) return;
+      const data = getPoItemsData(poNo);
+      if (!data || !data.locations || !data.locations.length) {
+        if (typeof refreshGrnLocationDropdown === 'function') refreshGrnLocationDropdown();
+        return;
+      }
+      const current = sel.value;
+      sel.innerHTML = '';
+      const ph = document.createElement('option');
+      ph.value = ''; ph.textContent = 'Choose Location';
+      sel.appendChild(ph);
+      data.locations.forEach((loc, i) => {
+        const op = document.createElement('option');
+        op.value = 'po-loc-' + i;
+        op.textContent = loc.site || ('Location ' + (i + 1));
+        sel.appendChild(op);
+      });
+      if (current && Array.from(sel.options).some(o => o.value === current)) sel.value = current;
+    }
     function onGrnPoChange(poNo) {
       var lbl = document.getElementById('grn-vendor-label');
-      if (!lbl) return;
       var row = Array.from(document.querySelectorAll('#issued-po-tbody tr')).find(function (tr) {
         var tds = tr.querySelectorAll('td');
         return tds[1] && tds[1].textContent.trim() === poNo;
       });
-      if (row) {
-        var tds = row.querySelectorAll('td');
-        lbl.textContent = 'Vendor: ' + (tds[2] ? tds[2].textContent.trim() : '—');
-      } else {
-        lbl.textContent = 'Vendor: —';
-      }
+      if (lbl) lbl.textContent = row ? 'Vendor: ' + (row.querySelectorAll('td')[2] ? row.querySelectorAll('td')[2].textContent.trim() : '—') : 'Vendor: —';
+      if (typeof refreshGrnLocationsForPo === 'function') refreshGrnLocationsForPo(poNo);
+      const tb = document.getElementById('grn-items-body');
+      if (tb) tb.innerHTML = '';
+      const sc = document.getElementById('grn-site-contact');
+      if (sc) sc.textContent = '';
     }
     function refreshEnquiryPrDropdown() {
       var sel = document.getElementById('enq-pr-select');
@@ -6299,33 +6335,64 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       const vendor = document.getElementById('vendor-name')?.textContent.trim() || 'Tirupati Infra Traders';
       const grandTotalEl = document.getElementById('po-grand-total') || document.getElementById('po-total-val');
       const grandTotal = grandTotalEl?.textContent.trim() || '₹1,25,000';
+      const ws = document.getElementById('po-entry-workspace');
+      const metaInputs = ws ? ws.querySelectorAll('section input[type="text"]') : [];
+      const prRef = (window.__poSelection && window.__poSelection.prNo) || document.getElementById('enq-pr-select')?.value || '—';
+      const _pad = (x) => String(x).padStart(2, '0');
+      const _today = `${_pad(new Date().getDate())}-${_pad(new Date().getMonth() + 1)}-${new Date().getFullYear()}`;
+      const orderDate = metaInputs[1]?.value.trim() || _today;
+      const deliveryBy = metaInputs[2]?.value.trim() || '';
+      const poItemsData = (() => {
+        const items = Array.from(document.querySelectorAll('#po-items-body tr')).filter(tr => tr.querySelector('.po-rate-input')).map(tr => {
+          const tds = tr.querySelectorAll('td');
+          const qtyText = (tds[1]?.textContent || '').trim();
+          return {
+            name: (tds[0]?.textContent || '').trim().replace(/\s+/g, ' '),
+            qty: qtyText,
+            unit: (qtyText.match(/[A-Za-z]+$/) || [])[0] || 'Nos',
+            rate: parseFloat(tr.querySelector('.po-rate-input')?.value || '0') || 0,
+            gst: parseFloat(tr.querySelector('.po-gst-input')?.value || '0') || 0
+          };
+        });
+        const locations = Array.from(document.querySelectorAll('#po-locations-list > div')).map(card => {
+          const headSpans = card.querySelectorAll(':scope > div:first-child span');
+          return {
+            site: headSpans[0] ? headSpans[0].textContent.trim() : '',
+            contact: headSpans[1] ? headSpans[1].textContent.trim() : '',
+            quantities: Array.from(card.querySelectorAll('.loc-qty-input')).map(inp => parseFloat(inp.value) || 0)
+          };
+        });
+        return { items, locations };
+      })();
       const tbody = document.getElementById('issued-po-tbody');
       if (tbody) {
         const rowNum = tbody.querySelectorAll('tr').length + 1;
         const tr = document.createElement('tr');
         tr.dataset.status = 'Pending Delivery';
         tr.dataset.vendor = vendor;
-        tr.dataset.pr = 'K/PR/0001';
-        tr.dataset.date = '14-12-2026';
+        tr.dataset.pr = prRef;
+        tr.dataset.date = orderDate;
+        tr.dataset.itemsJson = JSON.stringify(poItemsData);
         tr.className = 'border-b border-outline-variant bg-surface-container-low/40 hover:bg-surface-container/60';
         tr.innerHTML = `
           <td class="border-r border-outline-variant px-3 py-2 text-center font-mono text-label-sm text-on-surface-variant tabular-nums">${rowNum}</td>
-          <td class="border-r border-outline-variant px-3 py-2 font-mono text-mono-sm text-primary whitespace-nowrap">${poNo}</td>
+          <td class="border-r border-outline-variant px-3 py-2 font-mono text-mono-sm text-primary whitespace-nowrap cursor-pointer" title="Click to view PO details">${poNo}</td>
           <td class="border-r border-outline-variant px-3 py-2 text-body-sm text-on-surface whitespace-nowrap">${vendor}</td>
-          <td class="border-r border-outline-variant px-3 py-2 font-mono text-mono-sm text-on-surface-variant whitespace-nowrap">K/PR/0001</td>
-          <td class="border-r border-outline-variant px-3 py-2 text-body-sm text-on-surface-variant tabular-nums whitespace-nowrap">14-12-2026</td>
+          <td class="border-r border-outline-variant px-3 py-2 font-mono text-mono-sm text-on-surface-variant whitespace-nowrap">${prRef}</td>
+          <td class="border-r border-outline-variant px-3 py-2 text-body-sm text-on-surface-variant tabular-nums whitespace-nowrap">${orderDate}</td>
+          <td class="border-r border-outline-variant px-3 py-2 text-body-sm text-on-surface-variant tabular-nums whitespace-nowrap">${deliveryBy}</td>
           <td class="border-r border-outline-variant px-3 py-2 font-mono text-mono-sm text-on-surface text-right tabular-nums whitespace-nowrap">${grandTotal}</td>
           <td class="px-3 py-2 whitespace-nowrap"><span class="inline-block text-label-sm bg-secondary-container text-on-secondary-container px-2 py-0.5 rounded">Pending Delivery</span></td>
+          <td class="px-3 py-2 text-body-sm text-on-surface-variant whitespace-nowrap">Enquiry</td>
         `;
         tbody.prepend(tr);
       }
-
       poNumberingState.nextNum = (parseInt(poNumberingState.nextNum, 10) || 1) + 1;
       updatePoNumberInput();
+      try { window.__portalPoItems = window.__portalPoItems || {}; window.__portalPoItems[poNo] = poItemsData; } catch (e) {}
       if (typeof updateDashboardKpis === 'function') updateDashboardKpis();
-
       const msg = document.getElementById('po-issued-msg');
-      msg.textContent = `Purchase Order ${poNo} issued and logged against K/PR/0001. Next PO No: ${document.getElementById('po-number')?.value || ''}.`;
+      msg.textContent = `Purchase Order ${poNo} issued and logged against ${prRef}. Next PO No: ${document.getElementById('po-number')?.value || ''}.`;
       msg.classList.remove('hidden');
     }
 
@@ -6443,6 +6510,30 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     }
 
     function switchGrnLocation(key) {
+      const _poNo = document.getElementById('grn-po')?.value || '';
+      const _poData = _poNo ? getPoItemsData(_poNo) : null;
+      const _locSel = document.getElementById('grn-loc');
+      const _locIdx = _locSel ? _locSel.selectedIndex - 1 : -1;
+      if (_poData && _poData.locations && _locIdx >= 0 && _poData.locations[_locIdx]) {
+        const _loc = _poData.locations[_locIdx];
+        const _sc = document.getElementById('grn-site-contact');
+        if (_sc) _sc.textContent = _loc.contact || '';
+        const _tb = document.getElementById('grn-items-body');
+        if (_tb) {
+          _tb.innerHTML = (_poData.items || []).map((it, idx) => {
+            const ordered = (_loc.quantities && idx < _loc.quantities.length) ? _loc.quantities[idx] : 0;
+            const status = getQcStatus(ordered, 0);
+            const step = (it.unit === 'MT' || it.unit === 'Mtr') ? '0.5' : '1';
+            return '<tr data-cat="' + escRecHtml(it.cat || 'Material') + '" data-unit="' + escRecHtml(it.unit || 'Nos') + '">' +
+              '<td class="py-1.5 pr-1 text-body-sm text-on-surface"><span data-design-text-token="body-sm">' + escRecHtml(it.name || '') + '</span></td>' +
+              '<td class="py-1.5 px-1 text-body-sm text-on-surface-variant text-right tabular-nums"><span data-design-text-token="body-sm">' + escRecHtml(ordered + ' ' + (it.unit || 'Nos')) + '</span></td>' +
+              '<td class="py-1.5 px-1 text-right"><input type="number" step="' + step + '" min="0" max="' + ordered + '" placeholder="Enter qty" data-po="' + ordered + '" data-cat="' + escRecHtml(it.cat || 'Material') + '" data-unit="' + escRecHtml(it.unit || 'Nos') + '" aria-label="Received qty row ' + (idx + 1) + '" oninput="updateQcBadge(this)" class="w-16 bg-surface-container-lowest text-on-surface border border-outline-variant rounded px-1.5 py-1 text-label-sm text-right tabular-nums focus:border-primary focus:ring-0"></td>' +
+              '<td class="py-1.5 pl-1 text-right"><span class="' + status.cls + '" data-design-text-token="label-sm">' + status.text + '</span></td></tr>';
+          }).join('');
+        }
+        recalcGrnCategoryTotals();
+        return;
+      }
       const d = locItems[key] || locItems['loc1'];
       if (!key || !d) {
         const tb0 = document.getElementById('grn-items-body');
@@ -6693,6 +6784,34 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           _tb.appendChild(_tr);
           if (typeof filterReceivedInvs === 'function') filterReceivedInvs();
           if (typeof refreshPaymentInvoiceDropdown === 'function') refreshPaymentInvoiceDropdown();
+        }
+      } catch (e) {}
+      // Update the linked PO's delivery status from quantities received here
+      try {
+        const _poRow2 = Array.from(document.querySelectorAll('#issued-po-tbody tr')).find(tr => {
+          const tds = tr.querySelectorAll('td');
+          return tds[1] && tds[1].textContent.trim() === (document.getElementById('grn-po')?.value || '');
+        });
+        if (_poRow2) {
+          let _ord = 0, _rec = 0;
+          document.querySelectorAll('#grn-items-body tr').forEach(tr => {
+            const inp = tr.querySelector('input[type="number"]');
+            _ord += parseFloat((inp && inp.dataset.po) || '0') || 0;
+            _rec += parseFloat((inp && inp.value) || '0') || 0;
+          });
+          const _locCount = ((_poRow2.dataset.itemsJson ? (JSON.parse(_poRow2.dataset.itemsJson).locations || []).length : 0) || 1);
+          if (_rec > 0) {
+            const _newStatus = (_locCount <= 1 && _ord > 0 && _rec >= _ord) ? 'Delivered' : 'Partially Delivered';
+            if (_newStatus !== _poRow2.dataset.status) {
+              _poRow2.dataset.status = _newStatus;
+              const _sc2 = _poRow2.querySelectorAll('td')[7];
+              const _span2 = _sc2 ? _sc2.querySelector('span') : null;
+              if (_span2) {
+                _span2.textContent = _newStatus;
+                _span2.className = 'inline-block text-label-sm px-2 py-0.5 rounded ' + (_newStatus === 'Delivered' ? 'bg-primary-container text-on-primary-container' : 'bg-surface-container border border-outline-variant text-on-surface-variant');
+              }
+            }
+          }
         }
       } catch (e) {}
     }
@@ -7264,6 +7383,38 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             if (metaInputs[2]) metaInputs[2].value = cells[5].textContent.trim();
             const vName = document.getElementById('vendor-name');
             if (vName) vName.textContent = cells[2].textContent.trim();
+            try {
+              const _saved = tr.dataset.itemsJson ? JSON.parse(tr.dataset.itemsJson) : null;
+              if (_saved && _saved.items && _saved.items.length) {
+                const _tb2 = document.getElementById('po-items-body');
+                if (_tb2) {
+                  _tb2.innerHTML = _saved.items.map((it, idx) => {
+                    const _base = (parseFloat(it.qty) || 0) * (parseFloat(it.rate) || 0);
+                    return '<tr>' +
+                      '<td class="py-1.5 pr-1 text-body-sm text-on-surface"><span data-design-text-token="body-sm">' + escRecHtml(it.name || '') + '</span></td>' +
+                      '<td class="py-1.5 px-1 text-body-sm text-on-surface-variant text-right tabular-nums"><span data-design-text-token="body-sm">' + escRecHtml(it.qty + ' ' + (it.unit || 'Nos')) + '</span></td>' +
+                      '<td class="py-1.5 px-1 text-right"><input type="number" value="' + (it.rate || 0) + '" min="0" aria-label="Rate row ' + (idx + 1) + '" oninput="recalcFromLocations()" class="po-rate-input w-20 bg-surface-container-lowest text-on-surface border border-outline-variant rounded px-1.5 py-0.5 text-label-sm text-right tabular-nums focus:border-primary focus:ring-0"></td>' +
+                      '<td class="py-1.5 px-1 text-right"><input type="number" value="' + (it.gst || 0) + '" min="0" max="28" aria-label="GST % row ' + (idx + 1) + '" oninput="recalcPoTotals()" class="po-gst-input w-14 bg-surface-container-lowest text-on-surface border border-outline-variant rounded px-1.5 py-0.5 text-label-sm text-right tabular-nums focus:border-primary focus:ring-0" data-base="' + _base + '"></td>' +
+                      '<td class="py-1.5 pl-1 text-body-sm text-on-surface text-right tabular-nums"><span data-design-text-token="body-sm">' + (typeof fmtInrNum === 'function' ? fmtInrNum(_base) : _base) + '</span></td></tr>';
+                  }).join('');
+                }
+                const _locList = document.getElementById('po-locations-list');
+                if (_locList && _saved.locations) {
+                  _locList.innerHTML = _saved.locations.map((loc, gi) => {
+                    const _inputs = (_saved.items || []).map((it, idx) => {
+                      const _q = (loc.quantities && idx < loc.quantities.length) ? loc.quantities[idx] : 0;
+                      return '<label class="flex flex-col gap-0.5"><span class="text-label-sm text-on-surface-variant" data-design-text-token="label-sm">' + escRecHtml((it.name || 'Item') + ' (' + (it.unit || 'Nos') + ')') + '</span>' +
+                        '<input type="number" value="' + _q + '" min="0" data-item-idx="' + idx + '" oninput="recalcFromLocations()" class="loc-qty-input w-full bg-surface-container-lowest text-on-surface border border-outline-variant rounded px-1.5 py-1 text-label-sm tabular-nums focus:border-primary focus:ring-0"></label>';
+                    }).join('');
+                    return '<div class="bg-surface-container border border-outline-variant rounded p-gutter-sm flex flex-col gap-gutter-sm">' +
+                      '<div class="flex items-center justify-between gap-2"><span class="text-title-sm text-on-surface" data-design-text-token="title-sm">' + (gi + 1) + '. ' + escRecHtml(loc.site || '') + '</span>' +
+                      (loc.contact ? '<span class="text-label-sm text-on-surface-variant tabular-nums">' + escRecHtml(loc.contact) + '</span>' : '') + '</div>' +
+                      '<div class="grid grid-cols-3 gap-gutter-xs">' + _inputs + '</div></div>';
+                  }).join('');
+                }
+                if (typeof recalcFromLocations === 'function') recalcFromLocations();
+              }
+            } catch (err) {}
           }
           setWorkspaceLock('po', true);
           window.scrollTo({ top: 0, behavior: 'smooth' });
