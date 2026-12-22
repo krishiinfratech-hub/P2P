@@ -5204,30 +5204,171 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       const enqPrefix = ((typeof receiptSettingsStore !== 'undefined' && receiptSettingsStore.enq && receiptSettingsStore.enq.prefix) || 'ENQ/');
       const seq = (typeof window.__portalEnqCount === 'number' ? window.__portalEnqCount : 0) + 1;
       const enqNo = enqPrefix + String(seq).padStart(4, '0');
-      const totals = drafts.map(d => _draftQuoteTotal(d, items));
-      const positives = totals.filter(t => t > 0);
-      const minTotal = positives.length ? Math.min.apply(null, positives) : 0;
-      const rowsHtml = items.map((it, idx) => {
-        const name = (it.type || it.cat || 'Material') + (it.spec && it.spec !== '—' ? ' · ' + it.spec : '');
-        const cells = drafts.map(d => {
-          const q = _draftQuoteForItem(d, idx);
-          if (!(q.rate > 0)) return '<td class="py-1 px-2 text-center text-on-surface-variant border-l border-outline">—</td>';
-          return '<td class="py-1 px-2 font-mono text-mono-sm text-surface text-right tabular-nums border-l border-outline">' + inr(q.rate) + ' (' + inr(q.qty * q.rate) + ')</td>';
+      const _fmtDate = (s) => {
+        const t = String(s || '').trim();
+        if (!t) return '';
+        const d = (typeof fmtDmyDate === 'function') ? fmtDmyDate(t) : t;
+        return d || t;
+      };
+      const _prRow = Array.from(document.querySelectorAll('#submitted-pr-tbody tr')).find(tr => {
+        const tds = tr.querySelectorAll('td');
+        return tds[1] && tds[1].textContent.trim() === prNo;
+      });
+      const _prDateText = _prRow ? ((_prRow.querySelectorAll('td')[2] || {}).textContent || '').trim() : '';
+      const _todayText = (typeof todayDmy === 'function') ? todayDmy() : '';
+      const _catOrder = [];
+      const _catItems = {};
+      items.forEach((it, idx) => {
+        const cat = (it.cat || '').trim() || 'Material';
+        if (!_catItems[cat]) { _catItems[cat] = []; _catOrder.push(cat); }
+        _catItems[cat].push({ it: it, idx: idx });
+      });
+      const _projText = _prRow ? ((_prRow.querySelectorAll('td')[4] || {}).textContent || '').trim() : '';
+      const _catSummary = _catOrder.map(c => {
+        const byUnit = {};
+        _catItems[c].forEach(x => {
+          const u = x.it.unit || 'Nos';
+          byUnit[u] = (byUnit[u] || 0) + (parseFloat(x.it.qty) || 0);
+        });
+        const parts = Object.keys(byUnit).map(u => byUnit[u] + ' ' + u);
+        return c + ' (' + parts.join(', ') + ')';
+      }).join(', ');
+      const _num = (n) => (n || 0).toLocaleString('en-IN');
+      const _diff = (v, min) => {
+        if (!(v > 0) || !(min > 0) || v === min) return '—';
+        return '+' + _num(Math.round(v - min));
+      };
+      const _diffLead = (v, min) => {
+        if (!v || !min || v === min) return '—';
+        return '+' + v.replace(/\D/g, '') + ' Days';
+      };
+      const _vendorHead = (d) => escRecHtml(d.vendor || 'Vendor') + (d.quoteNo ? ' (' + escRecHtml(d.quoteNo) + ')' : '');
+      const _catTablesHtml = _catOrder.map((cat, ci) => {
+        const rows = _catItems[cat];
+        const _catDrafts = drafts.filter(d => rows.some(r => {
+          const q = _draftQuoteForItem(d, r.idx);
+          return q.rate > 0;
+        }));
+        const useDrafts = _catDrafts.length ? _catDrafts : drafts;
+        const perVendor = useDrafts.map(d => {
+          let basic = 0, gst = 0;
+          const cellMap = {};
+          rows.forEach(r => {
+            const q = _draftQuoteForItem(d, r.idx);
+            const amt = q.qty * q.rate;
+            const g = amt * (q.gst / 100);
+            basic += amt; gst += g;
+            cellMap[r.idx] = { rate: q.rate, amt: amt, qty: q.qty, gstPct: q.gst };
+          });
+          const freight = parseFloat(String(((d && d.values) || [])[3] || '').replace(/[^0-9.\-]/g, '')) || 0;
+          const landed = basic + gst + freight;
+          return { d: d, basic: basic, gst: gst, freight: freight, landed: landed, cells: cellMap };
+        });
+        const _minLanded = perVendor.reduce((m, v) => (v.landed > 0 && (m === Infinity || v.landed < m)) ? v.landed : m, Infinity);
+        const _minLead = useDrafts.reduce((m, d) => {
+          const n = parseInt(String(d.leadTime || '').replace(/\D/g, ''), 10);
+          if (isNaN(n)) return m;
+          return (m === Infinity || n < m) ? n : m;
+        }, Infinity);
+        const _minBasic = perVendor.reduce((m, v) => (v.basic > 0 && (m === Infinity || v.basic < m)) ? v.basic : m, Infinity);
+        const _minGst = perVendor.reduce((m, v) => (v.gst > 0 && (m === Infinity || v.gst < m)) ? v.gst : m, Infinity);
+        const _minFreight = perVendor.reduce((m, v) => (v.freight > 0 && (m === Infinity || v.freight < m)) ? v.freight : m, Infinity);
+        const itemRowsHtml = rows.map(r => {
+          const name = (r.it.type || r.it.cat || 'Material') + (r.it.spec && r.it.spec !== '—' ? ' · ' + r.it.spec : '');
+          const enquired = (r.it.qty || '0') + ' ' + (r.it.unit || 'Nos');
+          const _amts = perVendor.map(v => v.cells[r.idx] ? v.cells[r.idx].amt : 0).filter(a => a > 0);
+          const _minAmt = _amts.length ? Math.min.apply(null, _amts) : 0;
+          const cellsHtml = perVendor.map(v => {
+            const c = v.cells[r.idx];
+            if (!c || !(c.rate > 0)) return '<td class="py-1.5 px-2 text-center text-on-surface-variant border-l border-outline">—</td><td class="py-1.5 px-2 text-center text-on-surface-variant">—</td>';
+            return '<td class="py-1.5 px-2 font-mono text-mono-sm text-surface text-right tabular-nums border-l border-outline">' + _num(Math.round(c.rate)) + '</td>' +
+              '<td class="py-1.5 px-2 font-mono text-mono-sm text-surface text-right tabular-nums">' + _num(Math.round(c.amt)) + '</td>';
+          }).join('');
+          const diffCell = perVendor.length > 1
+            ? '<td class="py-1.5 pl-2 font-mono text-mono-sm text-surface text-right tabular-nums border-l border-outline">' + (() => {
+                const _c0 = perVendor[0].cells[r.idx];
+                return _c0 && _c0.amt > 0 ? _diff(_c0.amt, _minAmt) : '—';
+              })() + '</td>'
+            : '';
+          return '<tr><td class="py-1.5 pr-2 text-body-sm text-surface">' + escRecHtml(name) + '</td>' +
+            '<td class="py-1.5 px-2 text-body-sm text-surface text-right tabular-nums">' + escRecHtml(enquired) + '</td>' +
+            cellsHtml + diffCell + '</tr>';
         }).join('');
-        return '<tr class="border-b border-outline"><td class="py-1 px-2 text-body-sm text-surface">' + escRecHtml(name) + '</td><td class="py-1 px-2 text-body-sm text-surface text-right tabular-nums">' + escRecHtml((it.qty || '0') + ' ' + (it.unit || 'Nos')) + '</td>' + cells + '</tr>';
+        const summaryRow = (label, key, minVal, strong) => {
+          const cellsHtml = perVendor.map(v => {
+            const val = v[key];
+            const isMin = val > 0 && val === minVal;
+            const lblCls = strong && isMin ? 'text-on-primary font-title' : (strong ? 'text-surface font-title' : 'text-surface');
+            const valCls = strong && isMin ? 'text-on-primary font-title' : 'text-surface';
+            return '<td class="py-1.5 px-2 text-label-sm ' + lblCls + ' border-l border-outline">' + label + '</td>' +
+              '<td class="py-1.5 px-2 font-mono text-mono-sm ' + valCls + ' text-right tabular-nums">' + (val > 0 ? _num(Math.round(val)) : '—') + '</td>';
+          }).join('');
+          const diffCell = perVendor.length > 1
+            ? '<td class="py-1.5 pl-2 font-mono text-mono-sm ' + (strong ? 'text-on-primary font-title' : 'text-surface') + ' text-right tabular-nums border-l border-outline">' + _diff(perVendor[0][key], minVal === Infinity ? 0 : minVal) + '</td>'
+            : '';
+          return '<tr class="border-t border-outline"><td colspan="2" class="py-1.5 pr-2"></td>' + cellsHtml + diffCell + '</tr>';
+        };
+        const deliveryRow = (() => {
+          const cellsHtml = perVendor.map(v => {
+            const txt = (v.d.leadTime || '').trim() || '—';
+            return '<td class="py-1.5 px-2 text-label-sm text-surface border-l border-outline">Delivery</td>' +
+              '<td class="py-1.5 px-2 text-label-sm text-surface text-right">' + escRecHtml(txt) + '</td>';
+          }).join('');
+          const diffCell = perVendor.length > 1
+            ? '<td class="py-1.5 pl-2 text-label-sm text-surface text-right border-l border-outline">' + _diffLead(perVendor[0].d.leadTime || '', _minLead === Infinity ? '' : String(_minLead)) + '</td>'
+            : '';
+          return '<tr><td colspan="2" class="py-1.5 pr-2"></td>' + cellsHtml + diffCell + '</tr>';
+        })();
+        const selectionRow = (() => {
+          const cellsHtml = perVendor.map((v, vi) => {
+            const isMin = v.landed > 0 && v.landed === _minLanded;
+            const cls = isMin
+              ? 'inline-block text-label-sm bg-primary-container text-on-primary-container px-2.5 py-0.5 rounded'
+              : 'inline-block text-label-sm border border-outline text-surface px-2.5 py-0.5 rounded';
+            const label = isMin ? '★ Lowest · Selected' : 'Option ' + (vi + 1);
+            return '<td colspan="2" class="py-2 px-2 border-l border-outline"><span class="' + cls + '">' + label + '</span></td>';
+          }).join('');
+          const diffCell = perVendor.length > 1 ? '<td class="py-2 pl-2 text-label-sm text-surface text-right border-l border-outline">—</td>' : '';
+          return '<tr><td colspan="2" class="py-2 pr-2 text-label-sm text-surface font-title">Selection</td>' + cellsHtml + diffCell + '</tr>';
+        })();
+        const headRow = '<tr class="border-b border-outline text-surface">' +
+          '<th scope="col" colspan="2" class="py-1.5 pr-2 font-label text-label-sm w-[24%]"></th>' +
+          useDrafts.map(d => '<th scope="col" colspan="2" class="py-1.5 px-2 font-title text-label-md text-surface border-l border-outline">' + _vendorHead(d) + '</th>').join('') +
+          (useDrafts.length > 1 ? '<th scope="col" class="py-1.5 pl-2 font-title text-label-md text-surface text-right border-l border-outline w-[16%]">Diff (vs L1)</th>' : '') +
+          '</tr>';
+        const subHeadRow = '<tr class="border-b border-surface text-surface">' +
+          '<th scope="col" class="py-1.5 pr-2 font-label text-label-sm">Items</th>' +
+          '<th scope="col" class="py-1.5 px-2 font-label text-label-sm text-right">Qty</th>' +
+          useDrafts.map(() => '<th scope="col" class="py-1.5 px-2 font-label text-label-sm text-right border-l border-outline">Price (₹)</th><th scope="col" class="py-1.5 px-2 font-label text-label-sm text-right">Amount (₹)</th>').join('') +
+          (useDrafts.length > 1 ? '<th scope="col" class="py-1.5 pl-2 font-label text-label-sm text-right border-l border-outline">Difference</th>' : '') +
+          '</tr>';
+        const catTitle = 'Category ' + (ci + 1) + ': ' + cat + ' (' + rows.map(r => ((r.it.spec && r.it.spec !== '—') ? r.it.type + ' · ' + r.it.spec : (r.it.type || r.it.cat))).join(', ') + ')';
+        return '<div class="flex flex-col gap-gutter-xs' + (ci > 0 ? ' border-t border-surface pt-gutter-md' : '') + '">' +
+          '<span class="text-title-sm text-on-primary font-title">' + escRecHtml(catTitle) + '</span>' +
+          '<div class="overflow-x-auto"><table class="w-full border-collapse text-left min-w-[640px]">' +
+          '<thead>' + headRow + subHeadRow + '</thead>' +
+          '<tbody class="divide-y divide-outline">' + itemRowsHtml +
+          summaryRow('Basic Total', 'basic', _minBasic, false) +
+          summaryRow('GST', 'gst', _minGst, false) +
+          summaryRow('Freight', 'freight', _minFreight, false) +
+          summaryRow('Landed Cost', 'landed', _minLanded, true) +
+          deliveryRow + selectionRow +
+          '</tbody></table></div></div>';
       }).join('');
+      article.style.background = '#ffffff';
+      article.style.color = '#1a1626';
       article.innerHTML =
         '<div class="flex items-start justify-between gap-4 border-b border-outline pb-gutter-sm">' +
-        '<div class="flex flex-col gap-0.5"><span class="font-headline text-title-md text-surface" data-design-text-token="title-md">KRISHI INFRATECH</span>' +
-        '<span class="text-label-md text-on-primary font-title" data-design-text-token="label-md">QUOTATION COMPARISON SHEET — FOR MD REVIEW &amp; APPROVAL</span></div>' +
-        '<div class="text-right flex flex-col gap-0.5 shrink-0"><span class="font-mono text-mono-sm text-surface" data-design-text-token="mono-sm">' + escRecHtml(enqNo) + '</span>' +
-        '<span class="text-label-sm text-surface" data-design-text-token="label-sm">Ref: ' + escRecHtml(prNo || '—') + '</span></div></div>' +
+        '<div class="flex flex-col gap-0.5"><span class="font-headline text-title-md text-on-surface" style="color:#1a1626">KRISHI INFRATECH</span>' +
+        '<span class="text-label-md font-title" style="color:#7c3aed">QUOTATION COMPARISON SHEET — FOR MD REVIEW &amp; APPROVAL</span>' +
+        (_projText || _catSummary ? '<span class="text-label-sm text-on-surface-variant">Projects: ' + escRecHtml(_projText) + (_projText && _catSummary ? ' · ' : '') + 'Categories: ' + escRecHtml(_catSummary) + '</span>' : '') +
+        '</div>' +
+        '<div class="text-right flex flex-col gap-0.5 shrink-0"><span class="font-mono text-mono-sm text-on-surface-variant">' + escRecHtml(enqNo) + '</span>' +
+        '<span class="text-label-sm text-on-surface-variant tabular-nums">Date: ' + escRecHtml(_prDateText || _todayText || '—') + '</span>' +
+        '<span class="text-label-sm" style="color:#7c3aed">Ref: ' + escRecHtml(prNo || '—') + '</span></div></div>' +
         (drafts.length && items.length
-          ? '<div class="overflow-x-auto"><table class="w-full border-collapse text-left"><thead><tr class="border-b border-outline text-surface">' +
-            '<th scope="col" class="py-1.5 px-2 font-label text-label-sm">Item</th><th scope="col" class="py-1.5 px-2 font-label text-label-sm text-right">Enquired</th>' +
-            drafts.map(d => '<th scope="col" class="py-1.5 px-2 font-title text-label-md text-surface border-l border-outline">' + escRecHtml(d.vendor || 'Vendor') + (d.quoteNo ? ' (' + escRecHtml(d.quoteNo) + ')' : '') + '</th>').join('') +
-            '</tr></thead><tbody class="divide-y divide-outline">' + rowsHtml + '</tbody></table></div>' +
-            '<div class="flex flex-col gap-1 text-label-sm text-surface">' + drafts.map((d, i) => '<div class="flex items-center justify-between"><span>' + escRecHtml(d.vendor || 'Vendor') + (totals[i] === minTotal && totals[i] > 0 ? ' — L1' : '') + '</span><span class="font-mono text-mono-sm tabular-nums">' + inr(totals[i]) + '</span></div>').join('') + '</div>'
+          ? '<div class="flex flex-col gap-gutter-md">' + _catTablesHtml + '</div>' +
+            '<div class="text-label-sm text-on-surface-variant pt-gutter-sm">Prepared by: Site Procurement</div>'
           : '<p class="text-label-sm text-on-surface-variant text-center py-4">No quotations to compare yet.</p>');
     }
     function _repProjectForPr(prNo) {
@@ -9945,7 +10086,13 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       rows.forEach(r => lines.push(r.cells.map(esc).join(',')));
       return lines.join('\n');
     }
+    let _reportExportArmed = false;
     function _downloadBlob(blob, filename) {
+      // Safety gate: report files must only download when the user explicitly
+      // clicks an Export button (Site Requirement page load, module switch,
+      // or report-card selection must never trigger a download).
+      if (!_reportExportArmed) return;
+      _reportExportArmed = false;
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url; a.download = filename;
@@ -9983,6 +10130,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           fileCount++;
         });
         if (!fileCount) { showStatus('No reports selected for ZIP export.'); return; }
+        _reportExportArmed = true;
         zip.generateAsync({ type: 'blob' }).then((blob) => {
           _downloadBlob(blob, 'procurement-reports' + rangeTxt.replace(/[^A-Za-z0-9]+/g, '-') + '.zip');
           showStatus('ZIP downloaded: ' + fileCount + ' report file(s)' + rangeTxt + '.');
@@ -10022,6 +10170,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         showStatus('Opening print dialog for ' + ds.title + rangeTxt + ' — choose "Save as PDF" to download.');
         return;
       }
+      _reportExportArmed = true;
       _downloadBlob(new Blob(['﻿' + _reportCsvText(ds, rows)], { type: 'text/csv;charset=utf-8' }),
         ds.title.replace(/[^A-Za-z0-9]+/g, '_') + rangeTxt.replace(/[^A-Za-z0-9]+/g, '-') + '.csv');
       showStatus('Excel (CSV) downloaded: ' + ds.title + ' (' + rows.length + ' row' + (rows.length === 1 ? '' : 's') + rangeTxt + ').');
