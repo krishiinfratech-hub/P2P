@@ -1159,6 +1159,30 @@
       else cacheSet(entity, data[entity]);
     });
     cacheSettings = data.settings || {};
+    // One enquiry per PR: drop duplicate enquiry records for the same PR
+    // (created by repeated Send Enquiry clicks before this fix).
+    try {
+      var _prNos = {};
+      (data.prs || []).forEach(function (r) { if (r.prNo) _prNos[String(r.prNo).trim()] = 1; });
+      var _seenRef = {};
+      var _dupIds = [];
+      data.enquiries = (data.enquiries || []).filter(function (r) {
+        var ref = String(r.prRef || r.prNo || '').trim();
+        var prKey = '';
+        Object.keys(_prNos).forEach(function (pn) { if (!prKey && (ref === pn || ref.indexOf(pn + ' ·') === 0)) prKey = pn; });
+        if (!prKey) return true;
+        if (_seenRef[prKey]) { _dupIds.push(r.id); return false; }
+        _seenRef[prKey] = 1;
+        return true;
+      });
+      if (_dupIds.length) {
+        cacheSet('enquiries', data.enquiries);
+        _dupIds.forEach(function (id) {
+          if (cache['enquiries']) delete cache['enquiries'][keyOf('enquiries', { id: id })];
+          apiCall('delete', { entity: 'enquiries', key: { id: id } }).catch(function () {});
+        });
+      }
+    } catch (e) {}
     // Repair legacy PO records saved by the old 7-cell issuePo template
     // (delivery/total fields swapped) so displays and re-saves are correct.
     (data.pos || []).forEach(function (r) {
@@ -1377,16 +1401,32 @@
             var chip = document.querySelector('#panel-enq header .font-mono');
             if (chip) prRef = chip.textContent.trim();
           }
+          // One enquiry per PR: reuse the existing record for this PR (if any)
+          // instead of creating a new one on every Send Enquiry click, and
+          // delete any older duplicates for the same PR.
+          var existing = cacheRecords('enquiries').filter(function (r) {
+            var ref = String(r.prRef || r.prNo || '').trim();
+            return !!prRef && (ref === prRef || ref.indexOf(prRef + ' ·') === 0);
+          });
           var record = {
-            id: 'ENQ/' + new Date().toISOString().replace(/\D/g, '').slice(2, 14),
+            id: existing.length ? existing[0].id : 'ENQ/' + new Date().toISOString().replace(/\D/g, '').slice(2, 14),
             prRef: prRef, title: items.length + ' item(s) · ' + Object.keys(byVendor).length + ' vendor(s)',
             status: 'MD Approval',
             selectedItemsJson: JSON.stringify(items),
             awardsJson: JSON.stringify({ byVendor: byVendor, grandTotal: grand })
           };
-          return upsertOne('enquiries', record).then(function () {
+          var chain = upsertOne('enquiries', record);
+          existing.slice(1).forEach(function (dup) {
+            chain = chain.then(function () {
+              return apiCall('delete', { entity: 'enquiries', key: { id: dup.id } }).catch(function () {});
+            }).then(function () {
+              if (cache['enquiries']) delete cache['enquiries'][keyOf('enquiries', { id: dup.id })];
+            });
+          });
+          return chain.then(function () {
             window.__portalEnqCount = cacheRecords('enquiries').length;
-            afterSync('Enquiry saved to Google Sheets.');
+            renderInbox();
+            afterSync(existing.length ? 'Enquiry already sent for this PR — existing enquiry updated (only one per PR).' : 'Enquiry saved to Google Sheets.');
           });
         }).catch(function (e) { console.warn('[Portal sync] sendEnquiry', e); });
         return r;
