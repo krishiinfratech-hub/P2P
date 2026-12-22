@@ -1079,7 +1079,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           </div>
 
           <div class="grid grid-cols-2 gap-gutter-sm pt-gutter-xs">
-            <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" onclick="saveEnqDraft()" class="inline-flex items-center justify-center gap-1 bg-secondary-container text-on-secondary-container border border-outline-variant px-3 py-2 rounded font-title text-label-md hover:bg-surface-container">
+            <button id="enq-save-quotation-btn" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-1 bg-secondary-container text-on-secondary-container border border-outline-variant px-3 py-2 rounded font-title text-label-md hover:bg-surface-container">
               <span class="material-symbols-outlined text-[14px]" aria-hidden="true">save</span>
               <span data-design-text-token="label-md">Save Quotation</span>
             </button>
@@ -5444,6 +5444,14 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         unitSel.dataset.autoUnit = _keepManual ? _prevAuto : (_autoUnit || '');
       });
     }
+    // Delegated Save Quotation click (keeps the button working even if the
+    // inline onclick is unavailable for any reason).
+    document.addEventListener('click', function (e) {
+      const b = e.target && e.target.closest ? e.target.closest('#enq-save-quotation-btn') : null;
+      if (!b) return;
+      e.preventDefault();
+      handleSaveQuotationClick(e);
+    });
     // Safety net for every location card (Location 1, 2, ...): any line-item
     // dropdown change re-runs the master lookup so Unit follows Type+Spec
     // even on rows created by any template path.
@@ -6275,6 +6283,24 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       if (typeof renderComparisonFromDrafts === 'function') renderComparisonFromDrafts();
     }
 
+    function getSelectedEnqVendor() {
+      const sel = document.getElementById('enq-vendor-select');
+      if (!sel || sel.selectedIndex < 0) return '';
+      const opt = sel.options[sel.selectedIndex];
+      if (!opt) return '';
+      const text = (opt.textContent || '').trim();
+      if (!text || text.toLowerCase() === 'choose vendor') return '';
+      return text;
+    }
+    function handleSaveQuotationClick(ev) {
+      if (ev && ev.preventDefault) ev.preventDefault();
+      try {
+        saveEnqDraft();
+      } catch (err) {
+        const m = document.getElementById('quote-saved-msg');
+        if (m) { m.textContent = 'Could not save quotation: ' + (err && err.message ? err.message : err); m.classList.remove('hidden'); }
+      }
+    }
     function saveEnqDraft() {
       const panel = document.getElementById('panel-enq');
       // (renderComparisonFromDrafts is called from renderEnqDrafts below)
@@ -6286,7 +6312,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         return;
       }
       const _directVendorSel = document.getElementById('enq-vendor-select');
-      if (!_directVendorSel || !_directVendorSel.value) {
+      if (!_directVendorSel || !getSelectedEnqVendor()) {
         const _m2 = document.getElementById('quote-saved-msg');
         if (_m2) { _m2.textContent = 'Please choose a vendor (from Master Lists) before saving the quotation.'; _m2.classList.remove('hidden'); }
         if (_directVendorSel) _directVendorSel.focus();
@@ -6299,7 +6325,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       const quoteNo = (values[0] || '').trim() || `Q-DRAFT-${enqDraftSeq}`;
       const quoteDate = (values[1] || '').trim() || '12-12-2026';
       const leadTime = (values[2] || '').trim() || '3 Days';
-      const vendor = (sel && sel.value && sel.selectedIndex >= 0) ? sel.options[sel.selectedIndex].textContent.trim() : '';
+      const vendor = getSelectedEnqVendor();
       const editInput = document.getElementById('enq-editing-draft-id');
       const editingId = editInput?.value || '';
 
@@ -6321,7 +6347,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       // Ready for the next vendor: clear quote number/date/lead/freight and
       // per-item qty/rate/GST, keep the PR selection and item rows intact.
       inputs.forEach(inp => { inp.value = ''; });
-      if (sel) sel.value = '';
+      if (sel) {
+        const _ph = Array.from(sel.options).find(o => o.value === '' || (o.textContent || '').trim().toLowerCase() === 'choose vendor');
+        if (_ph) sel.value = _ph.value;
+        else sel.selectedIndex = -1;
+      }
       const focusSel = document.getElementById('enq-vendor-select');
       if (focusSel) focusSel.focus();
     }
@@ -8403,7 +8433,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     const roleLabelToKey = {
       'HO': 'HO',
       'HO (Head Office)': 'HO',
-      'Managing Director': 'APPROVER',
+      'Admin': 'HO',
+      'Managing Director': 'HO',
       'Procurement Officer': 'PROCUREMENT',
       'Accounts Manager': 'ACCOUNTS',
       'Site Engineer': 'SITE_ENGINEER'
@@ -8424,6 +8455,14 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       var key = getPermissionRoleKey(roleLabel);
       var label = String(roleLabel || '').trim();
       if (label) roleKeyLabels[key] = label;
+      if ((key === 'HO' || String(label).toLowerCase() === 'admin' || String(label).toLowerCase() === 'managing director')) {
+        rolePermissionsStore[key] = rolePermissionsStore[key] || {};
+        permModules.forEach(function (m) {
+          if (!rolePermissionsStore[key][m] || !rolePermissionsStore[key][m].length) {
+            rolePermissionsStore[key][m] = permActions.slice();
+          }
+        });
+      }
       if (!rolePermissionsStore[key] && rolePermissionsStore['SITE_ENGINEER']) {
         var copy = {};
         Object.keys(rolePermissionsStore['SITE_ENGINEER']).forEach(function (m) {
@@ -8563,6 +8602,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             setBtnPermissionState(b, canExport);
           } else if (modId === 'inbox' && (txt.includes('approve') || txt.includes('reject'))) {
             setBtnPermissionState(b, canApprove);
+          } else if (b.id === 'enq-save-quotation-btn') {
+            setBtnPermissionState(b, canWrite);
           } else if (b.type === 'submit' || txt.includes('save') || txt.includes('issue po') || txt.includes('submit')) {
             setBtnPermissionState(b, canWrite);
           }
