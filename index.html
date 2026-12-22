@@ -4559,6 +4559,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     }
 
     function showComparisonInEnquiry() {
+      if (typeof renderComparisonFromDrafts === 'function') renderComparisonFromDrafts();
       const comp = document.getElementById('enq-comparison-section');
       if (comp) {
         comp.classList.remove('hidden');
@@ -4892,7 +4893,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       var prSel = document.getElementById('enq-pr-select');
       var prNo = prSel ? prSel.value : '';
       var drafts = (typeof enqDraftsStore !== 'undefined') ? enqDraftsStore : [];
-      var draft = drafts.find(function (d) { return (quoteNo && d.quoteNo === quoteNo) || d.vendor === vendor; }) || null;
+      var draft = drafts.find(function (d) {
+        if (prNo && String(d.prRef || '').trim() !== prNo) return false;
+        return (quoteNo && d.quoteNo === quoteNo) || d.vendor === vendor;
+      }) || null;
       window.__poSelection = { vendor: vendor, prNo: prNo, draft: draft };
       switchModule('po');
       if (typeof showPoEntryWorkspace === 'function') showPoEntryWorkspace();
@@ -5112,9 +5116,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     function renderComparisonFromDrafts() {
       const grid = document.getElementById('enq-comparison-grid');
       if (!grid) return;
-      const drafts = (typeof enqDraftsStore !== 'undefined') ? enqDraftsStore : [];
+      const allDrafts = (typeof enqDraftsStore !== 'undefined') ? enqDraftsStore : [];
       const prSel = document.getElementById('enq-pr-select');
-      const prNo = (prSel && prSel.value) || (drafts[0] ? (drafts[0].prRef || '') : '');
+      const prNo = (prSel && prSel.value) || '';
+      const drafts = prNo ? allDrafts.filter(d => String(d.prRef || '').trim() === prNo) : allDrafts;
       const items = getMergedPrItems(prNo);
       const setMetric = (id, txt) => { const el = document.getElementById(id); if (el) el.textContent = txt; };
       const seq = (typeof window.__portalEnqCount === 'number' ? window.__portalEnqCount : 0) + 1;
@@ -5192,7 +5197,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       if (!article) return;
       const prSel = document.getElementById('enq-pr-select');
       const prNo = prSel ? prSel.value : '';
-      const drafts = (typeof enqDraftsStore !== 'undefined') ? enqDraftsStore : [];
+      const allDrafts = (typeof enqDraftsStore !== 'undefined') ? enqDraftsStore : [];
+      const drafts = prNo ? allDrafts.filter(d => String(d.prRef || '').trim() === prNo) : allDrafts;
       const items = getMergedPrItems(prNo);
       const inr = (n) => (typeof fmtInrNum === 'function' ? fmtInrNum(n) : ('₹' + Math.round(n).toLocaleString('en-IN')));
       const enqPrefix = ((typeof receiptSettingsStore !== 'undefined' && receiptSettingsStore.enq && receiptSettingsStore.enq.prefix) || 'ENQ/');
@@ -6238,15 +6244,23 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     const enqDraftsStore = [];
     let enqDraftSeq = 1;
 
+    function getEnqDraftsForCurrentPr() {
+      const prSel = document.getElementById('enq-pr-select');
+      const prNo = prSel ? prSel.value : '';
+      const all = (typeof enqDraftsStore !== 'undefined') ? enqDraftsStore : [];
+      if (!prNo) return [];
+      return all.filter(d => String(d.prRef || '').trim() === prNo);
+    }
     function renderEnqDrafts() {
       const sec = document.getElementById('enq-drafts-section');
       const tbody = document.getElementById('enq-drafts-tbody');
       const countEl = document.getElementById('enq-drafts-count');
       if (!sec || !tbody) return;
-      sec.classList.toggle('hidden', enqDraftsStore.length === 0);
-      sec.classList.toggle('flex', enqDraftsStore.length > 0);
-      if (countEl) countEl.textContent = `${enqDraftsStore.length} ${enqDraftsStore.length === 1 ? 'draft' : 'drafts'}`;
-      tbody.innerHTML = enqDraftsStore.map((d, idx) => `
+      const visibleDrafts = getEnqDraftsForCurrentPr();
+      sec.classList.toggle('hidden', visibleDrafts.length === 0);
+      sec.classList.toggle('flex', visibleDrafts.length > 0);
+      if (countEl) countEl.textContent = `${visibleDrafts.length} ${visibleDrafts.length === 1 ? 'draft' : 'drafts'}`;
+      tbody.innerHTML = visibleDrafts.map((d, idx) => `
         <tr class="hover:bg-surface-container/60">
           <td class="border-r border-outline-variant bg-surface-container px-2 py-2 font-mono text-label-sm text-on-surface-variant text-center tabular-nums"><span data-design-text-token="label-sm">${idx + 1}</span></td>
           <td class="border-r border-outline-variant px-3 py-2 font-mono text-mono-sm text-primary whitespace-nowrap"><span data-design-text-token="mono-sm">${d.quoteNo}</span></td>
@@ -6271,14 +6285,21 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         if (_m) { _m.textContent = 'Please choose a submitted PR first (Site Requirement).'; _m.classList.remove('hidden'); }
         return;
       }
+      const _directVendorSel = document.getElementById('enq-vendor-select');
+      if (!_directVendorSel || !_directVendorSel.value) {
+        const _m2 = document.getElementById('quote-saved-msg');
+        if (_m2) { _m2.textContent = 'Please choose a vendor (from Master Lists) before saving the quotation draft.'; _m2.classList.remove('hidden'); }
+        if (_directVendorSel) _directVendorSel.focus();
+        return;
+      }
       const quoteForm = panel.querySelectorAll('section')[1]; // 0=select items, 1=quote entry, 2=comparison
-      const sel = quoteForm?.querySelector('select');
+      const sel = document.getElementById('enq-vendor-select') || quoteForm?.querySelector('select');
       const inputs = quoteForm ? Array.from(quoteForm.querySelectorAll('input[type="text"]')) : [];
       const values = inputs.map(i => i.value);
       const quoteNo = (values[0] || '').trim() || `Q-DRAFT-${enqDraftSeq}`;
       const quoteDate = (values[1] || '').trim() || '12-12-2026';
       const leadTime = (values[2] || '').trim() || '3 Days';
-      const vendor = sel?.value || 'Sri Sai Steel & Alloys';
+      const vendor = (sel && sel.value && sel.selectedIndex >= 0) ? sel.options[sel.selectedIndex].textContent.trim() : '';
       const editInput = document.getElementById('enq-editing-draft-id');
       const editingId = editInput?.value || '';
 
@@ -6310,9 +6331,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         if (typeof refreshQuoteEntryRows === 'function') refreshQuoteEntryRows();
       }
       const quoteForm = panel.querySelectorAll('section')[1]; // 0=select items, 1=quote entry, 2=comparison
-      const sel = quoteForm?.querySelector('select');
+      const sel = document.getElementById('enq-vendor-select') || quoteForm?.querySelector('select');
       const inputs = quoteForm ? Array.from(quoteForm.querySelectorAll('input[type="text"]')) : [];
-      if (sel) sel.value = d.vendor;
+      if (sel) {
+        const _wopt = Array.from(sel.options).find(o => o.textContent.trim() === String(d.vendor || '').trim() || o.value === d.vendor);
+        if (_wopt) sel.value = _wopt.value;
+      }
       d.values.forEach((v, i) => { if (inputs[i]) inputs[i].value = v; });
       const editInput = document.getElementById('enq-editing-draft-id');
       if (editInput) editInput.value = d.id;
