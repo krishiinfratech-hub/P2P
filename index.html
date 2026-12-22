@@ -7421,8 +7421,23 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                   if (!card) return;
                   const siteSel = card.querySelector('select');
                   if (siteSel) {
-                    const opt = selectOptionByCandidates(siteSel, [g.site], false, g.site);
-                    if (opt && typeof onPrLocationChange === 'function') onPrLocationChange(siteSel);
+                    let opt = matchOptionInSelect(siteSel, [g.site], false);
+                    if (!opt && (g.address || g.contact)) {
+                      const _projNow = (typeof getSelectedPrProject === 'function') ? getSelectedPrProject() : null;
+                      const _locsNow = _projNow ? getMasterLocationsForProject(_projNow) : [];
+                      const _byAddr = _locsNow.find(l => (g.address && l.address === g.address) || (g.contact && l.contact === g.contact));
+                      if (_byAddr) opt = Array.from(siteSel.options).find(o => o.value === _byAddr.name) || null;
+                    }
+                    if (!opt && g.site) {
+                      opt = document.createElement('option');
+                      opt.value = g.site;
+                      opt.textContent = g.site;
+                      siteSel.appendChild(opt);
+                    }
+                    if (opt) {
+                      siteSel.value = opt.value;
+                      if (typeof onPrLocationChange === 'function') onPrLocationChange(siteSel);
+                    }
                   }
                   const ta2 = card.querySelector('textarea');
                   if (ta2 && g.address) ta2.value = g.address;
