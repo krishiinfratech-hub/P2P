@@ -408,7 +408,8 @@
         deliveryBy: deliveryBy, grandTotalText: grandTotalText, grandTotalNum: parseNum(grandTotalText),
         status: tr.dataset.status || cellText(tr, 7) || 'Pending Delivery',
         source: source,
-        itemsJson: tr.dataset.itemsJson || prev.itemsJson || ''
+        itemsJson: tr.dataset.itemsJson || prev.itemsJson || '',
+        poPendingJson: tr.dataset.pendingJson || prev.poPendingJson || ''
       };
     }).filter(function (r) { return r.poNo; });
   }
@@ -532,7 +533,7 @@
       return {
         id: d.id, poNo: d.poNo || '', poDate: d.poDate || '', deliveryBy: d.deliveryBy || '',
         vendor: d.vendor || '', grandTotal: d.grandTotal || '', advPay: d.advPay || '',
-        pdcNo: d.pdcNo || '', pdcVal: d.pdcVal || '', payTerms: d.payTerms || ''
+        pdcNo: d.pdcNo || '', pdcVal: d.pdcVal || '', payTerms: d.payTerms || '', itemsJson: d.itemsJson || ''
       };
     });
   }
@@ -591,8 +592,8 @@
           }
         }
       } catch (e) {}
-      var statusCls = r.status === 'Pending Delivery' ? 'text-error' : '';
-      return '<tr data-status="' + esc(r.status) + '" data-vendor="' + esc(r.vendor) + '" data-pr="' + esc(r.prRef) + '" data-date="' + esc(r.orderDate) + '" class="' + rowAlt(i, 'border-b border-outline-variant hover:bg-surface-container/60') + '">' +
+      var statusCls = (r.status === 'Pending Delivery' || r.status === 'Pending PO') ? 'text-error' : '';
+      return '<tr data-status="' + esc(r.status) + '" data-vendor="' + esc(r.vendor) + '" data-pr="' + esc(r.prRef) + '" data-date="' + esc(r.orderDate) + '" data-items-json="' + esc(r.itemsJson || '') + '" data-pending-json="' + esc(r.poPendingJson || '') + '" class="' + rowAlt(i, 'border-b border-outline-variant hover:bg-surface-container/60') + '">' +
         '<td class="border-r border-outline-variant bg-surface-container px-2 py-2 font-mono text-label-sm text-on-surface-variant text-center tabular-nums"><span data-design-text-token="label-sm">' + (i + 1) + '</span></td>' +
         '<td class="border-r border-outline-variant px-3 py-2 font-mono text-mono-sm text-primary whitespace-nowrap cursor-pointer" title="Click to view PO details">' + poCell + '</td>' +
         '<td class="border-r border-outline-variant px-3 py-2 text-body-sm text-on-surface whitespace-nowrap"><span data-design-text-token="body-sm">' + esc(r.vendor) + '</span></td>' +
@@ -775,7 +776,7 @@
     var prs = cacheRecords('prs'), pos = cacheRecords('pos'), invs = cacheRecords('invoices'),
         pays = cacheRecords('payments'), enqs = cacheRecords('enquiries');
     var openPrs = prs.filter(function (r) { return r.status === 'Open'; });
-    var pendingPos = pos.filter(function (r) { return r.status === 'Pending Delivery'; });
+    var pendingPos = pos.filter(function (r) { return r.status === 'Pending Delivery' || r.status === 'Pending PO'; });
     var qcInv = invs.filter(function (r) { return r.qcStatus && r.qcStatus !== 'Pass'; });
     var overdue = pays.filter(function (r) { return r.status === 'Overdue'; });
     var enqPending = enqs.filter(function (r) { return !r.status || r.status.indexOf('MD Approval') !== -1 || r.status === 'Pending'; });
@@ -808,7 +809,7 @@
       return inboxRow(idxCell(i) + monoCell(r.poNo, true) + textCell(r.deliveryBy) + textCell(r.vendor) +
         '<td class="border-r border-outline-variant px-2.5 py-1.5 font-mono text-mono-sm text-on-surface text-right tabular-nums whitespace-nowrap"><span data-design-text-token="mono-sm">' + esc(r.grandTotalText) + '</span></td>' +
         '<td class="border-r border-outline-variant px-2.5 py-1.5 whitespace-nowrap"><span class="text-label-sm text-error" data-design-text-token="label-sm">' + esc(r.status) + '</span></td>',
-        actionBtn('Open PO →', "openIssuedPoList('Pending Delivery')"));
+        actionBtn('Open PO →', "openPendingPoEntry('" + esc(r.poNo) + "')"));
     }).join('');
     t = $('inbox-tbl-inv') && $('inbox-tbl-inv').querySelector('tbody');
     if (t) t.innerHTML = qcInv.map(function (r, i) {
@@ -1776,6 +1777,14 @@
     });
   }
 
+  // Pending PO created from Enquiry: refresh cache + Inbox rendering.
+  window.__portalAfterPendingPo = function () {
+    try {
+      var records = scrPOs();
+      cacheSet('pos', records);
+      renderInbox();
+    } catch (e) {}
+  };
   // Delete hook used by the delete buttons in index.html (portalRemoveRow).
   // Deletes the record in Google Sheets first; the caller removes the DOM row
   // only after this resolves, so a failed delete leaves the row visible.
