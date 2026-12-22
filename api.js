@@ -592,7 +592,7 @@
           }
         }
       } catch (e) {}
-      var statusCls = (r.status === 'Pending Delivery' || r.status === 'Pending PO') ? 'text-error' : '';
+      var statusCls = r.status === 'Pending PO' ? 'text-error' : '';
       return '<tr data-status="' + esc(r.status) + '" data-vendor="' + esc(r.vendor) + '" data-pr="' + esc(r.prRef) + '" data-date="' + esc(r.orderDate) + '" data-items-json="' + esc(r.itemsJson || '') + '" data-pending-json="' + esc(r.poPendingJson || '') + '" class="' + rowAlt(i, 'border-b border-outline-variant hover:bg-surface-container/60') + '">' +
         '<td class="border-r border-outline-variant bg-surface-container px-2 py-2 font-mono text-label-sm text-on-surface-variant text-center tabular-nums"><span data-design-text-token="label-sm">' + (i + 1) + '</span></td>' +
         '<td class="border-r border-outline-variant px-3 py-2 font-mono text-mono-sm text-primary whitespace-nowrap cursor-pointer" title="Click to view PO details">' + poCell + '</td>' +
@@ -776,7 +776,7 @@
     var prs = cacheRecords('prs'), pos = cacheRecords('pos'), invs = cacheRecords('invoices'),
         pays = cacheRecords('payments'), enqs = cacheRecords('enquiries');
     var openPrs = prs.filter(function (r) { return r.status === 'Open'; });
-    var pendingPos = pos.filter(function (r) { return r.status === 'Pending Delivery' || r.status === 'Pending PO'; });
+    var pendingPos = pos.filter(function (r) { return r.status === 'Pending PO'; });
     var qcInv = invs.filter(function (r) { return r.qcStatus && r.qcStatus !== 'Pass'; });
     var overdue = pays.filter(function (r) { return r.status === 'Overdue'; });
     var enqPending = enqs.filter(function (r) { return !r.status || r.status.indexOf('MD Approval') !== -1 || r.status === 'Pending'; });
@@ -1784,6 +1784,12 @@
       cacheSet('pos', records);
       renderInbox();
     } catch (e) {}
+  };
+  // Persist the Pending PO row to Sheets (Approve & Generate PO).
+  window.__portalSyncPendingPo = function () {
+    return syncCollection('pos', scrPOs())
+      .then(function () { return setSetting('poNumbering', cloneStore('poNumberingState')); })
+      .catch(function () {});
   };
   // Delete hook used by the delete buttons in index.html (portalRemoveRow).
   // Deletes the record in Google Sheets first; the caller removes the DOM row

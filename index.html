@@ -515,7 +515,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <span class="inbox-cat-badge font-mono text-mono-sm bg-surface-container border border-outline-variant text-error px-2 py-0.5 rounded" data-design-text-token="mono-sm">0 pending</span>
             </div>
             <div class="flex items-center gap-gutter-xs">
-              <span class="text-label-sm text-on-surface-variant hidden sm:inline" data-design-text-token="label-sm">Issued POs awaiting delivery</span>
+              <span class="text-label-sm text-on-surface-variant hidden sm:inline" data-design-text-token="label-sm">POs awaiting details / delivery</span>
               <button type="button" onclick="exportTableToCsv(&#39;inbox-tbl-po&#39;, &#39;inbox-export-status&#39;, &#39;PO Generation pending items&#39;)" class="inline-flex items-center gap-1 bg-primary-container text-on-primary-container px-2 py-1 rounded font-title text-label-sm hover:opacity-90">
                 <span class="material-symbols-outlined text-[13px]" aria-hidden="true">table_view</span>
                 <span data-design-text-token="label-sm">Export Excel (CSV)</span>
@@ -1806,7 +1806,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           </button>
         </div>
         <!-- Vendor PO Switcher (Multi-Category Single PO) -->
-        <div class="grid grid-cols-2 gap-gutter-xs" role="tablist" aria-label="Select Purchase Order">
+        <div id="po-demo-tabs" class="grid grid-cols-2 gap-gutter-xs" role="tablist" aria-label="Select Purchase Order">
           <button type="button" role="tab" aria-selected="true" onclick="switchPo(&#39;po1&#39;, this)" class="po-tab bg-primary-container text-on-primary-container px-2.5 py-1.5 rounded text-label-md font-title text-center">
             <span data-design-text-token="label-md">PO #1 · Multi-Category</span>
           </button>
@@ -1825,7 +1825,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-gutter-xs">
             <span data-design-text-token="label-md" class="text-label-md text-on-surface">PO Date</span>
             <div class="relative flex items-center">
-              <input type="text" placeholder="DD-MM-YYYY" class="w-full bg-surface-container-low text-on-surface border border-outline-variant rounded px-2 py-1.5 pr-6 text-body-sm tabular-nums focus:border-primary focus:ring-0">
+              <input id="po-date-input" type="text" placeholder="DD-MM-YYYY" class="w-full bg-surface-container-low text-on-surface border border-outline-variant rounded px-2 py-1.5 pr-6 text-body-sm tabular-nums focus:border-primary focus:ring-0">
               <span class="material-symbols-outlined text-[13px] text-on-surface-variant absolute right-1.5 pointer-events-none" aria-hidden="true">calendar_today</span>
             </div>
           </label>
@@ -1833,7 +1833,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-gutter-xs">
             <span data-design-text-token="label-md" class="text-label-md text-on-surface">Delivery By</span>
             <div class="relative flex items-center">
-              <input type="text" placeholder="DD-MM-YYYY" class="w-full bg-surface-container-low text-on-surface border border-outline-variant rounded px-2 py-1.5 pr-6 text-body-sm tabular-nums focus:border-primary focus:ring-0">
+              <input id="po-delivery-by-input" type="text" placeholder="DD-MM-YYYY" class="w-full bg-surface-container-low text-on-surface border border-outline-variant rounded px-2 py-1.5 pr-6 text-body-sm tabular-nums focus:border-primary focus:ring-0">
               <span class="material-symbols-outlined text-[13px] text-on-surface-variant absolute right-1.5 pointer-events-none" aria-hidden="true">calendar_today</span>
             </div>
           </label>
@@ -1853,10 +1853,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <div class="bg-surface-container-low border border-outline-variant rounded-lg p-gutter-md flex flex-col gap-1">
             <span class="text-label-sm text-primary" data-design-text-token="label-sm">Bill To</span>
             <div class="flex items-center justify-between gap-2">
-              <span class="text-title-sm text-on-surface" data-design-text-token="title-sm">Krishi Infratech</span>
-              <span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">37AAKCK1234F1Z5</span>
+              <span id="po-bill-entity" class="text-title-sm text-on-surface" data-design-text-token="title-sm">Krishi Infratech</span>
+              <span id="po-bill-gstin" class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">37AAKCK1234F1Z5</span>
             </div>
-            <span class="text-label-sm text-on-surface-variant text-pretty" data-design-text-token="label-sm">Main Road, Yerpedu, Tirupati, Andhra Pradesh - 517619</span>
+            <span id="po-bill-address" class="text-label-sm text-on-surface-variant text-pretty" data-design-text-token="label-sm">Main Road, Yerpedu, Tirupati, Andhra Pradesh - 517619</span>
           </div>
         </div>
 
@@ -2031,7 +2031,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
           <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
             <span data-design-text-token="label-md" class="text-label-md text-on-surface">Delivery &amp; Inspection Notes</span>
-            <textarea rows="2" class="w-full bg-surface-container-lowest text-on-surface border border-outline-variant rounded px-2 py-1.5 text-body-sm focus:border-primary focus:ring-0 resize-none">Material test certificate required with dispatch; unload at LC-36 Main Site.</textarea>
+            <textarea id="po-delivery-notes" rows="2" placeholder="Enter delivery / inspection notes (optional)" class="w-full bg-surface-container-lowest text-on-surface border border-outline-variant rounded px-2 py-1.5 text-body-sm focus:border-primary focus:ring-0 resize-none"></textarea>
           </label>
         </section>
 
@@ -4946,6 +4946,34 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         setTimeout(function () { _sec.closest('section').style.outline = ''; }, 2500);
       }
     }
+    function syncPoBillTo(prNo) {
+      try {
+        const row = Array.from(document.querySelectorAll('#submitted-pr-tbody tr')).find(tr => {
+          const tds = tr.querySelectorAll('td');
+          return tds[1] && tds[1].textContent.trim() === prNo;
+        });
+        const projText = row ? ((row.querySelectorAll('td')[4] || {}).textContent || '').trim() : '';
+        const billing = (typeof getProjectBillingForReceipt === 'function') ? getProjectBillingForReceipt(projText) : null;
+        const setT = (id, t) => { const el = document.getElementById(id); if (el) el.textContent = (t && String(t).trim()) ? String(t).trim() : '—'; };
+        const hasCards = document.querySelectorAll('#projects-list .proj-item').length > 0;
+        if ((billing && projText) || (billing && hasCards)) {
+          setT('po-bill-entity', billing.entity);
+          setT('po-bill-gstin', billing.gstin);
+          setT('po-bill-address', billing.address);
+        } else {
+          setT('po-bill-entity', '');
+          setT('po-bill-gstin', '');
+          setT('po-bill-address', '');
+        }
+      } catch (e) {}
+    }
+    function setPoDemoTabsVisible(visible) {
+      const tabs = document.getElementById('po-demo-tabs');
+      if (tabs) tabs.style.display = visible ? '' : 'none';
+    }
+    function cleanPoLocationSite(text) {
+      return String(text || '').trim().replace(/^\d+\.\s*/, '');
+    }
     function collectPoEntryItemsData() {
       const items = Array.from(document.querySelectorAll('#po-items-body tr')).filter(tr => tr.querySelector('.po-rate-input')).map(tr => {
         const tds = tr.querySelectorAll('td');
@@ -4961,7 +4989,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       const locations = Array.from(document.querySelectorAll('#po-locations-list > div')).map(card => {
         const headSpans = card.querySelectorAll(':scope > div:first-child span');
         return {
-          site: headSpans[0] ? headSpans[0].textContent.trim() : '',
+          site: cleanPoLocationSite(headSpans[0] ? headSpans[0].textContent : ''),
           contact: headSpans[1] ? headSpans[1].textContent.trim() : '',
           quantities: Array.from(card.querySelectorAll('.loc-qty-input')).map(inp => parseFloat(inp.value) || 0)
         };
@@ -4969,18 +4997,28 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       return { items: items, locations: locations };
     }
     function collectPoPendingDetails() {
+      let dateEl = document.getElementById('po-date-input');
+      let delEl = document.getElementById('po-delivery-by-input');
       const ws = document.getElementById('po-entry-workspace');
-      const metaInputs = ws ? ws.querySelectorAll('section input[type="text"]') : [];
-      const notesEl = Array.from(document.querySelectorAll('#po-entry-workspace textarea')).find(t => (t.closest('label')?.textContent || '').indexOf('Delivery') !== -1) || document.querySelector('#po-entry-workspace textarea');
+      if (!dateEl || !delEl) {
+        const metaInputs = ws ? ws.querySelectorAll('section input[type="text"]') : [];
+        dateEl = dateEl || metaInputs[1];
+        delEl = delEl || metaInputs[2];
+      }
+      const notesEl = document.getElementById('po-delivery-notes') || Array.from(document.querySelectorAll('#po-entry-workspace textarea')).find(t => (t.closest('label')?.textContent || '').indexOf('Delivery') !== -1) || document.querySelector('#po-entry-workspace textarea');
+      const quoteEl = document.getElementById('vendor-quote-ref');
+      const quoteText = quoteEl ? quoteEl.textContent.trim() : '';
+      const quoteNo = quoteText.replace(/^Quote:\s*/i, '').trim();
       return {
-        poDate: metaInputs[1]?.value.trim() || '',
-        deliveryBy: metaInputs[2]?.value.trim() || '',
+        poDate: dateEl?.value.trim() || '',
+        deliveryBy: delEl?.value.trim() || '',
         advPay: document.getElementById('po-advance-payment')?.value || '',
         pdcNo: document.getElementById('po-pdc-cheque')?.value || '',
         pdcVal: document.getElementById('po-pdc-value')?.value || '',
         payTerms: document.getElementById('po-gen-payment-terms')?.selectedOptions?.[0]?.textContent?.trim() || document.getElementById('po-gen-payment-terms')?.value || '',
         notes: notesEl ? notesEl.value : '',
-        freight: (typeof currentFreight === 'number') ? currentFreight : 0
+        freight: (typeof currentFreight === 'number') ? currentFreight : 0,
+        quoteNo: quoteNo && quoteNo !== '—' ? quoteNo : ''
       };
     }
     function getOrCreatePendingPoNo() {
@@ -4988,13 +5026,42 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       const existing = Array.from(document.querySelectorAll('#issued-po-tbody tr')).find(tr => {
         const tds = tr.querySelectorAll('td');
         const status = tr.dataset.status || (tds[7] ? tds[7].textContent.trim() : '');
-        return tds[1] && tds[1].textContent.trim() && tr.dataset.pr === sel.prNo && tr.dataset.vendor === sel.vendor && status === 'Pending PO';
+        const pending = (tr.dataset.status === 'Pending PO');
+        return tds[1] && tds[1].textContent.trim() && tr.dataset.pr === sel.prNo && tr.dataset.vendor === sel.vendor && (status === 'Pending PO' || pending);
       });
       if (existing) {
         const tds = existing.querySelectorAll('td');
         return tds[1].textContent.trim();
       }
-      return (document.getElementById('po-number')?.value.trim() || `${poNumberingState.prefix}${String(poNumberingState.nextNum).padStart(4, '0')}`);
+      // Derive the next number from persisted numbering + visible PO rows so
+      // a pending PO never reuses an already-issued number.
+      // Prefer the current PO-number input when it already carries an unused
+      // number (test/manual entry) and no row uses it yet.
+      const _curInputNo = document.getElementById('po-number')?.value.trim() || '';
+      const _curUsed = _curInputNo && Array.from(document.querySelectorAll('#issued-po-tbody tr')).some(tr => {
+        const tds = tr.querySelectorAll('td');
+        return tds[1] && tds[1].textContent.trim() === _curInputNo;
+      });
+      if (_curInputNo && !_curUsed) {
+        const _m0 = _curInputNo.match(/(\d+)\s*$/);
+        if (_m0) {
+          const _n0 = parseInt(_m0[1], 10);
+          if (!isNaN(_n0)) poNumberingState.nextNum = Math.max(parseInt(poNumberingState.nextNum, 10) || 1, _n0);
+        }
+        return _curInputNo;
+      }
+      let next = parseInt(poNumberingState.nextNum, 10) || 1;
+      Array.from(document.querySelectorAll('#issued-po-tbody tr')).forEach(tr => {
+        const tds = tr.querySelectorAll('td');
+        const no = tds[1] ? tds[1].textContent.trim() : '';
+        const m = no.match(/(\d+)\s*$/);
+        if (m) {
+          const n = parseInt(m[1], 10);
+          if (!isNaN(n) && n >= next) next = n + 1;
+        }
+      });
+      poNumberingState.nextNum = next;
+      return `${poNumberingState.prefix}${String(next).padStart(4, '0')}`;
     }
     function syncPendingPo() {
       const sel = window.__poSelection;
@@ -5049,6 +5116,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         window.__portalPoItems = window.__portalPoItems || {};
         window.__portalPoItems[poNo] = itemsData;
       } catch (e) {}
+      if (window.__portalSyncPendingPo && typeof window.__portalSyncPendingPo === 'function') {
+        try { window.__portalSyncPendingPo(); } catch (e) {}
+      }
       if (typeof filterIssuedPos === 'function') filterIssuedPos('Pending PO');
       if (typeof updateDashboardKpis === 'function') updateDashboardKpis();
       if (typeof window.__portalAfterPendingPo === 'function') window.__portalAfterPendingPo();
@@ -5082,12 +5152,19 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       const vCard = Array.from(document.querySelectorAll('#vendors-saved-list .vendor-item')).find(el => (el.dataset.name || '') === vendor);
       const vMeta = document.getElementById('vendor-meta');
       if (vMeta) vMeta.textContent = vCard ? [vCard.dataset.city, vCard.dataset.phone, vCard.dataset.gstin ? 'GSTIN: ' + vCard.dataset.gstin : ''].filter(Boolean).join(' · ') : '—';
+      const vQuoteEl = document.getElementById('vendor-quote-ref');
+      if (vQuoteEl) vQuoteEl.textContent = 'Quote: —';
+      const vCatsEl = document.getElementById('vendor-categories');
+      if (vCatsEl) vCatsEl.textContent = vCard && vCard.dataset.cat ? 'Supplier · ' + vCard.dataset.cat : 'Supplier';
+      syncPoBillTo(prRef);
+      setPoDemoTabsVisible(false);
       let pending = {};
       try { pending = row.dataset.pendingJson ? JSON.parse(row.dataset.pendingJson) : {}; } catch (e) {}
-      const ws = document.getElementById('po-entry-workspace');
-      const metaInputs = ws ? ws.querySelectorAll('section input[type="text"]') : [];
-      if (metaInputs[1]) metaInputs[1].value = pending.poDate || row.dataset.date || (tds[4] ? tds[4].textContent.trim() : '');
-      if (metaInputs[2]) metaInputs[2].value = pending.deliveryBy || (tds[5] ? tds[5].textContent.trim() : '');
+      if (vQuoteEl && pending.quoteNo) vQuoteEl.textContent = 'Quote: ' + pending.quoteNo;
+      const dateEl = document.getElementById('po-date-input');
+      const delEl = document.getElementById('po-delivery-by-input');
+      if (dateEl) dateEl.value = pending.poDate || row.dataset.date || (tds[4] ? tds[4].textContent.trim() : '');
+      if (delEl) delEl.value = pending.deliveryBy || (tds[5] ? tds[5].textContent.trim() : '');
       ['po-advance-payment', 'po-pdc-cheque', 'po-pdc-value'].forEach(id => {
         const el = document.getElementById(id);
         if (!el) return;
@@ -5098,8 +5175,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         const _opt = Array.from(termsSel.options).find(o => o.textContent.trim() === pending.payTerms || o.value === pending.payTerms);
         if (_opt) termsSel.value = _opt.value;
       }
-      const notesEl = Array.from(document.querySelectorAll('#po-entry-workspace textarea')).find(t => (t.closest('label')?.textContent || '').indexOf('Delivery') !== -1) || document.querySelector('#po-entry-workspace textarea');
-      if (notesEl && pending.notes) notesEl.value = pending.notes;
+      const notesEl = document.getElementById('po-delivery-notes') || Array.from(document.querySelectorAll('#po-entry-workspace textarea')).find(t => (t.closest('label')?.textContent || '').indexOf('Delivery') !== -1) || document.querySelector('#po-entry-workspace textarea');
+      if (notesEl) notesEl.value = pending.notes || '';
       if (typeof pending.freight === 'number') {
         currentFreight = pending.freight;
         const fEl = document.getElementById('po-freight');
@@ -5129,7 +5206,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                 '<input type="number" value="' + q + '" min="0" data-item-idx="' + idx + '" oninput="recalcFromLocations()" class="loc-qty-input w-full bg-surface-container-lowest text-on-surface border border-outline-variant rounded px-1.5 py-1 text-label-sm tabular-nums focus:border-primary focus:ring-0"></label>';
             }).join('');
             return '<div class="bg-surface-container border border-outline-variant rounded p-gutter-sm flex flex-col gap-gutter-sm">' +
-              '<div class="flex items-center justify-between gap-2"><span class="text-title-sm text-on-surface" data-design-text-token="title-sm">' + (gi + 1) + '. ' + escRecHtml(loc.site || '') + '</span>' +
+              '<div class="flex items-center justify-between gap-2"><span class="text-title-sm text-on-surface" data-design-text-token="title-sm">' + (gi + 1) + '. ' + escRecHtml(cleanPoLocationSite(loc.site || '')) + '</span>' +
               (loc.contact ? '<span class="text-label-sm text-on-surface-variant tabular-nums">' + escRecHtml(loc.contact) + '</span>' : '') + '</div>' +
               '<div class="grid grid-cols-3 gap-gutter-xs">' + inputs + '</div></div>';
           }).join('');
@@ -5898,8 +5975,16 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       });
       const terms = document.getElementById('po-gen-payment-terms');
       if (terms) terms.selectedIndex = 0;
-      const ws = document.getElementById('po-entry-workspace');
-      if (ws) ws.querySelectorAll('section input[type="text"]').forEach(inp => { inp.value = ''; });
+      const dateEl = document.getElementById('po-date-input');
+      const delEl = document.getElementById('po-delivery-by-input');
+      if (dateEl) dateEl.value = '';
+      if (delEl) delEl.value = '';
+      const notesEl = document.getElementById('po-delivery-notes');
+      if (notesEl) notesEl.value = '';
+      setPoDemoTabsVisible(true);
+      setText('po-bill-entity', '—');
+      setText('po-bill-gstin', '—');
+      setText('po-bill-address', '—');
       currentFreight = 0;
       if (typeof updatePoNumberInput === 'function') updatePoNumberInput();
       if (typeof recalcPoTotals === 'function') recalcPoTotals();
@@ -5915,6 +6000,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       if (vMeta) vMeta.textContent = vCard ? [vCard.dataset.city, vCard.dataset.phone, vCard.dataset.gstin ? 'GSTIN: ' + vCard.dataset.gstin : ''].filter(Boolean).join(' · ') : '—';
       const vQuote = document.getElementById('vendor-quote-ref');
       if (vQuote) vQuote.textContent = sel.draft && sel.draft.quoteNo ? 'Quote: ' + sel.draft.quoteNo : '—';
+      syncPoBillTo(sel.prNo);
       const items = getMergedPrItems(sel.prNo);
       const rawItems = getPrItemsForEnquiry(sel.prNo);
       const cats = Array.from(new Set(items.map(i => i.cat).filter(Boolean)));
@@ -6583,6 +6669,15 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     }
 
     function switchPo(key, btn) {
+      // Demo tabs must not overwrite a real (pending/issued) PO opened from
+      // Approval Inbox / Issued PO. Only allow them in the demo workspace.
+      if (window.__pendingPoNo) return;
+      const _curPoNo = document.getElementById('po-number')?.value.trim() || '';
+      const _curRow = _curPoNo ? Array.from(document.querySelectorAll('#issued-po-tbody tr')).find(tr => {
+        const tds = tr.querySelectorAll('td');
+        return tds[1] && tds[1].textContent.trim() === _curPoNo;
+      }) : null;
+      if (_curRow && (_curRow.dataset.status === 'Pending PO' || _curRow.dataset.status === 'Pending Delivery')) return;
       document.querySelectorAll('.po-tab').forEach(el => {
         el.setAttribute('aria-selected', 'false');
         el.className = 'po-tab bg-secondary-container text-on-secondary-container border border-outline-variant px-2.5 py-1.5 rounded text-label-md font-title text-center';
@@ -6813,16 +6908,20 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     }
 
     function savePoDraft() {
+      if (window.__pendingPoNo) {
+        syncPendingPo();
+        const _m0 = document.getElementById('po-issued-msg');
+        if (_m0) { _m0.textContent = 'Pending PO ' + window.__pendingPoNo + ' updated. Enter remaining details and click Issue PO.'; _m0.classList.remove('hidden'); }
+        return;
+      }
       if (!window.__poVendorApproved) {
         const _m = document.getElementById('po-issued-msg');
         if (_m) { _m.textContent = 'Please select a vendor in Enquiry & Quotes comparison first (Approve & Generate PO).'; _m.classList.remove('hidden'); }
         return;
       }
       const poNo = document.getElementById('po-number')?.value.trim() || `K/PO/DRAFT-${poDraftSeq}`;
-      const ws = document.getElementById('po-entry-workspace');
-      const metaInputs = ws ? ws.querySelectorAll('section input[type="text"]') : [];
-      const poDate = metaInputs[1]?.value.trim() || '';
-      const deliveryBy = metaInputs[2]?.value.trim() || '';
+      const poDate = document.getElementById('po-date-input')?.value.trim() || '';
+      const deliveryBy = document.getElementById('po-delivery-by-input')?.value.trim() || '';
       const vendor = document.getElementById('vendor-name')?.textContent.trim() || 'Tirupati Infra Traders';
       const grandTotal = document.getElementById('po-grand-total')?.textContent.trim() || '₹12,86,280';
       const advPay = document.getElementById('po-advance-payment')?.value || '';
@@ -6855,10 +6954,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       const d = poDraftsStore.find(x => x.id === draftId);
       if (!d) return;
       if (document.getElementById('po-number')) document.getElementById('po-number').value = d.poNo;
-      const ws = document.getElementById('po-entry-workspace');
-      const metaInputs = ws ? ws.querySelectorAll('section input[type="text"]') : [];
-      if (metaInputs[1]) metaInputs[1].value = d.poDate;
-      if (metaInputs[2]) metaInputs[2].value = d.deliveryBy;
+      const dateEl = document.getElementById('po-date-input');
+      const delEl = document.getElementById('po-delivery-by-input');
+      if (dateEl) dateEl.value = d.poDate || '';
+      if (delEl) delEl.value = d.deliveryBy || '';
       if (document.getElementById('po-advance-payment')) document.getElementById('po-advance-payment').value = d.advPay;
       if (document.getElementById('po-pdc-cheque')) document.getElementById('po-pdc-cheque').value = d.pdcNo;
       if (document.getElementById('po-pdc-value')) document.getElementById('po-pdc-value').value = d.pdcVal;
@@ -6930,13 +7029,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       const vendor = document.getElementById('vendor-name')?.textContent.trim() || 'Tirupati Infra Traders';
       const grandTotalEl = document.getElementById('po-grand-total') || document.getElementById('po-total-val');
       const grandTotal = grandTotalEl?.textContent.trim() || '₹1,25,000';
-      const ws = document.getElementById('po-entry-workspace');
-      const metaInputs = ws ? ws.querySelectorAll('section input[type="text"]') : [];
       const prRef = (window.__poSelection && window.__poSelection.prNo) || document.getElementById('enq-pr-select')?.value || '—';
       const _pad = (x) => String(x).padStart(2, '0');
       const _today = `${_pad(new Date().getDate())}-${_pad(new Date().getMonth() + 1)}-${new Date().getFullYear()}`;
-      const orderDate = metaInputs[1]?.value.trim() || _today;
-      const deliveryBy = metaInputs[2]?.value.trim() || '';
+      const orderDate = document.getElementById('po-date-input')?.value.trim() || _today;
+      const deliveryBy = document.getElementById('po-delivery-by-input')?.value.trim() || '';
       const poItemsData = (() => {
         const items = Array.from(document.querySelectorAll('#po-items-body tr')).filter(tr => tr.querySelector('.po-rate-input')).map(tr => {
           const tds = tr.querySelectorAll('td');
@@ -7015,31 +7112,47 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
     function addDeliveryLocation() {
       const list = document.getElementById('po-locations-list');
+      if (!list) return;
+      const msg = document.getElementById('po-issued-msg');
+      const locEls = Array.from(document.querySelectorAll('#locations-list .loc-item'));
+      if (!locEls.length) {
+        if (msg) { msg.textContent = 'No Master Locations found. Add locations in Master Lists first — PO locations come from the PR.'; msg.classList.remove('hidden'); }
+        return;
+      }
+      // Pick the first Master location that is not already in the PO.
+      const existingSites = Array.from(list.querySelectorAll(':scope > div')).map(card => {
+        const span = card.querySelector(':scope > div:first-child span');
+        return cleanPoLocationSite(span ? span.textContent : '');
+      });
+      const master = locEls.find(el => {
+        const name = (el.dataset.name || '').trim();
+        const proj = (el.dataset.project || '').trim();
+        const full = proj ? (proj + ' — ' + name) : name;
+        return name && existingSites.indexOf(full) === -1 && existingSites.indexOf(name) === -1;
+      }) || locEls[0];
+      const siteName = (master.dataset.project ? master.dataset.project.trim() + ' — ' : '') + (master.dataset.name || '').trim();
+      const contact = (master.dataset.contact || '').trim();
+      const items = Array.from(document.querySelectorAll('#po-items-body tr')).filter(tr => tr.querySelector('.po-rate-input'));
       const idx = list.children.length + 1;
       const div = document.createElement('div');
       div.className = 'bg-surface-container border border-outline-variant rounded p-gutter-sm flex flex-col gap-1.5';
-      div.innerHTML = `
-        <div class="flex items-center justify-between gap-2">
-          <span class="text-title-sm text-on-surface" data-design-text-token="title-sm">${idx}. LC-38 (Nellore) — South Store</span>
-          <span class="text-label-sm text-on-surface-variant tabular-nums" data-design-text-token="label-sm">Karthik, 9848199001</span>
-        </div>
-        <div class="grid grid-cols-3 gap-gutter-xs">
-          <label class="flex flex-col gap-0.5">
-            <span class="text-label-sm text-on-surface-variant" data-design-text-token="label-sm">8mm (MT)</span>
-            <input type="number" value="0" min="0" data-item-idx="0" oninput="recalcFromLocations()" class="loc-qty-input w-full bg-surface-container-lowest text-on-surface border border-outline-variant rounded px-1.5 py-1 text-label-sm tabular-nums focus:border-primary focus:ring-0">
-          </label>
-          <label class="flex flex-col gap-0.5">
-            <span class="text-label-sm text-on-surface-variant" data-design-text-token="label-sm">12mm (MT)</span>
-            <input type="number" value="0" min="0" data-item-idx="1" oninput="recalcFromLocations()" class="loc-qty-input w-full bg-surface-container-lowest text-on-surface border border-outline-variant rounded px-1.5 py-1 text-label-sm tabular-nums focus:border-primary focus:ring-0">
-          </label>
-          <label class="flex flex-col gap-0.5">
-            <span class="text-label-sm text-on-surface-variant" data-design-text-token="label-sm">OPC (Bags)</span>
-            <input type="number" value="0" min="0" data-item-idx="2" oninput="recalcFromLocations()" class="loc-qty-input w-full bg-surface-container-lowest text-on-surface border border-outline-variant rounded px-1.5 py-1 text-label-sm tabular-nums focus:border-primary focus:ring-0">
-          </label>
-        </div>
-      `;
+      const inputsHtml = items.length ? items.map((tr, i) => {
+        const tds = tr.querySelectorAll('td');
+        const itemName = ((tds[0]?.textContent || '').trim().replace(/\s+/g, ' ').split('  ')[0] || 'Item');
+        const qtyText = (tds[1]?.textContent || '').trim();
+        const unit = (qtyText.match(/[A-Za-z]+$/) || [])[0] || 'Nos';
+        return '<label class="flex flex-col gap-0.5"><span class="text-label-sm text-on-surface-variant" data-design-text-token="label-sm">' + escRecHtml(itemName + ' (' + unit + ')') + '</span>' +
+          '<input type="number" value="0" min="0" data-item-idx="' + i + '" oninput="recalcFromLocations()" class="loc-qty-input w-full bg-surface-container-lowest text-on-surface border border-outline-variant rounded px-1.5 py-1 text-label-sm tabular-nums focus:border-primary focus:ring-0"></label>';
+      }).join('') : '<p class="text-label-sm text-on-surface-variant">Add PO items first, then quantities for this location.</p>';
+      div.innerHTML =
+        '<div class="flex items-center justify-between gap-2">' +
+        '<span class="text-title-sm text-on-surface" data-design-text-token="title-sm">' + idx + '. ' + escRecHtml(cleanPoLocationSite(siteName)) + '</span>' +
+        (contact ? '<span class="text-label-sm text-on-surface-variant tabular-nums" data-design-text-token="label-sm">' + escRecHtml(contact) + '</span>' : '') +
+        '</div>' +
+        '<div class="grid grid-cols-3 gap-gutter-xs">' + inputsHtml + '</div>';
       list.appendChild(div);
       document.getElementById('po-loc-count').textContent = `${idx} projects`;
+      if (typeof recalcFromLocations === 'function') recalcFromLocations();
     }
 
     // =========================================================================
@@ -8010,9 +8123,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           if (ws) {
             const poNum = document.getElementById('po-number');
             if (poNum) poNum.value = cells[1].textContent.trim();
-            const metaInputs = ws.querySelectorAll('section input[type="text"]');
-            if (metaInputs[1]) metaInputs[1].value = cells[4].textContent.trim();
-            if (metaInputs[2]) metaInputs[2].value = cells[5].textContent.trim();
+            const dateEl = document.getElementById('po-date-input');
+            const delEl = document.getElementById('po-delivery-by-input');
+            if (dateEl) dateEl.value = cells[4].textContent.trim();
+            if (delEl) delEl.value = cells[5].textContent.trim();
             const vName = document.getElementById('vendor-name');
             if (vName) vName.textContent = cells[2].textContent.trim();
             try {
@@ -8039,7 +8153,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                         '<input type="number" value="' + _q + '" min="0" data-item-idx="' + idx + '" oninput="recalcFromLocations()" class="loc-qty-input w-full bg-surface-container-lowest text-on-surface border border-outline-variant rounded px-1.5 py-1 text-label-sm tabular-nums focus:border-primary focus:ring-0"></label>';
                     }).join('');
                     return '<div class="bg-surface-container border border-outline-variant rounded p-gutter-sm flex flex-col gap-gutter-sm">' +
-                      '<div class="flex items-center justify-between gap-2"><span class="text-title-sm text-on-surface" data-design-text-token="title-sm">' + (gi + 1) + '. ' + escRecHtml(loc.site || '') + '</span>' +
+                      '<div class="flex items-center justify-between gap-2"><span class="text-title-sm text-on-surface" data-design-text-token="title-sm">' + (gi + 1) + '. ' + escRecHtml(cleanPoLocationSite(loc.site || '')) + '</span>' +
                       (loc.contact ? '<span class="text-label-sm text-on-surface-variant tabular-nums">' + escRecHtml(loc.contact) + '</span>' : '') + '</div>' +
                       '<div class="grid grid-cols-3 gap-gutter-xs">' + _inputs + '</div></div>';
                   }).join('');
@@ -9465,11 +9579,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       const cfg = (typeof receiptSettingsStore !== 'undefined' && receiptSettingsStore.po) ? receiptSettingsStore.po : {};
       applyReceiptHeaderSettings('poprev', cfg, 'PURCHASE ORDER');
 
-      const poWs = document.getElementById('po-entry-workspace');
       const poNo = document.getElementById('po-number')?.value.trim() || 'K/PO/0001';
-      const dateInputs = poWs ? poWs.querySelectorAll('section input[type="text"]') : [];
-      const poDate = dateInputs[1]?.value.trim() || '—';
-      const deliveryBy = dateInputs[2]?.value.trim() || '—';
+      const poDate = document.getElementById('po-date-input')?.value.trim() || '—';
+      const deliveryBy = document.getElementById('po-delivery-by-input')?.value.trim() || '—';
 
       const vendorName = document.getElementById('vendor-name')?.textContent.trim() || 'Tirupati Infra Traders';
       const vendorMeta = document.getElementById('vendor-meta')?.textContent.trim() || '';
@@ -10223,7 +10335,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       let totalPoVal = 0;
       let pendingPoCount = 0;
       poRows.forEach(tr => {
-        if ((tr.dataset.status || '') === 'Pending Delivery' || (tr.dataset.status || '') === 'Pending PO') pendingPoCount++;
+        if ((tr.dataset.status || '') === 'Pending PO') pendingPoCount++;
         const moneyCell = Array.from(tr.querySelectorAll('td')).reverse().find(td => td.textContent.includes('₹'));
         if (moneyCell) {
           const num = parseFloat(moneyCell.textContent.replace(/[^0-9.]/g, '')) || 0;
@@ -10566,7 +10678,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         tr.className = 'border-b border-outline-variant hover:bg-surface-container/60 cursor-pointer';
         const statusCls = r.status === 'Delivered'
           ? 'bg-primary-container text-on-primary-container'
-          : r.status === 'Pending Delivery' || r.status === 'Pending PO'
+          : r.status === 'Pending PO'
             ? 'bg-surface-container border border-outline-variant text-error'
             : 'bg-surface-container border border-outline-variant text-on-surface-variant';
         tr.innerHTML = `
