@@ -5247,7 +5247,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       const _catOrder = [];
       const _catItems = {};
       items.forEach((it, idx) => {
-        const cat = (it.cat || '').trim() || 'Material';
+        const cat = String(it.cat || '').trim() || 'Material';
         if (!_catItems[cat]) { _catItems[cat] = []; _catOrder.push(cat); }
         _catItems[cat].push({ it: it, idx: idx });
       });
@@ -5267,10 +5267,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         return '+' + _num(Math.round(v - min));
       };
       const _diffLead = (v, min) => {
-        if (!v || !min || v === min) return '—';
-        return '+' + v.replace(/\D/g, '') + ' Days';
+        if (v === undefined || v === null || v === '' || !min || v === min) return '—';
+        const digits = String(v).replace(/\D/g, '');
+        return digits ? '+' + digits + ' Days' : '—';
       };
-      const _vendorHead = (d) => escRecHtml(d.vendor || 'Vendor') + (d.quoteNo ? ' (' + escRecHtml(d.quoteNo) + ')' : '');
+      const _vendorHead = (d) => escRecHtml(String(d.vendor || 'Vendor')) + (d.quoteNo ? ' (' + escRecHtml(String(d.quoteNo)) + ')' : '');
       const _catTablesHtml = _catOrder.map((cat, ci) => {
         const rows = _catItems[cat];
         const _catDrafts = drafts.filter(d => rows.some(r => {
@@ -5338,7 +5339,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         };
         const deliveryRow = (() => {
           const cellsHtml = perVendor.map(v => {
-            const txt = (v.d.leadTime || '').trim() || '—';
+            const txt = String(v.d.leadTime || '').trim() || '—';
             return '<td class="py-1.5 px-2 text-label-sm text-surface border-l border-outline">Delivery</td>' +
               '<td class="py-1.5 px-2 text-label-sm text-surface text-right">' + escRecHtml(txt) + '</td>';
           }).join('');
