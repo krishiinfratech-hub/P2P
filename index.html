@@ -1081,11 +1081,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <div class="grid grid-cols-2 gap-gutter-sm pt-gutter-xs">
             <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" onclick="saveEnqDraft()" class="inline-flex items-center justify-center gap-1 bg-secondary-container text-on-secondary-container border border-outline-variant px-3 py-2 rounded font-title text-label-md hover:bg-surface-container">
               <span class="material-symbols-outlined text-[14px]" aria-hidden="true">save</span>
-              <span data-design-text-token="label-md">Save Draft</span>
+              <span data-design-text-token="label-md">Save Quotation</span>
             </button>
 
             <button type="button" onclick="showComparisonInEnquiry()" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-1 bg-primary-container text-on-primary-container px-3 py-2 rounded font-title text-label-md hover:opacity-90">
-              <span data-design-text-token="label-md">Compare Quotes</span>
+              <span data-design-text-token="label-md">Compare Quotation</span>
               <span class="material-symbols-outlined text-[14px]" aria-hidden="true">expand_more</span>
             </button>
           </div>
@@ -1098,8 +1098,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <div id="enq-drafts-section" class="hidden flex-col gap-gutter-xs border-t border-outline-variant pt-gutter-sm">
             <div class="flex items-center justify-between gap-2">
               <div class="flex items-center gap-2">
-                <h3 class="font-headline text-title-sm text-on-surface"><span data-design-text-token="title-sm">Saved Quotation Drafts</span></h3>
-                <span id="enq-drafts-count" class="font-mono text-mono-sm bg-surface-container border border-outline-variant text-on-surface-variant px-2 py-0.5 rounded" data-design-text-token="mono-sm">0 drafts</span>
+                <h3 class="font-headline text-title-sm text-on-surface"><span data-design-text-token="title-sm">Saved Quotations</span></h3>
+                <span id="enq-drafts-count" class="font-mono text-mono-sm bg-surface-container border border-outline-variant text-on-surface-variant px-2 py-0.5 rounded" data-design-text-token="mono-sm">0 quotations</span>
               </div>
               <span class="text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Click Edit to load draft</span>
             </div>
@@ -6259,7 +6259,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       const visibleDrafts = getEnqDraftsForCurrentPr();
       sec.classList.toggle('hidden', visibleDrafts.length === 0);
       sec.classList.toggle('flex', visibleDrafts.length > 0);
-      if (countEl) countEl.textContent = `${visibleDrafts.length} ${visibleDrafts.length === 1 ? 'draft' : 'drafts'}`;
+      if (countEl) countEl.textContent = `${visibleDrafts.length} ${visibleDrafts.length === 1 ? 'quotation' : 'quotations'}`;
       tbody.innerHTML = visibleDrafts.map((d, idx) => `
         <tr class="hover:bg-surface-container/60">
           <td class="border-r border-outline-variant bg-surface-container px-2 py-2 font-mono text-label-sm text-on-surface-variant text-center tabular-nums"><span data-design-text-token="label-sm">${idx + 1}</span></td>
@@ -6288,7 +6288,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       const _directVendorSel = document.getElementById('enq-vendor-select');
       if (!_directVendorSel || !_directVendorSel.value) {
         const _m2 = document.getElementById('quote-saved-msg');
-        if (_m2) { _m2.textContent = 'Please choose a vendor (from Master Lists) before saving the quotation draft.'; _m2.classList.remove('hidden'); }
+        if (_m2) { _m2.textContent = 'Please choose a vendor (from Master Lists) before saving the quotation.'; _m2.classList.remove('hidden'); }
         if (_directVendorSel) _directVendorSel.focus();
         return;
       }
@@ -6315,9 +6315,15 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       renderEnqDrafts();
       const msg = document.getElementById('quote-saved-msg');
       if (msg) {
-        msg.textContent = `Quotation ${quoteNo} saved to Saved Quotation Drafts.`;
+        msg.textContent = `Quotation ${quoteNo} saved to Saved Quotations for ${_prSel.value}.`;
         msg.classList.remove('hidden');
       }
+      // Ready for the next vendor: clear quote number/date/lead/freight and
+      // per-item qty/rate/GST, keep the PR selection and item rows intact.
+      inputs.forEach(inp => { inp.value = ''; });
+      if (sel) sel.value = '';
+      const focusSel = document.getElementById('enq-vendor-select');
+      if (focusSel) focusSel.focus();
     }
 
     function editEnqDraft(draftId) {
@@ -6342,7 +6348,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       if (editInput) editInput.value = d.id;
       const msg = document.getElementById('quote-saved-msg');
       if (msg) {
-        msg.textContent = `Loaded draft ${d.quoteNo} for editing.`;
+        msg.textContent = `Loaded quotation ${d.quoteNo} for editing.`;
         msg.classList.remove('hidden');
       }
     }
