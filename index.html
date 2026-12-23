@@ -5969,6 +5969,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       if (locList) locList.innerHTML = '<p class="text-label-sm text-on-surface-variant">Delivery locations will appear here after vendor selection.</p>';
       const locCount = document.getElementById('po-loc-count');
       if (locCount) locCount.textContent = '0 projects';
+      const ic = document.getElementById('po-items-count');
+      if (ic) ic.textContent = '0 items';
       ['po-advance-payment', 'po-pdc-cheque', 'po-pdc-value'].forEach(id => {
         const el = document.getElementById(id);
         if (el) el.value = '';
@@ -6909,9 +6911,19 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
     function savePoDraft() {
       if (window.__pendingPoNo) {
-        syncPendingPo();
-        const _m0 = document.getElementById('po-issued-msg');
-        if (_m0) { _m0.textContent = 'Pending PO ' + window.__pendingPoNo + ' updated. Enter remaining details and click Issue PO.'; _m0.classList.remove('hidden'); }
+        const _savedNo = syncPendingPo();
+        // Save behavior: details move to the spreadsheet below (Pending PO
+        // row) and the entry form clears/collapses. Reopen by clicking the
+        // PO No. on that row to edit again.
+        if (typeof window.__pendingPoNo === 'string') window.__pendingPoNo = null;
+        if (typeof resetPoEntryForm === 'function') resetPoEntryForm();
+        if (typeof hidePoEntryWorkspace === 'function') hidePoEntryWorkspace();
+        window.__poVendorApproved = false;
+        if (typeof filterIssuedPos === 'function') filterIssuedPos('Pending PO');
+        const _stat = document.getElementById('po-export-status');
+        if (_stat) { _stat.textContent = 'Pending PO ' + (_savedNo || '') + ' saved below. Click its PO No. in the spreadsheet to edit.'; _stat.classList.remove('hidden'); }
+        const _sec = document.getElementById('issued-po-section');
+        if (_sec) _sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
         return;
       }
       if (!window.__poVendorApproved) {
@@ -6943,6 +6955,15 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         poDraftsStore.push({ id: `po-draft-${poDraftSeq++}`, ...snap });
       }
       renderPoDrafts();
+      // Clear the form and collapse it; the saved draft is visible in the
+      // Saved PO Drafts spreadsheet below. Edit reopens it from there.
+      if (typeof resetPoEntryForm === 'function') resetPoEntryForm();
+      if (typeof hidePoEntryWorkspace === 'function') hidePoEntryWorkspace();
+      window.__poVendorApproved = false;
+      const _stat2 = document.getElementById('po-export-status');
+      if (_stat2) { _stat2.textContent = 'PO ' + poNo + ' saved to Saved PO Drafts below. Click Edit there to reopen.'; _stat2.classList.remove('hidden'); }
+      const _sec2 = document.getElementById('po-drafts-section');
+      if (_sec2) _sec2.scrollIntoView({ behavior: 'smooth', block: 'start' });
       const msg = document.getElementById('po-issued-msg');
       if (msg) {
         msg.textContent = `PO ${poNo} saved to Saved PO Drafts.`;
@@ -8162,7 +8183,18 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               }
             } catch (err) {}
           }
-          setWorkspaceLock('po', true);
+          // Pending PO opened from spreadsheet = edit mode. Issued PO = view only.
+          if ((tr.dataset.status || '') === 'Pending PO') {
+            window.__pendingPoNo = tr.querySelectorAll('td')[1] ? tr.querySelectorAll('td')[1].textContent.trim() : '';
+            window.__poVendorApproved = true;
+            const _sel = window.__poSelection || {};
+            window.__poSelection = { vendor: tr.dataset.vendor || (cells[2] ? cells[2].textContent.trim() : _sel.vendor), prNo: tr.dataset.pr || (cells[3] ? cells[3].textContent.trim() : _sel.prNo), draft: null };
+            setWorkspaceLock('po', false);
+            setPoDemoTabsVisible(false);
+            syncPoBillTo(window.__poSelection.prNo);
+          } else {
+            setWorkspaceLock('po', true);
+          }
           window.scrollTo({ top: 0, behavior: 'smooth' });
         });
       }
