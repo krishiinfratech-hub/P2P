@@ -2407,29 +2407,25 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                 <thead>
                   <tr class="border-b border-outline-variant text-on-surface-variant">
                     <th scope="col" class="py-1.5 pr-1 font-label text-label-sm"><span data-design-text-token="label-sm">Item</span></th>
-                    <th scope="col" class="py-1.5 px-1 font-label text-label-sm text-right"><span data-design-text-token="label-sm">PO Qty</span></th>
-                    <th scope="col" class="py-1.5 px-1 font-label text-label-sm text-right"><span data-design-text-token="label-sm">Received</span></th>
-                    <th scope="col" class="py-1.5 pl-1 font-label text-label-sm text-right"><span data-design-text-token="label-sm">QC Status</span></th>
+                    <th scope="col" class="py-1.5 px-1 font-label text-label-sm"><span data-design-text-token="label-sm">Category</span></th>
+                    <th scope="col" class="py-1.5 pl-1 font-label text-label-sm text-right"><span data-design-text-token="label-sm">PO Qty</span></th>
                   </tr>
                 </thead>
                 <tbody id="grn-items-body" class="divide-y divide-outline-variant">
-                  <tr data-cat="Steel" data-unit="MT">
+                  <tr data-cat="Steel" data-unit="MT" data-po="3">
                     <td class="py-1.5 pr-1 text-body-sm text-on-surface"><span data-design-text-token="body-sm">TMT Steel · 8 mm</span></td>
-                    <td class="py-1.5 px-1 text-body-sm text-on-surface-variant text-right tabular-nums"><span data-design-text-token="body-sm">3 MT</span></td>
-                    <td class="py-1.5 px-1 text-right"><input type="number" step="0.5" min="0" max="3" value="3" data-po="3" data-cat="Steel" data-unit="MT" aria-label="Received qty row 1" oninput="updateQcBadge(this)" class="w-16 bg-surface-container-lowest text-on-surface border border-outline-variant rounded px-1.5 py-1 text-label-sm text-right tabular-nums focus:border-primary focus:ring-0"></td>
-                    <td class="py-1.5 pl-1 text-right"><span class="qc-badge text-label-sm text-primary" data-design-text-token="label-sm">Pass</span></td>
+                    <td class="py-1.5 px-1 text-body-sm text-on-surface-variant"><span data-design-text-token="body-sm">Steel</span></td>
+                    <td class="py-1.5 pl-1 text-body-sm text-on-surface-variant text-right tabular-nums"><span data-design-text-token="body-sm">3 MT</span></td>
                   </tr>
-                  <tr data-cat="Steel" data-unit="MT">
+                  <tr data-cat="Steel" data-unit="MT" data-po="6">
                     <td class="py-1.5 pr-1 text-body-sm text-on-surface"><span data-design-text-token="body-sm">TMT Steel · 12 mm</span></td>
-                    <td class="py-1.5 px-1 text-body-sm text-on-surface-variant text-right tabular-nums"><span data-design-text-token="body-sm">6 MT</span></td>
-                    <td class="py-1.5 px-1 text-right"><input type="number" step="0.5" min="0" max="6" value="5.5" data-po="6" data-cat="Steel" data-unit="MT" aria-label="Received qty row 2" oninput="updateQcBadge(this)" class="w-16 bg-surface-container-lowest text-on-surface border border-outline-variant rounded px-1.5 py-1 text-label-sm text-right tabular-nums focus:border-primary focus:ring-0"></td>
-                    <td class="py-1.5 pl-1 text-right"><span class="qc-badge text-label-sm text-error" data-design-text-token="label-sm">-0.5 QC</span></td>
+                    <td class="py-1.5 px-1 text-body-sm text-on-surface-variant"><span data-design-text-token="body-sm">Steel</span></td>
+                    <td class="py-1.5 pl-1 text-body-sm text-on-surface-variant text-right tabular-nums"><span data-design-text-token="body-sm">6 MT</span></td>
                   </tr>
-                  <tr data-cat="Cement" data-unit="Bags">
+                  <tr data-cat="Cement" data-unit="Bags" data-po="300">
                     <td class="py-1.5 pr-1 text-body-sm text-on-surface"><span data-design-text-token="body-sm">OPC Cement · 53G</span></td>
-                    <td class="py-1.5 px-1 text-body-sm text-on-surface-variant text-right tabular-nums"><span data-design-text-token="body-sm">300 Bags</span></td>
-                    <td class="py-1.5 px-1 text-right"><input type="number" step="1" min="0" max="300" value="300" data-po="300" data-cat="Cement" data-unit="Bags" aria-label="Received qty row 3" oninput="updateQcBadge(this)" class="w-16 bg-surface-container-lowest text-on-surface border border-outline-variant rounded px-1.5 py-1 text-label-sm text-right tabular-nums focus:border-primary focus:ring-0"></td>
-                    <td class="py-1.5 pl-1 text-right"><span class="qc-badge text-label-sm text-primary" data-design-text-token="label-sm">Pass</span></td>
+                    <td class="py-1.5 px-1 text-body-sm text-on-surface-variant"><span data-design-text-token="body-sm">Cement</span></td>
+                    <td class="py-1.5 pl-1 text-body-sm text-on-surface-variant text-right tabular-nums"><span data-design-text-token="body-sm">300 Bags</span></td>
                   </tr>
                 </tbody>
               </table>
@@ -2455,13 +2451,13 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                     <tr>
                       <td class="px-2.5 py-1.5 text-body-sm text-on-surface"><span data-design-text-token="body-sm">Total Steel</span></td>
                       <td class="px-2.5 py-1.5 text-body-sm text-on-surface-variant text-right tabular-nums"><span data-design-text-token="body-sm">9 MT</span></td>
-                      <td class="px-2.5 py-1.5 text-right"><input type="number" step="0.5" min="0" value="8.5" data-po="9" data-unit="MT" aria-label="Total Steel received" oninput="updateCategoryQcBadge(this)" class="w-20 bg-surface-container-low text-on-surface border border-outline-variant rounded px-1.5 py-1 text-label-sm text-right tabular-nums focus:border-primary focus:ring-0"></td>
+                      <td class="px-2.5 py-1.5 text-right"><input type="number" step="0.5" min="0" value="8.5" data-po="9" data-unit="MT" data-cat="Steel" aria-label="Total Steel received" oninput="updateCategoryQcBadge(this)" class="w-20 bg-surface-container-low text-on-surface border border-outline-variant rounded px-1.5 py-1 text-label-sm text-right tabular-nums focus:border-primary focus:ring-0"></td>
                       <td class="px-2.5 py-1.5 text-right"><span class="cat-qc-badge text-label-sm text-error" data-design-text-token="label-sm">-0.5 QC</span></td>
                     </tr>
                     <tr>
                       <td class="px-2.5 py-1.5 text-body-sm text-on-surface"><span data-design-text-token="body-sm">Total Cement</span></td>
                       <td class="px-2.5 py-1.5 text-body-sm text-on-surface-variant text-right tabular-nums"><span data-design-text-token="body-sm">300 Bags</span></td>
-                      <td class="px-2.5 py-1.5 text-right"><input type="number" step="1" min="0" value="300" data-po="300" data-unit="Bags" aria-label="Total Cement received" oninput="updateCategoryQcBadge(this)" class="w-20 bg-surface-container-low text-on-surface border border-outline-variant rounded px-1.5 py-1 text-label-sm text-right tabular-nums focus:border-primary focus:ring-0"></td>
+                      <td class="px-2.5 py-1.5 text-right"><input type="number" step="1" min="0" value="300" data-po="300" data-unit="Bags" data-cat="Cement" aria-label="Total Cement received" oninput="updateCategoryQcBadge(this)" class="w-20 bg-surface-container-low text-on-surface border border-outline-variant rounded px-1.5 py-1 text-label-sm text-right tabular-nums focus:border-primary focus:ring-0"></td>
                       <td class="px-2.5 py-1.5 text-right"><span class="cat-qc-badge text-label-sm text-primary" data-design-text-token="label-sm">Pass</span></td>
                     </tr>
                   </tbody>
@@ -4978,8 +4974,16 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       const items = Array.from(document.querySelectorAll('#po-items-body tr')).filter(tr => tr.querySelector('.po-rate-input')).map(tr => {
         const tds = tr.querySelectorAll('td');
         const qtyText = (tds[1]?.textContent || '').trim();
+        const rawName = (tds[0]?.textContent || '').trim().replace(/\s+/g, ' ');
+        const catSpan = tds[0]?.querySelectorAll('span')[1];
+        let catLabel = catSpan ? catSpan.textContent.trim() : '';
+        if (!catLabel || catLabel.toLowerCase() === 'material') {
+          const low = rawName.toLowerCase();
+          catLabel = low.includes('steel') || low.includes('tmt') ? 'Steel' : low.includes('cement') || low.includes('opc') ? 'Cement' : low.includes('pipe') ? 'Pipes' : (catLabel || 'Material');
+        }
         return {
-          name: (tds[0]?.textContent || '').trim().replace(/\s+/g, ' '),
+          name: rawName,
+          cat: catLabel,
           qty: qtyText,
           unit: (qtyText.match(/[A-Za-z]+$/) || [])[0] || 'Nos',
           rate: parseFloat(tr.querySelector('.po-rate-input')?.value || '0') || 0,
@@ -7059,8 +7063,16 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         const items = Array.from(document.querySelectorAll('#po-items-body tr')).filter(tr => tr.querySelector('.po-rate-input')).map(tr => {
           const tds = tr.querySelectorAll('td');
           const qtyText = (tds[1]?.textContent || '').trim();
+          const rawName = (tds[0]?.textContent || '').trim().replace(/\s+/g, ' ');
+          const catSpan = tds[0]?.querySelectorAll('span')[1];
+          let catLabel = catSpan ? catSpan.textContent.trim() : '';
+          if (!catLabel || catLabel.toLowerCase() === 'material') {
+            const low = rawName.toLowerCase();
+            catLabel = low.includes('steel') || low.includes('tmt') ? 'Steel' : low.includes('cement') || low.includes('opc') ? 'Cement' : low.includes('pipe') ? 'Pipes' : (catLabel || 'Material');
+          }
           return {
-            name: (tds[0]?.textContent || '').trim().replace(/\s+/g, ' '),
+            name: rawName,
+            cat: catLabel,
             qty: qtyText,
             unit: (qtyText.match(/[A-Za-z]+$/) || [])[0] || 'Nos',
             rate: parseFloat(tr.querySelector('.po-rate-input')?.value || '0') || 0,
@@ -7122,6 +7134,20 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         tbody.prepend(tr);
       }
       try { window.__pendingPoNo = null; } catch (e) {}
+      // Close the chain: this PR is now PO Issued, so it (and its enquiry)
+      // must disappear from Approval Inbox pending sections.
+      try {
+        Array.from(document.querySelectorAll('#submitted-pr-tbody tr')).forEach(row => {
+          const tds = row.querySelectorAll('td');
+          if (tds[1] && tds[1].textContent.trim() === prRef) {
+            row.dataset.status = 'PO Issued';
+            const stCell = tds[8];
+            if (stCell) stCell.innerHTML = '<span class="inline-block text-label-sm bg-primary-container text-on-primary-container px-2 py-0.5 rounded">PO Issued</span>';
+          }
+        });
+        window.__portalPrStatusByNo = window.__portalPrStatusByNo || {};
+        window.__portalPrStatusByNo[prRef] = 'PO Issued';
+      } catch (e) {}
       poNumberingState.nextNum = (parseInt(poNumberingState.nextNum, 10) || 1) + 1;
       updatePoNumberInput();
       try { window.__portalPoItems = window.__portalPoItems || {}; window.__portalPoItems[poNo] = poItemsData; } catch (e) {}
@@ -7214,17 +7240,24 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       const catTbody = document.getElementById('grn-cat-totals-body');
       if (!catTbody) return;
       const groups = {};
-      document.querySelectorAll('#grn-items-body tr').forEach(tr => {
+      const _prevRec = {};
+      catTbody.querySelectorAll('tr').forEach(tr => {
         const inp = tr.querySelector('input[type="number"]');
         if (!inp) return;
+        const catKey = inp.dataset.cat || (tr.querySelector('td')?.textContent || '').replace(/^Total\s+/i, '').trim();
+        _prevRec[catKey] = inp.value || '';
+      });
+      document.querySelectorAll('#grn-items-body tr').forEach(tr => {
         const label = tr.querySelector('td')?.textContent || '';
-        const cat = inp.dataset.cat || (label.includes('Steel') ? 'Steel' : label.includes('Cement') ? 'Cement' : label.includes('Pipe') ? 'Pipes' : 'Material');
-        const unit = inp.dataset.unit || (tr.querySelector('td:nth-child(2)')?.textContent.split(' ').slice(1).join(' ') || 'Nos');
-        const po = parseFloat(inp.dataset.po) || 0;
-        const rec = parseFloat(inp.value) || 0;
+        const cat = (tr.dataset.cat || '').trim() || (label.includes('Steel') ? 'Steel' : label.includes('Cement') ? 'Cement' : label.includes('Pipe') ? 'Pipes' : 'Material');
+        const unit = (tr.dataset.unit || '').trim() || (tr.querySelector('td:nth-child(3)')?.textContent.split(' ').slice(1).join(' ') || 'Nos');
+        const po = parseFloat(tr.dataset.po) || 0;
         if (!groups[cat]) groups[cat] = { po: 0, rec: 0, unit };
         groups[cat].po += po;
-        groups[cat].rec += rec;
+      });
+      Object.keys(groups).forEach(cat => {
+        const prev = _prevRec[cat];
+        groups[cat].rec = prev !== undefined && prev !== '' ? (parseFloat(prev) || 0) : 0;
       });
       catTbody.innerHTML = Object.entries(groups).map(([cat, g]) => {
         const status = getQcStatus(g.po, g.rec);
@@ -7233,7 +7266,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <tr>
             <td class="px-2.5 py-1.5 text-body-sm text-on-surface"><span data-design-text-token="body-sm">Total ${cat}</span></td>
             <td class="px-2.5 py-1.5 text-body-sm text-on-surface-variant text-right tabular-nums"><span data-design-text-token="body-sm">${g.po} ${g.unit}</span></td>
-            <td class="px-2.5 py-1.5 text-right"><input type="number" step="${step}" min="0" value="${g.rec}" data-po="${g.po}" data-unit="${g.unit}" aria-label="Total ${cat} received" oninput="updateCategoryQcBadge(this)" class="w-20 bg-surface-container-low text-on-surface border border-outline-variant rounded px-1.5 py-1 text-label-sm text-right tabular-nums focus:border-primary focus:ring-0"></td>
+            <td class="px-2.5 py-1.5 text-right"><input type="number" step="${step}" min="0" value="${g.rec || ''}" placeholder="Enter received" data-po="${g.po}" data-unit="${g.unit}" data-cat="${cat}" aria-label="Total ${cat} received" oninput="updateCategoryQcBadge(this)" class="w-20 bg-surface-container-low text-on-surface border border-outline-variant rounded px-1.5 py-1 text-label-sm text-right tabular-nums focus:border-primary focus:ring-0"></td>
             <td class="px-2.5 py-1.5 text-right"><span class="cat-qc-badge ${status.cls.replace('qc-badge ', '')}" data-design-text-token="label-sm">${status.text}</span></td>
           </tr>
         `;
@@ -7273,13 +7306,15 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         if (_tb) {
           _tb.innerHTML = (_poData.items || []).map((it, idx) => {
             const ordered = (_loc.quantities && idx < _loc.quantities.length) ? _loc.quantities[idx] : 0;
-            const status = getQcStatus(ordered, 0);
-            const step = (it.unit === 'MT' || it.unit === 'Mtr') ? '0.5' : '1';
-            return '<tr data-cat="' + escRecHtml(it.cat || 'Material') + '" data-unit="' + escRecHtml(it.unit || 'Nos') + '">' +
+            let _catLabel = String(it.cat || '').trim();
+            if (!_catLabel || _catLabel.toLowerCase() === 'material') {
+              const low = String(it.name || '').toLowerCase();
+              _catLabel = low.includes('steel') || low.includes('tmt') ? 'Steel' : low.includes('cement') || low.includes('opc') ? 'Cement' : low.includes('pipe') ? 'Pipes' : (_catLabel || 'Material');
+            }
+            return '<tr data-cat="' + escRecHtml(_catLabel) + '" data-unit="' + escRecHtml(it.unit || 'Nos') + '" data-po="' + ordered + '">' +
               '<td class="py-1.5 pr-1 text-body-sm text-on-surface"><span data-design-text-token="body-sm">' + escRecHtml(it.name || '') + '</span></td>' +
-              '<td class="py-1.5 px-1 text-body-sm text-on-surface-variant text-right tabular-nums"><span data-design-text-token="body-sm">' + escRecHtml(ordered + ' ' + (it.unit || 'Nos')) + '</span></td>' +
-              '<td class="py-1.5 px-1 text-right"><input type="number" step="' + step + '" min="0" max="' + ordered + '" placeholder="Enter qty" data-po="' + ordered + '" data-cat="' + escRecHtml(it.cat || 'Material') + '" data-unit="' + escRecHtml(it.unit || 'Nos') + '" aria-label="Received qty row ' + (idx + 1) + '" oninput="updateQcBadge(this)" class="w-16 bg-surface-container-lowest text-on-surface border border-outline-variant rounded px-1.5 py-1 text-label-sm text-right tabular-nums focus:border-primary focus:ring-0"></td>' +
-              '<td class="py-1.5 pl-1 text-right"><span class="' + status.cls + '" data-design-text-token="label-sm">' + status.text + '</span></td></tr>';
+              '<td class="py-1.5 px-1 text-body-sm text-on-surface-variant"><span data-design-text-token="body-sm">' + escRecHtml(_catLabel) + '</span></td>' +
+              '<td class="py-1.5 pl-1 text-body-sm text-on-surface-variant text-right tabular-nums"><span data-design-text-token="body-sm">' + escRecHtml(ordered + ' ' + (it.unit || 'Nos')) + '</span></td></tr>';
           }).join('');
         }
         recalcGrnCategoryTotals();
@@ -7304,17 +7339,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       document.getElementById('grn-site-contact').textContent = contactText;
       const tbody = document.getElementById('grn-items-body');
       tbody.innerHTML = d.rows.map((r, i) => {
-        const status = getQcStatus(r[2], r[3]);
         const cat = r[0].includes('Steel') ? 'Steel' : r[0].includes('Cement') ? 'Cement' : r[0].includes('Pipe') ? 'Pipes' : 'Material';
         const unit = r[1].split(' ').slice(1).join(' ') || 'Nos';
-        return `
-          <tr data-cat="${cat}" data-unit="${unit}">
-            <td class="py-1.5 pr-1 text-body-sm text-on-surface"><span data-design-text-token="body-sm">${r[0]}</span></td>
-            <td class="py-1.5 px-1 text-body-sm text-on-surface-variant text-right tabular-nums"><span data-design-text-token="body-sm">${r[1]}</span></td>
-            <td class="py-1.5 px-1 text-right"><input type="number" step="${r[4]}" min="0" max="${r[2]}" value="${r[3]}" data-po="${r[2]}" data-cat="${cat}" data-unit="${unit}" aria-label="Received qty row ${i + 1}" oninput="updateQcBadge(this)" class="w-16 bg-surface-container-lowest text-on-surface border border-outline-variant rounded px-1.5 py-1 text-label-sm text-right tabular-nums focus:border-primary focus:ring-0"></td>
-            <td class="py-1.5 pl-1 text-right"><span class="${status.cls}" data-design-text-token="label-sm">${status.text}</span></td>
-          </tr>
-        `;
+        return '<tr data-cat="' + escRecHtml(cat) + '" data-unit="' + escRecHtml(unit) + '" data-po="' + r[2] + '">' +
+          '<td class="py-1.5 pr-1 text-body-sm text-on-surface"><span data-design-text-token="body-sm">' + escRecHtml(r[0]) + '</span></td>' +
+          '<td class="py-1.5 px-1 text-body-sm text-on-surface-variant"><span data-design-text-token="body-sm">' + escRecHtml(cat) + '</span></td>' +
+          '<td class="py-1.5 pl-1 text-body-sm text-on-surface-variant text-right tabular-nums"><span data-design-text-token="body-sm">' + escRecHtml(r[1]) + '</span></td></tr>';
       }).join('');
       recalcGrnCategoryTotals();
     }
@@ -7546,9 +7576,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         if (_poRow2) {
           let _ord = 0, _rec = 0;
           document.querySelectorAll('#grn-items-body tr').forEach(tr => {
-            const inp = tr.querySelector('input[type="number"]');
-            _ord += parseFloat((inp && inp.dataset.po) || '0') || 0;
-            _rec += parseFloat((inp && inp.value) || '0') || 0;
+            _ord += parseFloat(tr.dataset.po || '0') || 0;
+          });
+          document.querySelectorAll('#grn-cat-totals-body input[type="number"]').forEach(inp => {
+            _rec += parseFloat(inp.value || '0') || 0;
           });
           const _locCount = ((_poRow2.dataset.itemsJson ? (JSON.parse(_poRow2.dataset.itemsJson).locations || []).length : 0) || 1);
           if (_rec > 0) {

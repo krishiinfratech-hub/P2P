@@ -775,11 +775,23 @@
   function renderInbox() {
     var prs = cacheRecords('prs'), pos = cacheRecords('pos'), invs = cacheRecords('invoices'),
         pays = cacheRecords('payments'), enqs = cacheRecords('enquiries');
-    var openPrs = prs.filter(function (r) { return r.status === 'Open'; });
+    var issuedPrNos = {};
+    pos.forEach(function (r) {
+      if (r.status && r.status !== 'Pending PO' && r.prRef) issuedPrNos[String(r.prRef).trim()] = 1;
+    });
+    var prStatusByNo = (typeof window !== 'undefined' && window.__portalPrStatusByNo) || {};
+    var openPrs = prs.filter(function (r) {
+      return r.status === 'Open' && !issuedPrNos[String(r.prNo || '').trim()] && prStatusByNo[String(r.prNo || '').trim()] !== 'PO Issued';
+    });
     var pendingPos = pos.filter(function (r) { return r.status === 'Pending PO'; });
     var qcInv = invs.filter(function (r) { return r.qcStatus && r.qcStatus !== 'Pass'; });
     var overdue = pays.filter(function (r) { return r.status === 'Overdue'; });
-    var enqPending = enqs.filter(function (r) { return !r.status || r.status.indexOf('MD Approval') !== -1 || r.status === 'Pending'; });
+    var enqPending = enqs.filter(function (r) {
+      var ref = String(r.prRef || r.prNo || '').trim();
+      var prPart = ref.split(' · ')[0].trim();
+      if (issuedPrNos[ref] || issuedPrNos[prPart]) return false;
+      return !r.status || r.status.indexOf('MD Approval') !== -1 || r.status === 'Pending';
+    });
 
     var t;
     t = $('inbox-tbl-req') && $('inbox-tbl-req').querySelector('tbody');
@@ -1444,7 +1456,31 @@
     wrap('issuePo', function () {
       return syncCollection('pos', scrPOs())
         .then(function () { return syncCollection('poDrafts', scrPoDrafts()); })
-        .then(function () { setSetting('poNumbering', cloneStore('poNumberingState')); afterSync('PO saved to Google Sheets.'); });
+        .then(function () {
+          // Mark linked PR + enquiry as PO Issued so Approval Inbox drops them.
+          var chain = Promise.resolve();
+          try {
+            var issuedPos = cacheRecords('pos').filter(function (r) { return r.status && r.status !== 'Pending PO'; });
+            var prRefs = {};
+            issuedPos.forEach(function (r) { if (r.prRef) prRefs[String(r.prRef).trim()] = 1; });
+            cacheRecords('prs').forEach(function (r) {
+              if (prRefs[String(r.prNo || '').trim()]) {
+                r.status = 'PO Issued';
+                chain = chain.then(function () { return upsertOne('prs', r).catch(function () {}); });
+              }
+            });
+            cacheRecords('enquiries').forEach(function (r) {
+              var ref = String(r.prRef || '').trim();
+              if (prRefs[ref] || prRefs[ref.split(' · ')[0].trim()]) {
+                r.status = 'PO Issued';
+                chain = chain.then(function () { return upsertOne('enquiries', r).catch(function () {}); });
+              }
+            });
+          } catch (e) {}
+          return chain;
+        })
+        .then(function () { return setSetting('poNumbering', cloneStore('poNumberingState')); })
+        .then(function () { renderInbox(); afterSync('PO saved to Google Sheets.'); });
     });
     wrap('commitPoBulkImport', function () {
       return syncCollection('pos', scrPOs()).then(function () { afterSync('Imported POs saved to Google Sheets.'); });
@@ -1487,15 +1523,31 @@
           document.querySelectorAll('#grn-cat-totals-body .cat-qc-badge').forEach(function (b) {
             if (/^-\s*[\d.]+\s*QC/.test(b.textContent.trim())) qc = 'QC Hold';
           });
-          var grnItems = Array.from(document.querySelectorAll('#grn-items-body tr')).map(function (tr) {
+          var catReceivedByCat = {};
+          Array.from(document.querySelectorAll('#grn-cat-totals-body tr')).forEach(function (tr) {
             var inp = tr.querySelector('input[type="number"]');
-            var qcEl = tr.querySelector('.qc-badge');
+            if (!inp) return;
+            var catName = (inp.dataset.cat || '').trim();
+            if (!catName) {
+              var cell = tr.querySelector('td');
+              catName = cell ? cell.textContent.replace(/^Total\s+/i, '').trim() : '';
+            }
+            catReceivedByCat[catName] = {
+              recvQty: inp.value || '',
+              unit: inp.dataset.unit || '',
+              qc: (tr.querySelector('.cat-qc-badge') || {}).textContent ? tr.querySelector('.cat-qc-badge').textContent.trim() : ''
+            };
+          });
+          var grnItems = Array.from(document.querySelectorAll('#grn-items-body tr')).map(function (tr) {
+            var catName = (tr.dataset.cat || '').trim();
+            var catInfo = catReceivedByCat[catName] || {};
             return {
               item: ((tr.querySelector('td:nth-child(1)') || {}).textContent || '').trim(),
-              poQty: inp ? (inp.dataset.po || '') : '',
-              recvQty: inp ? (inp.value || '') : '',
-              unit: inp ? (inp.dataset.unit || '') : '',
-              qc: qcEl ? qcEl.textContent.trim() : ''
+              category: catName,
+              poQty: tr.dataset.po || '',
+              recvQty: catInfo.recvQty || '',
+              unit: tr.dataset.unit || catInfo.unit || '',
+              qc: catInfo.qc || ''
             };
           });
           var totalText = $('inv-amt') ? $('inv-amt').value : '';
