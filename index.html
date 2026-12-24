@@ -2023,9 +2023,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <label data-component-id="select-native" data-component-type="select" data-component-variant="native" class="flex flex-col gap-gutter-xs">
             <span data-design-text-token="label-md" class="text-label-md text-on-surface">Payment Terms</span>
             <select id="po-gen-payment-terms" class="w-full bg-surface-container-lowest text-on-surface border border-outline-variant rounded px-2 py-1.5 text-body-sm focus:border-primary focus:ring-0">
-              <option selected>Net 30 Days from Delivery</option>
-              <option>50% Advance, 50% on Delivery</option>
-              <option>100% Against Delivery &amp; QC</option>
+              <option value="" selected>Choose Payment Terms</option>
+              <option value="Net 30 Days from Delivery">Net 30 Days from Delivery</option>
+              <option value="50% Advance, 50% on Delivery">50% Advance, 50% on Delivery</option>
+              <option value="100% Against Delivery &amp; QC">100% Against Delivery &amp; QC</option>
             </select>
           </label>
 
@@ -5019,7 +5020,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         advPay: document.getElementById('po-advance-payment')?.value || '',
         pdcNo: document.getElementById('po-pdc-cheque')?.value || '',
         pdcVal: document.getElementById('po-pdc-value')?.value || '',
-        payTerms: document.getElementById('po-gen-payment-terms')?.selectedOptions?.[0]?.textContent?.trim() || document.getElementById('po-gen-payment-terms')?.value || '',
+        payTerms: (() => {
+          const el = document.getElementById('po-gen-payment-terms');
+          if (!el || !el.value) return '';
+          const t = el.selectedOptions?.[0]?.textContent?.trim() || el.value;
+          return t.toLowerCase() === 'choose payment terms' ? '' : t;
+        })(),
         notes: notesEl ? notesEl.value : '',
         freight: (typeof currentFreight === 'number') ? currentFreight : 0,
         quoteNo: quoteNo && quoteNo !== '—' ? quoteNo : ''
@@ -5167,17 +5173,21 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       if (vQuoteEl && pending.quoteNo) vQuoteEl.textContent = 'Quote: ' + pending.quoteNo;
       const dateEl = document.getElementById('po-date-input');
       const delEl = document.getElementById('po-delivery-by-input');
-      if (dateEl) dateEl.value = pending.poDate || row.dataset.date || (tds[4] ? tds[4].textContent.trim() : '');
-      if (delEl) delEl.value = pending.deliveryBy || (tds[5] ? tds[5].textContent.trim() : '');
+      if (dateEl) dateEl.value = pending.poDate || '';
+      if (delEl) delEl.value = pending.deliveryBy || '';
       ['po-advance-payment', 'po-pdc-cheque', 'po-pdc-value'].forEach(id => {
         const el = document.getElementById(id);
         if (!el) return;
         el.value = pending[id.replace('po-', '').replace('-payment', '')] || pending[{ 'po-advance-payment': 'advPay', 'po-pdc-cheque': 'pdcNo', 'po-pdc-value': 'pdcVal' }[id]] || '';
       });
       const termsSel = document.getElementById('po-gen-payment-terms');
-      if (termsSel && pending.payTerms) {
-        const _opt = Array.from(termsSel.options).find(o => o.textContent.trim() === pending.payTerms || o.value === pending.payTerms);
-        if (_opt) termsSel.value = _opt.value;
+      if (termsSel) {
+        if (pending.payTerms) {
+          const _opt = Array.from(termsSel.options).find(o => o.textContent.trim() === pending.payTerms || o.value === pending.payTerms);
+          termsSel.value = _opt ? _opt.value : '';
+        } else {
+          termsSel.value = '';
+        }
       }
       const notesEl = document.getElementById('po-delivery-notes') || Array.from(document.querySelectorAll('#po-entry-workspace textarea')).find(t => (t.closest('label')?.textContent || '').indexOf('Delivery') !== -1) || document.querySelector('#po-entry-workspace textarea');
       if (notesEl) notesEl.value = pending.notes || '';
@@ -5196,7 +5206,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             return '<tr>' +
               '<td class="py-1.5 pr-1 text-body-sm text-on-surface"><span data-design-text-token="body-sm">' + escRecHtml(it.name || '') + '</span></td>' +
               '<td class="py-1.5 px-1 text-body-sm text-on-surface-variant text-right tabular-nums"><span data-design-text-token="body-sm">' + escRecHtml(it.qty + ' ' + (it.unit || 'Nos')) + '</span></td>' +
-              '<td class="py-1.5 px-1 text-right"><input type="number" value="' + (it.rate || 0) + '" min="0" aria-label="Rate row ' + (idx + 1) + '" oninput="recalcFromLocations()" class="po-rate-input w-20 bg-surface-container-lowest text-on-surface border border-outline-variant rounded px-1.5 py-0.5 text-label-sm text-right tabular-nums focus:border-primary focus:ring-0"></td>' +
+              '<td class="py-1.5 px-1 text-right"><input type="number" value="' + (it.rate || '') + '" placeholder="0" min="0" aria-label="Rate row ' + (idx + 1) + '" oninput="recalcFromLocations()" class="po-rate-input w-20 bg-surface-container-lowest text-on-surface border border-outline-variant rounded px-1.5 py-0.5 text-label-sm text-right tabular-nums focus:border-primary focus:ring-0"></td>' +
               '<td class="py-1.5 px-1 text-right"><input type="number" value="' + (it.gst || 0) + '" min="0" max="28" aria-label="GST % row ' + (idx + 1) + '" oninput="recalcPoTotals()" class="po-gst-input w-14 bg-surface-container-lowest text-on-surface border border-outline-variant rounded px-1.5 py-0.5 text-label-sm text-right tabular-nums focus:border-primary focus:ring-0" data-base="' + base + '"></td>' +
               '<td class="py-1.5 pl-1 text-body-sm text-on-surface text-right tabular-nums"><span data-design-text-token="body-sm">' + (typeof fmtInrNum === 'function' ? fmtInrNum(base) : base) + '</span></td></tr>';
           }).join('');
@@ -5207,7 +5217,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             const inputs = (saved.items || []).map((it, idx) => {
               const q = (loc.quantities && idx < loc.quantities.length) ? loc.quantities[idx] : 0;
               return '<label class="flex flex-col gap-0.5"><span class="text-label-sm text-on-surface-variant" data-design-text-token="label-sm">' + escRecHtml((it.name || 'Item') + ' (' + (it.unit || 'Nos') + ')') + '</span>' +
-                '<input type="number" value="' + q + '" min="0" data-item-idx="' + idx + '" oninput="recalcFromLocations()" class="loc-qty-input w-full bg-surface-container-lowest text-on-surface border border-outline-variant rounded px-1.5 py-1 text-label-sm tabular-nums focus:border-primary focus:ring-0"></label>';
+                '<input type="number" value="' + (q || '') + '" min="0" placeholder="0" data-item-idx="' + idx + '" oninput="recalcFromLocations()" class="loc-qty-input w-full bg-surface-container-lowest text-on-surface border border-outline-variant rounded px-1.5 py-1 text-label-sm tabular-nums focus:border-primary focus:ring-0"></label>';
             }).join('');
             return '<div class="bg-surface-container border border-outline-variant rounded p-gutter-sm flex flex-col gap-gutter-sm">' +
               '<div class="flex items-center justify-between gap-2"><span class="text-title-sm text-on-surface" data-design-text-token="title-sm">' + (gi + 1) + '. ' + escRecHtml(cleanPoLocationSite(loc.site || '')) + '</span>' +
@@ -5216,6 +5226,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           }).join('');
         }
         if (typeof recalcFromLocations === 'function') recalcFromLocations();
+        const _cntEl = document.getElementById('po-items-count');
+        if (_cntEl) _cntEl.textContent = saved.items.length + (saved.items.length === 1 ? ' item' : ' items');
+        const _locCntEl = document.getElementById('po-loc-count');
+        if (_locCntEl && saved.locations) _locCntEl.textContent = saved.locations.length + (saved.locations.length === 1 ? ' project' : ' projects');
       }
       const msg = document.getElementById('po-issued-msg');
       if (msg) {
@@ -6943,7 +6957,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       const advPay = document.getElementById('po-advance-payment')?.value || '';
       const pdcNo = document.getElementById('po-pdc-cheque')?.value || '';
       const pdcVal = document.getElementById('po-pdc-value')?.value || '';
-      const payTerms = document.getElementById('po-gen-payment-terms')?.value || '';
+      const payTerms = (() => {
+        const el = document.getElementById('po-gen-payment-terms');
+        if (!el || !el.value) return '';
+        const t = el.selectedOptions?.[0]?.textContent?.trim() || el.value;
+        return t.toLowerCase() === 'choose payment terms' ? '' : t;
+      })();
       const notesEl2 = Array.from(document.querySelectorAll('#po-entry-workspace textarea')).find(t => (t.closest('label')?.textContent || '').indexOf('Delivery') !== -1) || document.querySelector('#po-entry-workspace textarea');
       const notes = notesEl2 ? notesEl2.value : '';
       const itemsJson = JSON.stringify(collectPoEntryItemsData());
@@ -6986,7 +7005,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       if (document.getElementById('po-advance-payment')) document.getElementById('po-advance-payment').value = d.advPay;
       if (document.getElementById('po-pdc-cheque')) document.getElementById('po-pdc-cheque').value = d.pdcNo;
       if (document.getElementById('po-pdc-value')) document.getElementById('po-pdc-value').value = d.pdcVal;
-      if (document.getElementById('po-gen-payment-terms') && d.payTerms) document.getElementById('po-gen-payment-terms').value = d.payTerms;
+      { const _ts = document.getElementById('po-gen-payment-terms'); if (_ts) _ts.value = d.payTerms || ''; }
       const notesEl3 = Array.from(document.querySelectorAll('#po-entry-workspace textarea')).find(t => (t.closest('label')?.textContent || '').indexOf('Delivery') !== -1) || document.querySelector('#po-entry-workspace textarea');
       if (notesEl3 && d.notes) notesEl3.value = d.notes;
       if (d.itemsJson) {
@@ -7000,7 +7019,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                 return '<tr>' +
                   '<td class="py-1.5 pr-1 text-body-sm text-on-surface"><span data-design-text-token="body-sm">' + escRecHtml(it.name || '') + '</span></td>' +
                   '<td class="py-1.5 px-1 text-body-sm text-on-surface-variant text-right tabular-nums"><span data-design-text-token="body-sm">' + escRecHtml(it.qty + ' ' + (it.unit || 'Nos')) + '</span></td>' +
-                  '<td class="py-1.5 px-1 text-right"><input type="number" value="' + (it.rate || 0) + '" min="0" aria-label="Rate row ' + (idx + 1) + '" oninput="recalcFromLocations()" class="po-rate-input w-20 bg-surface-container-lowest text-on-surface border border-outline-variant rounded px-1.5 py-0.5 text-label-sm text-right tabular-nums focus:border-primary focus:ring-0"></td>' +
+                  '<td class="py-1.5 px-1 text-right"><input type="number" value="' + (it.rate || '') + '" placeholder="0" min="0" aria-label="Rate row ' + (idx + 1) + '" oninput="recalcFromLocations()" class="po-rate-input w-20 bg-surface-container-lowest text-on-surface border border-outline-variant rounded px-1.5 py-0.5 text-label-sm text-right tabular-nums focus:border-primary focus:ring-0"></td>' +
                   '<td class="py-1.5 px-1 text-right"><input type="number" value="' + (it.gst || 0) + '" min="0" max="28" aria-label="GST % row ' + (idx + 1) + '" oninput="recalcPoTotals()" class="po-gst-input w-14 bg-surface-container-lowest text-on-surface border border-outline-variant rounded px-1.5 py-0.5 text-label-sm text-right tabular-nums focus:border-primary focus:ring-0" data-base="' + base + '"></td>' +
                   '<td class="py-1.5 pl-1 text-body-sm text-on-surface text-right tabular-nums"><span data-design-text-token="body-sm">' + (typeof fmtInrNum === 'function' ? fmtInrNum(base) : base) + '</span></td></tr>';
               }).join('');
@@ -8170,6 +8189,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           const clickedTd = e.target.closest('td');
           const cells = tr.querySelectorAll('td');
           if (!clickedTd || clickedTd !== cells[1] || cells.length < 5) return;
+          const _clickedPoNo = cells[1].textContent.trim();
+          if (_clickedPoNo && (tr.dataset.status || '') === 'Pending PO' && typeof openPendingPoEntry === 'function') {
+            openPendingPoEntry(_clickedPoNo);
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            return;
+          }
           showPoEntryWorkspace();
           const ws = document.getElementById('po-entry-workspace');
           if (ws) {
@@ -8177,8 +8202,14 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             if (poNum) poNum.value = cells[1].textContent.trim();
             const dateEl = document.getElementById('po-date-input');
             const delEl = document.getElementById('po-delivery-by-input');
-            if (dateEl) dateEl.value = cells[4].textContent.trim();
-            if (delEl) delEl.value = cells[5].textContent.trim();
+            try {
+              const _pend0 = tr.dataset.pendingJson ? JSON.parse(tr.dataset.pendingJson) : {};
+              if (dateEl) dateEl.value = _pend0.poDate || '';
+              if (delEl) delEl.value = _pend0.deliveryBy || '';
+            } catch (e) {
+              if (dateEl) dateEl.value = '';
+              if (delEl) delEl.value = '';
+            }
             const vName = document.getElementById('vendor-name');
             if (vName) vName.textContent = cells[2].textContent.trim();
             try {
@@ -8191,7 +8222,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                     return '<tr>' +
                       '<td class="py-1.5 pr-1 text-body-sm text-on-surface"><span data-design-text-token="body-sm">' + escRecHtml(it.name || '') + '</span></td>' +
                       '<td class="py-1.5 px-1 text-body-sm text-on-surface-variant text-right tabular-nums"><span data-design-text-token="body-sm">' + escRecHtml(it.qty + ' ' + (it.unit || 'Nos')) + '</span></td>' +
-                      '<td class="py-1.5 px-1 text-right"><input type="number" value="' + (it.rate || 0) + '" min="0" aria-label="Rate row ' + (idx + 1) + '" oninput="recalcFromLocations()" class="po-rate-input w-20 bg-surface-container-lowest text-on-surface border border-outline-variant rounded px-1.5 py-0.5 text-label-sm text-right tabular-nums focus:border-primary focus:ring-0"></td>' +
+                      '<td class="py-1.5 px-1 text-right"><input type="number" value="' + (it.rate || '') + '" placeholder="0" min="0" aria-label="Rate row ' + (idx + 1) + '" oninput="recalcFromLocations()" class="po-rate-input w-20 bg-surface-container-lowest text-on-surface border border-outline-variant rounded px-1.5 py-0.5 text-label-sm text-right tabular-nums focus:border-primary focus:ring-0"></td>' +
                       '<td class="py-1.5 px-1 text-right"><input type="number" value="' + (it.gst || 0) + '" min="0" max="28" aria-label="GST % row ' + (idx + 1) + '" oninput="recalcPoTotals()" class="po-gst-input w-14 bg-surface-container-lowest text-on-surface border border-outline-variant rounded px-1.5 py-0.5 text-label-sm text-right tabular-nums focus:border-primary focus:ring-0" data-base="' + _base + '"></td>' +
                       '<td class="py-1.5 pl-1 text-body-sm text-on-surface text-right tabular-nums"><span data-design-text-token="body-sm">' + (typeof fmtInrNum === 'function' ? fmtInrNum(_base) : _base) + '</span></td></tr>';
                   }).join('');
@@ -8202,7 +8233,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                     const _inputs = (_saved.items || []).map((it, idx) => {
                       const _q = (loc.quantities && idx < loc.quantities.length) ? loc.quantities[idx] : 0;
                       return '<label class="flex flex-col gap-0.5"><span class="text-label-sm text-on-surface-variant" data-design-text-token="label-sm">' + escRecHtml((it.name || 'Item') + ' (' + (it.unit || 'Nos') + ')') + '</span>' +
-                        '<input type="number" value="' + _q + '" min="0" data-item-idx="' + idx + '" oninput="recalcFromLocations()" class="loc-qty-input w-full bg-surface-container-lowest text-on-surface border border-outline-variant rounded px-1.5 py-1 text-label-sm tabular-nums focus:border-primary focus:ring-0"></label>';
+                        '<input type="number" value="' + (_q || '') + '" min="0" placeholder="0" data-item-idx="' + idx + '" oninput="recalcFromLocations()" class="loc-qty-input w-full bg-surface-container-lowest text-on-surface border border-outline-variant rounded px-1.5 py-1 text-label-sm tabular-nums focus:border-primary focus:ring-0"></label>';
                     }).join('');
                     return '<div class="bg-surface-container border border-outline-variant rounded p-gutter-sm flex flex-col gap-gutter-sm">' +
                       '<div class="flex items-center justify-between gap-2"><span class="text-title-sm text-on-surface" data-design-text-token="title-sm">' + (gi + 1) + '. ' + escRecHtml(cleanPoLocationSite(loc.site || '')) + '</span>' +
@@ -8213,6 +8244,39 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                 if (typeof recalcFromLocations === 'function') recalcFromLocations();
               }
             } catch (err) {}
+            try {
+              const _pend2 = tr.dataset.pendingJson ? JSON.parse(tr.dataset.pendingJson) : {};
+              if (dateEl && _pend2.poDate) dateEl.value = _pend2.poDate;
+              if (delEl && _pend2.deliveryBy) delEl.value = _pend2.deliveryBy;
+              ['po-advance-payment', 'po-pdc-cheque', 'po-pdc-value'].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.value = _pend2[{ 'po-advance-payment': 'advPay', 'po-pdc-cheque': 'pdcNo', 'po-pdc-value': 'pdcVal' }[id]] || '';
+              });
+              const termsSel2 = document.getElementById('po-gen-payment-terms');
+              if (termsSel2) {
+                if (_pend2.payTerms) {
+                  const _opt2 = Array.from(termsSel2.options).find(o => o.textContent.trim() === _pend2.payTerms || o.value === _pend2.payTerms);
+                  termsSel2.value = _opt2 ? _opt2.value : '';
+                } else {
+                  termsSel2.value = '';
+                }
+              }
+              const notesEl2 = document.getElementById('po-delivery-notes');
+              if (notesEl2) notesEl2.value = _pend2.notes || '';
+              if (typeof _pend2.freight === 'number') {
+                currentFreight = _pend2.freight;
+                const fEl2 = document.getElementById('po-freight');
+                if (fEl2) fEl2.textContent = (typeof fmtInrNum === 'function' ? fmtInrNum(_pend2.freight) : '₹' + _pend2.freight);
+              }
+              const _qEl = document.getElementById('vendor-quote-ref');
+              if (_qEl && _pend2.quoteNo) _qEl.textContent = 'Quote: ' + _pend2.quoteNo;
+              const _ic = document.getElementById('po-items-count');
+              const _nItems = document.querySelectorAll('#po-items-body .po-rate-input').length;
+              if (_ic) _ic.textContent = _nItems + (_nItems === 1 ? ' item' : ' items');
+              const _lc = document.getElementById('po-loc-count');
+              const _nLocs = document.querySelectorAll('#po-locations-list > div').length;
+              if (_lc) _lc.textContent = _nLocs + (_nLocs === 1 ? ' project' : ' projects');
+            } catch (err2) {}
           }
           // Pending PO opened from spreadsheet = edit mode. Issued PO = view only.
           if ((tr.dataset.status || '') === 'Pending PO') {
@@ -10871,6 +10935,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         const tr = document.createElement('tr');
         tr.dataset.status = r.qcStatus;
         tr.dataset.vendor = r.vendor;
+    r.dataset.vendor = r.vendor;
         tr.dataset.po = r.poRef;
         tr.dataset.date = r.recvDate;
         tr.className = 'border-b border-outline-variant hover:bg-surface-container/60 cursor-pointer';
@@ -11053,8 +11118,4 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       });
     }
   </script>
-  <script src="./config.js"></script>
-  <script src="./api.js"></script>
-
-
-</body></html>
+  <scrip
