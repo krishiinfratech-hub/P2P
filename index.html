@@ -5207,7 +5207,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               '<td class="py-1.5 pr-1 text-body-sm text-on-surface"><span data-design-text-token="body-sm">' + escRecHtml(it.name || '') + '</span></td>' +
               '<td class="py-1.5 px-1 text-body-sm text-on-surface-variant text-right tabular-nums"><span data-design-text-token="body-sm">' + escRecHtml(it.qty + ' ' + (it.unit || 'Nos')) + '</span></td>' +
               '<td class="py-1.5 px-1 text-right"><input type="number" value="' + (it.rate || '') + '" placeholder="0" min="0" aria-label="Rate row ' + (idx + 1) + '" oninput="recalcFromLocations()" class="po-rate-input w-20 bg-surface-container-lowest text-on-surface border border-outline-variant rounded px-1.5 py-0.5 text-label-sm text-right tabular-nums focus:border-primary focus:ring-0"></td>' +
-              '<td class="py-1.5 px-1 text-right"><input type="number" value="' + (it.gst || 0) + '" min="0" max="28" aria-label="GST % row ' + (idx + 1) + '" oninput="recalcPoTotals()" class="po-gst-input w-14 bg-surface-container-lowest text-on-surface border border-outline-variant rounded px-1.5 py-0.5 text-label-sm text-right tabular-nums focus:border-primary focus:ring-0" data-base="' + base + '"></td>' +
+              '<td class="py-1.5 px-1 text-right"><input type="number" value="' + (it.gst || '') + '" placeholder="0" min="0" max="28" aria-label="GST % row ' + (idx + 1) + '" oninput="recalcPoTotals()" class="po-gst-input w-14 bg-surface-container-lowest text-on-surface border border-outline-variant rounded px-1.5 py-0.5 text-label-sm text-right tabular-nums focus:border-primary focus:ring-0" data-base="' + base + '"></td>' +
               '<td class="py-1.5 pl-1 text-body-sm text-on-surface text-right tabular-nums"><span data-design-text-token="body-sm">' + (typeof fmtInrNum === 'function' ? fmtInrNum(base) : base) + '</span></td></tr>';
           }).join('');
         }
@@ -7020,7 +7020,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                   '<td class="py-1.5 pr-1 text-body-sm text-on-surface"><span data-design-text-token="body-sm">' + escRecHtml(it.name || '') + '</span></td>' +
                   '<td class="py-1.5 px-1 text-body-sm text-on-surface-variant text-right tabular-nums"><span data-design-text-token="body-sm">' + escRecHtml(it.qty + ' ' + (it.unit || 'Nos')) + '</span></td>' +
                   '<td class="py-1.5 px-1 text-right"><input type="number" value="' + (it.rate || '') + '" placeholder="0" min="0" aria-label="Rate row ' + (idx + 1) + '" oninput="recalcFromLocations()" class="po-rate-input w-20 bg-surface-container-lowest text-on-surface border border-outline-variant rounded px-1.5 py-0.5 text-label-sm text-right tabular-nums focus:border-primary focus:ring-0"></td>' +
-                  '<td class="py-1.5 px-1 text-right"><input type="number" value="' + (it.gst || 0) + '" min="0" max="28" aria-label="GST % row ' + (idx + 1) + '" oninput="recalcPoTotals()" class="po-gst-input w-14 bg-surface-container-lowest text-on-surface border border-outline-variant rounded px-1.5 py-0.5 text-label-sm text-right tabular-nums focus:border-primary focus:ring-0" data-base="' + base + '"></td>' +
+                  '<td class="py-1.5 px-1 text-right"><input type="number" value="' + (it.gst || '') + '" placeholder="0" min="0" max="28" aria-label="GST % row ' + (idx + 1) + '" oninput="recalcPoTotals()" class="po-gst-input w-14 bg-surface-container-lowest text-on-surface border border-outline-variant rounded px-1.5 py-0.5 text-label-sm text-right tabular-nums focus:border-primary focus:ring-0" data-base="' + base + '"></td>' +
                   '<td class="py-1.5 pl-1 text-body-sm text-on-surface text-right tabular-nums"><span data-design-text-token="body-sm">' + (typeof fmtInrNum === 'function' ? fmtInrNum(base) : base) + '</span></td></tr>';
               }).join('');
             }
@@ -7208,7 +7208,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         const qtyText = (tds[1]?.textContent || '').trim();
         const unit = (qtyText.match(/[A-Za-z]+$/) || [])[0] || 'Nos';
         return '<label class="flex flex-col gap-0.5"><span class="text-label-sm text-on-surface-variant" data-design-text-token="label-sm">' + escRecHtml(itemName + ' (' + unit + ')') + '</span>' +
-          '<input type="number" value="0" min="0" data-item-idx="' + i + '" oninput="recalcFromLocations()" class="loc-qty-input w-full bg-surface-container-lowest text-on-surface border border-outline-variant rounded px-1.5 py-1 text-label-sm tabular-nums focus:border-primary focus:ring-0"></label>';
+          '<input type="number" value="" placeholder="0" min="0" data-item-idx="' + i + '" oninput="recalcFromLocations()" class="loc-qty-input w-full bg-surface-container-lowest text-on-surface border border-outline-variant rounded px-1.5 py-1 text-label-sm tabular-nums focus:border-primary focus:ring-0"></label>';
       }).join('') : '<p class="text-label-sm text-on-surface-variant">Add PO items first, then quantities for this location.</p>';
       div.innerHTML =
         '<div class="flex items-center justify-between gap-2">' +
@@ -10935,7 +10935,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         const tr = document.createElement('tr');
         tr.dataset.status = r.qcStatus;
         tr.dataset.vendor = r.vendor;
-    r.dataset.vendor = r.vendor;
         tr.dataset.po = r.poRef;
         tr.dataset.date = r.recvDate;
         tr.className = 'border-b border-outline-variant hover:bg-surface-container/60 cursor-pointer';
@@ -11118,4 +11117,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       });
     }
   </script>
-  <scrip
+  <script src="./config.js"></script>
+  <script src="./api.js"></script>
+
+
+</body></html>
