@@ -4726,9 +4726,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           locList.innerHTML = saved.locations.map((loc, gi) => {
             const inputs = (saved.items || []).map((it, idx) => {
               const q = (loc.quantities && idx < loc.quantities.length) ? loc.quantities[idx] : 0;
+              if (!(q > 0)) return '';
               return '<label class="flex flex-col gap-0.5"><span class="text-label-sm text-on-surface-variant" data-design-text-token="label-sm">' + escRecHtml((it.name || 'Item') + ' (' + (it.unit || 'Nos') + ')') + '</span>' +
-                '<input type="number" value="' + (q || '') + '" min="0" placeholder="0" data-item-idx="' + idx + '" oninput="recalcFromLocations()" class="loc-qty-input w-full bg-surface-container-lowest text-on-surface border border-outline-variant rounded px-1.5 py-1 text-label-sm tabular-nums focus:border-primary focus:ring-0"></label>';
-            }).join('');
+                '<input type="number" value="' + q + '" min="0" data-item-idx="' + idx + '" oninput="recalcFromLocations()" class="loc-qty-input w-full bg-surface-container-lowest text-on-surface border border-outline-variant rounded px-1.5 py-1 text-label-sm tabular-nums focus:border-primary focus:ring-0"></label>';
+            }).filter(Boolean).join('');
             return '<div class="bg-surface-container border border-outline-variant rounded p-gutter-sm flex flex-col gap-gutter-sm">' +
               '<div class="flex items-center justify-between gap-2"><span class="text-title-sm text-on-surface" data-design-text-token="title-sm">' + (gi + 1) + '. ' + escRecHtml(cleanPoLocationSite(loc.site || '')) + '</span>' +
               (loc.contact ? '<span class="text-label-sm text-on-surface-variant tabular-nums">' + escRecHtml(loc.contact) + '</span>' : '') + '</div>' +
@@ -5593,9 +5594,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           const inputs = items.map((it, idx) => {
             const raw = g.items.filter(x => (x.type || x.cat) === (it.type || it.cat) && (x.spec || '') === (it.spec || '') && (x.unit || 'Nos') === (it.unit || 'Nos'));
             const q = raw.reduce((sum, x) => sum + (parseFloat(x.qty) || 0), 0);
+            if (!(q > 0)) return '';
             return '<label class="flex flex-col gap-0.5"><span class="text-label-sm text-on-surface-variant" data-design-text-token="label-sm">' + escRecHtml((it.type || it.cat || 'Item') + ' (' + (it.unit || 'Nos') + ')') + '</span>' +
               '<input type="number" value="' + q + '" min="0" data-item-idx="' + idx + '" oninput="recalcFromLocations()" class="loc-qty-input w-full bg-surface-container-lowest text-on-surface border border-outline-variant rounded px-1.5 py-1 text-label-sm tabular-nums focus:border-primary focus:ring-0"></label>';
-          }).join('');
+          }).filter(Boolean).join('');
           return '<div class="bg-surface-container border border-outline-variant rounded p-gutter-sm flex flex-col gap-gutter-sm">' +
             '<div class="flex items-center justify-between gap-2"><span class="text-title-sm text-on-surface" data-design-text-token="title-sm">' + (gi + 1) + '. ' + escRecHtml(g.site) + '</span>' +
             (g.contact ? '<span class="text-label-sm text-on-surface-variant tabular-nums">' + escRecHtml(g.contact) + '</span>' : '') + '</div>' +
@@ -7754,9 +7756,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                   _locList.innerHTML = _saved.locations.map((loc, gi) => {
                     const _inputs = (_saved.items || []).map((it, idx) => {
                       const _q = (loc.quantities && idx < loc.quantities.length) ? loc.quantities[idx] : 0;
+                      if (!(_q > 0)) return '';
                       return '<label class="flex flex-col gap-0.5"><span class="text-label-sm text-on-surface-variant" data-design-text-token="label-sm">' + escRecHtml((it.name || 'Item') + ' (' + (it.unit || 'Nos') + ')') + '</span>' +
-                        '<input type="number" value="' + (_q || '') + '" min="0" placeholder="0" data-item-idx="' + idx + '" oninput="recalcFromLocations()" class="loc-qty-input w-full bg-surface-container-lowest text-on-surface border border-outline-variant rounded px-1.5 py-1 text-label-sm tabular-nums focus:border-primary focus:ring-0"></label>';
-                    }).join('');
+                        '<input type="number" value="' + _q + '" min="0" data-item-idx="' + idx + '" oninput="recalcFromLocations()" class="loc-qty-input w-full bg-surface-container-lowest text-on-surface border border-outline-variant rounded px-1.5 py-1 text-label-sm tabular-nums focus:border-primary focus:ring-0"></label>';
+                    }).filter(Boolean).join('');
                     return '<div class="bg-surface-container border border-outline-variant rounded p-gutter-sm flex flex-col gap-gutter-sm">' +
                       '<div class="flex items-center justify-between gap-2"><span class="text-title-sm text-on-surface" data-design-text-token="title-sm">' + (gi + 1) + '. ' + escRecHtml(cleanPoLocationSite(loc.site || '')) + '</span>' +
                       (loc.contact ? '<span class="text-label-sm text-on-surface-variant tabular-nums">' + escRecHtml(loc.contact) + '</span>' : '') + '</div>' +
