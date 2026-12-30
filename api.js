@@ -1710,7 +1710,16 @@
     });
     wrap('clearReceiptSignUpload', function () {
       pendingReceiptSignFile = null;
-      return syncReceiptSettings().then(function () { afterSync('Receipt settings saved.'); });
+      return Promise.resolve();
+    });
+    wrap('clearReceiptLogoUpload', function () {
+      pendingReceiptLogoFile = null;
+      return Promise.resolve();
+    });
+    wrap('loadReceiptSection', function () {
+      pendingReceiptLogoFile = null;
+      pendingReceiptSignFile = null;
+      return Promise.resolve();
     });
     wrap('saveMasterPoDefaults', function () {
       return setSetting('poNumbering', cloneStore('poNumberingState'))
