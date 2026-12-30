@@ -5312,7 +5312,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           perVendor.map(() => '<col style="width:' + (_perVendorW * 0.42).toFixed(1) + '%"><col style="width:' + (_perVendorW * 0.58).toFixed(1) + '%">').join('') +
           (_nV > 1 ? '<col style="width:' + _diffW + '%">' : '') + '</colgroup>';
         return '<div class="flex flex-col gap-2' + (ci > 0 ? ' border-t border-slate-200 pt-4' : '') + '">' +
-          '<div class="flex items-baseline justify-between gap-3 px-0.5"><span class="text-[12px] font-bold uppercase tracking-wider text-slate-800">' + escRecHtml('Category ' + (ci + 1) + ': ' + cat) + '</span>' + (_catTotalParts ? '<span class="text-[12px] text-slate-500">Total ' + escRecHtml(_catTotalParts) + '</span>' : '') + '</div>' +
+          '<span class="text-[12px] font-bold uppercase tracking-wider text-slate-800 px-0.5">' + escRecHtml(catTitle) + '</span>' +
           '<div class="overflow-x-auto rounded-lg border border-slate-300 bg-white"><table class="w-full border-collapse text-left bg-white" style="table-layout:fixed;min-width:' + Math.max(640, 260 + _nV * 200) + 'px">' + _colgroupHtml +
           '<thead class="bg-slate-100">' + headRow + subHeadRow + '</thead>' +
           '<tbody>' + itemRowsHtml +
