@@ -2111,16 +2111,16 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <label class="border border-dashed border-primary rounded-lg bg-surface-container p-gutter-md flex flex-col items-center gap-gutter-xs cursor-pointer hover:bg-surface-container-high">
               <span class="material-symbols-outlined text-[24px] text-primary" aria-hidden="true">upload_file</span>
               <span class="text-title-sm text-on-surface" data-design-text-token="title-sm">Choose Single PDF File</span>
-              <span class="text-label-sm text-on-surface-variant" data-design-text-token="label-sm">PDF only · Max 15 MB</span>
+              <span class="text-label-sm text-on-surface-variant" data-design-text-token="label-sm">PDF only · Max 60 MB</span>
               <input id="pdf-upload" type="file" accept="application/pdf" class="sr-only" onchange="handlePdfSelect(this)">
             </label>
 
-            <div id="pdf-file-pill" class="flex items-center justify-between gap-2 bg-surface-container border border-outline-variant rounded px-2.5 py-1.5">
+            <div id="pdf-file-pill" class="hidden items-center justify-between gap-2 bg-surface-container border border-outline-variant rounded px-2.5 py-1.5">
               <div class="flex items-center gap-2 min-w-0">
                 <span class="material-symbols-outlined text-[16px] text-primary shrink-0" aria-hidden="true">picture_as_pdf</span>
-                <span id="pdf-file-name" class="font-mono text-label-sm text-on-surface truncate" data-design-text-token="label-sm">2026.12.14_K-PO-0001_TIT-INV-2026-412_Tirupati-Infra-Traders.pdf · 2.4 MB</span>
+                <span id="pdf-file-name" class="font-mono text-label-sm text-on-surface truncate" data-design-text-token="label-sm">No PDF selected</span>
               </div>
-              <span class="text-label-sm text-primary shrink-0" data-design-text-token="label-sm">Attached</span>
+              <span id="pdf-file-status" class="text-label-sm text-primary shrink-0" data-design-text-token="label-sm">Selected — will upload on Submit</span>
             </div>
           </section>
 
@@ -7004,21 +7004,50 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     function refreshFormattedPdfName() {
       const formattedName = buildFormattedInvPdfName();
       const nameEl = document.getElementById('pdf-file-name');
+      const pillEl = document.getElementById('pdf-file-pill');
+      const statusEl = document.getElementById('pdf-file-status');
       if (selectedInvPdfRawFile) {
         selectedInvPdfRenamedFile = new File([selectedInvPdfRawFile], formattedName, { type: selectedInvPdfRawFile.type || 'application/pdf' });
         const mb = (selectedInvPdfRawFile.size / (1024 * 1024)).toFixed(1);
         if (nameEl) nameEl.textContent = `${formattedName} · ${mb} MB`;
-      } else if (nameEl) {
-        const sizeMatch = nameEl.textContent.match(/·\s*[\d.]+\s*MB$/);
-        nameEl.textContent = sizeMatch ? `${formattedName} ${sizeMatch[0]}` : formattedName;
+        if (pillEl) { pillEl.classList.remove('hidden'); pillEl.classList.add('flex'); }
+        if (statusEl) statusEl.textContent = 'Selected — will upload on Submit';
+      } else {
+        selectedInvPdfRenamedFile = null;
+        if (nameEl) nameEl.textContent = 'No PDF selected';
+        if (pillEl) { pillEl.classList.add('hidden'); pillEl.classList.remove('flex'); }
+        if (statusEl) statusEl.textContent = 'Selected — will upload on Submit';
       }
     }
 
     function handlePdfSelect(inp) {
       if (inp.files && inp.files[0]) {
-        selectedInvPdfRawFile = inp.files[0];
+        const f = inp.files[0];
+        const isPdf = (f.type || '').includes('pdf') || /\.pdf$/i.test(f.name || '');
+        if (!isPdf) {
+          const msg = document.getElementById('grn-submit-msg');
+          if (msg) { msg.textContent = 'Please choose a PDF file only.'; msg.classList.remove('hidden'); }
+          inp.value = '';
+          return;
+        }
+        if (f.size > 60 * 1024 * 1024) {
+          const msg2 = document.getElementById('grn-submit-msg');
+          if (msg2) { msg2.textContent = 'File is over the 60 MB limit. Please split/compress it below 60 MB.'; msg2.classList.remove('hidden'); }
+          inp.value = '';
+          return;
+        }
+        selectedInvPdfRawFile = f;
         refreshFormattedPdfName();
+        const msg3 = document.getElementById('grn-submit-msg');
+        if (msg3) msg3.classList.add('hidden');
       }
+    }
+    function resetInvoicePdfSelection() {
+      selectedInvPdfRawFile = null;
+      selectedInvPdfRenamedFile = null;
+      const inp = document.getElementById('pdf-upload');
+      if (inp) inp.value = '';
+      refreshFormattedPdfName();
     }
 
     const invDraftsStore = [];
@@ -7126,6 +7155,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       if (!_locSel || !_locSel.value) { _warn('Please choose a delivery location.'); return; }
       if (!document.getElementById('inv-no')?.value.trim()) { _warn('Please enter the invoice number.'); return; }
       if (!document.getElementById('inv-date')?.value.trim()) { _warn('Please choose the invoice date.'); return; }
+      if (!selectedInvPdfRawFile && !selectedInvPdfRenamedFile) { _warn('Please attach the combined PDF before submitting the invoice.'); return; }
       const editInput = document.getElementById('inv-editing-draft-id');
       const editingId = editInput?.value || '';
       if (editingId) {
@@ -9636,12 +9666,25 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           `;
         }
 
-        const grnRows = Array.from(document.querySelectorAll('#grn-items-body tr')).map((tr, i) => {
-          const item = tr.querySelector('td:nth-child(1)')?.textContent.trim() || '';
-          const poQty = tr.querySelector('td:nth-child(2)')?.textContent.trim() || '';
-          const recvInp = tr.querySelector('input[type="number"]');
-          const recvQty = recvInp ? `${recvInp.value} ${recvInp.dataset.unit || ''}`.trim() : '';
-          const qc = tr.querySelector('.qc-badge')?.textContent.trim() || 'Pass';
+        const _catRecvMap = {};
+        document.querySelectorAll('#grn-cat-totals-body tr').forEach(ctr => {
+          const cinp = ctr.querySelector('input[type="number"]');
+          if (!cinp) return;
+          const cname = (cinp.dataset.cat || '').trim() || (ctr.querySelector('td')?.textContent || '').replace(/^Total\s+/i, '').trim();
+          const cbadge = ctr.querySelector('.cat-qc-badge')?.textContent.trim() || '';
+          _catRecvMap[cname] = { qty: cinp.value || '', unit: cinp.dataset.unit || '', qc: cbadge };
+        });
+        const grnRows = Array.from(document.querySelectorAll('#grn-items-body tr')).filter(tr => {
+          const _po = parseFloat(tr.dataset.po || '0') || 0;
+          return _po > 0;
+        }).map((tr, i) => {
+          const itemCell = tr.querySelector('td:nth-child(1)');
+          const item = itemCell ? Array.from(itemCell.querySelectorAll('span')).map(s => s.textContent.trim()).filter(Boolean)[0] || itemCell.textContent.trim() : '';
+          const catFromRow = (tr.dataset.cat || '').trim();
+          const poQty = tr.querySelector('td:nth-child(3)')?.textContent.trim() || '';
+          const catInfo = _catRecvMap[catFromRow] || {};
+          const recvQty = catInfo.qty ? `${catInfo.qty} ${catInfo.unit || tr.dataset.unit || ''}`.trim() : '—';
+          const qc = catInfo.qc || '—';
           return `
             <tr>
               <td class="py-1 px-1.5 tabular-nums">${i + 1}</td>
