@@ -5186,7 +5186,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         if (d.quoteNo) metaParts.push('Quote ' + escRecHtml(String(d.quoteNo)));
         const qd = (typeof _fmtDate === 'function') ? _fmtDate(d.quoteDate || '') : String(d.quoteDate || '').trim();
         if (qd) metaParts.push(escRecHtml(qd));
-        return main + (metaParts.length ? '<br><span class="text-label-sm font-normal">' + metaParts.join(' · ') + '</span>' : '');
+        return main + (metaParts.length ? '<br><span class="text-[11px] font-normal text-slate-500">' + metaParts.join(' · ') + '</span>' : '');
       };
       const _catTablesHtml = _catOrder.map((cat, ci) => {
         const rows = _catItems[cat];
@@ -5218,26 +5218,26 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         const _minBasic = perVendor.reduce((m, v) => (v.basic > 0 && (m === Infinity || v.basic < m)) ? v.basic : m, Infinity);
         const _minGst = perVendor.reduce((m, v) => (v.gst > 0 && (m === Infinity || v.gst < m)) ? v.gst : m, Infinity);
         const _minFreight = perVendor.reduce((m, v) => (v.freight > 0 && (m === Infinity || v.freight < m)) ? v.freight : m, Infinity);
-        const itemRowsHtml = rows.map(r => {
+        const itemRowsHtml = rows.map((r, ri) => {
           const name = (r.it.type || r.it.cat || 'Material') + (r.it.spec && r.it.spec !== '—' ? ' · ' + r.it.spec : '');
           const enquired = (r.it.qty || '0') + ' ' + (r.it.unit || 'Nos');
           const _amts = perVendor.map(v => v.cells[r.idx] ? v.cells[r.idx].amt : 0).filter(a => a > 0);
           const _minAmt = _amts.length ? Math.min.apply(null, _amts) : 0;
           const cellsHtml = perVendor.map(v => {
             const c = v.cells[r.idx];
-            if (!c || !(c.rate > 0)) return '<td class="py-1.5 px-2 text-center text-on-surface-variant border border-outline">—</td><td class="py-1.5 px-2 text-center text-on-surface-variant border border-outline">—</td>';
+            if (!c || !(c.rate > 0)) return '<td class="py-2 px-3 text-center text-slate-400 text-[13px] border-b border-slate-200 border-l border-slate-300">—</td><td class="py-2 px-3 text-center text-slate-400 text-[13px] border-b border-slate-200 border-l border-slate-200">—</td>';
             const isMinAmt = _minAmt > 0 && c.amt === _minAmt;
-            return '<td class="py-1.5 px-2 font-mono text-mono-sm text-surface text-right tabular-nums border border-outline">' + _num(Math.round(c.rate)) + '</td>' +
-              '<td class="py-1.5 px-2 font-mono text-mono-sm text-right tabular-nums border border-outline ' + (isMinAmt ? 'font-title text-surface' : 'text-surface') + '">' + _num(Math.round(c.amt)) + '<span class="inline-block w-3.5 text-left">' + (isMinAmt ? '★' : '') + '</span></td>';
+            return '<td class="py-2 px-3 text-[13px] text-slate-700 text-right tabular-nums border-b border-slate-200 border-l border-slate-300">' + _num(Math.round(c.rate)) + '</td>' +
+              '<td class="py-2 px-3 text-[13px] text-right tabular-nums border-b border-slate-200 border-l border-slate-200 ' + (isMinAmt ? 'bg-green-100 font-bold text-slate-900' : 'text-slate-800') + '">' + _num(Math.round(c.amt)) + '</td>';
           }).join('');
           const diffCell = perVendor.length > 1
-            ? '<td class="py-1.5 pl-2 font-mono text-mono-sm text-surface text-right tabular-nums border border-outline">' + (() => {
+            ? '<td class="py-2 px-3 text-[13px] text-slate-600 text-right tabular-nums border-b border-slate-200 border-l border-slate-300">' + (() => {
                 const _c0 = perVendor[0].cells[r.idx];
                 return _c0 && _c0.amt > 0 ? _diff(_c0.amt, _minAmt) : '—';
               })() + '</td>'
             : '';
-          return '<tr><td class="py-1.5 pr-2 text-body-sm text-surface border border-outline">' + escRecHtml(name) + '</td>' +
-            '<td class="py-1.5 px-2 text-body-sm text-surface text-right tabular-nums border border-outline">' + escRecHtml(enquired) + '</td>' +
+          return '<tr' + ((ri % 2) ? ' class="bg-slate-50"' : '') + '><td class="py-2 px-3 text-[13px] font-medium text-slate-800 border-b border-slate-200">' + escRecHtml(name) + '</td>' +
+            '<td class="py-2 px-3 text-[13px] text-slate-600 text-right tabular-nums border-b border-slate-200">' + escRecHtml(enquired) + '</td>' +
             cellsHtml + diffCell + '</tr>';
         }).join('');
         const _gstPctOf = (v) => {
@@ -5254,52 +5254,52 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           const cellsHtml = perVendor.map(v => {
             const val = v[key];
             const isMin = val > 0 && val === minVal;
-            const valCls = strong ? 'text-surface font-title' : 'text-surface';
+            const rowBg = strong ? 'bg-slate-100' : 'bg-slate-50';
+            const amtCls = (strong && isMin) ? 'bg-green-100 font-bold text-slate-900' : (strong ? 'font-bold text-slate-900' : 'text-slate-800');
             let txt;
             if (typeof fmtFn === 'function') txt = fmtFn(v, val);
             else txt = (val > 0 ? _num(Math.round(val)) : '—');
-            txt += '<span class="inline-block w-3.5 text-left">' + ((strong && isMin && val > 0) ? '★' : '') + '</span>';
-            return '<td class="py-1.5 px-2 border border-outline"></td>' +
-              '<td class="py-1.5 px-2 font-mono text-mono-sm ' + valCls + ' text-right tabular-nums border border-outline">' + txt + '</td>';
+            return '<td class="py-2 px-3 border-t border-slate-300 border-b border-slate-200 border-l border-slate-300 ' + rowBg + '"></td>' +
+              '<td class="py-2 px-3 text-[13px] text-right tabular-nums border-t border-slate-300 border-b border-slate-200 border-l border-slate-200 ' + rowBg + ' ' + amtCls + '">' + txt + '</td>';
           }).join('');
           const diffCell = perVendor.length > 1
-            ? '<td class="py-1.5 pl-2 font-mono text-mono-sm ' + (strong ? 'text-on-primary font-title' : 'text-surface') + ' text-right tabular-nums border border-outline">' + _diff(perVendor[0][key], minVal === Infinity ? 0 : minVal) + '</td>'
+            ? '<td class="py-2 px-3 text-[13px] text-right tabular-nums border-t border-slate-300 border-b border-slate-200 border-l border-slate-300 ' + (strong ? 'bg-slate-100 font-bold text-slate-900' : 'bg-slate-50 text-slate-600') + '">' + _diff(perVendor[0][key], minVal === Infinity ? 0 : minVal) + '</td>'
             : '';
-          return '<tr><td colspan="2" class="py-1.5 pr-2 text-label-sm border border-outline ' + (strong ? 'font-title text-surface' : 'text-surface') + '">' + escRecHtml(label) + '</td>' + cellsHtml + diffCell + '</tr>';
+          return '<tr><td colspan="2" class="py-2 px-3 text-[13px] border-t border-slate-300 border-b border-slate-200 ' + (strong ? 'bg-slate-100 font-bold text-slate-900' : 'bg-slate-50 font-medium text-slate-700') + '">' + escRecHtml(label) + '</td>' + cellsHtml + diffCell + '</tr>';
         };
         const deliveryRow = (() => {
           const cellsHtml = perVendor.map(v => {
             const rawTxt = String(v.d.leadTime || '').trim();
             const txt = !rawTxt ? '—' : (/^\d+$/.test(rawTxt) ? rawTxt + ' Days' : rawTxt);
-            return '<td class="py-1.5 px-2 border border-outline"></td>' +
-              '<td class="py-1.5 px-2 text-label-sm text-surface text-right border border-outline">' + escRecHtml(txt) + '<span class="inline-block w-3.5"></span></td>';
+            return '<td class="py-2 px-3 border-b border-slate-200 border-l border-slate-300 bg-slate-50"></td>' +
+              '<td class="py-2 px-3 text-[13px] text-slate-700 text-right border-b border-slate-200 border-l border-slate-200 bg-slate-50">' + escRecHtml(txt) + '</td>';
           }).join('');
           const diffCell = perVendor.length > 1
-            ? '<td class="py-1.5 pl-2 text-label-sm text-surface text-right border border-outline">' + _diffLead(perVendor[0].d.leadTime || '', _minLead === Infinity ? '' : String(_minLead)) + '</td>'
+            ? '<td class="py-2 px-3 text-[13px] text-slate-600 text-right border-b border-slate-200 border-l border-slate-300 bg-slate-50">' + _diffLead(perVendor[0].d.leadTime || '', _minLead === Infinity ? '' : String(_minLead)) + '</td>'
             : '';
-          return '<tr><td colspan="2" class="py-1.5 pr-2 text-label-sm text-surface border border-outline">Delivery</td>' + cellsHtml + diffCell + '</tr>';
+          return '<tr><td colspan="2" class="py-2 px-3 text-[13px] font-medium text-slate-700 border-b border-slate-200 bg-slate-50">Delivery</td>' + cellsHtml + diffCell + '</tr>';
         })();
         const selectionRow = (() => {
           const cellsHtml = perVendor.map((v, vi) => {
             const isMin = v.landed > 0 && v.landed === _minLanded;
             const cls = isMin
-              ? 'inline-block whitespace-nowrap text-[11px] bg-primary-container text-on-primary-container px-1.5 py-0.5 rounded'
-              : 'inline-block whitespace-nowrap text-[11px] border border-outline text-surface px-1.5 py-0.5 rounded';
+              ? 'inline-block whitespace-nowrap text-[11px] font-semibold bg-green-600 text-white px-2.5 py-1 rounded-full'
+              : 'inline-block whitespace-nowrap text-[11px] font-medium border border-slate-300 bg-white text-slate-600 px-2.5 py-1 rounded-full';
             const label = isMin ? '★ Lowest' : 'Option ' + (vi + 1);
-            return '<td class="py-2 px-2 border border-outline"></td>' +
-              '<td class="py-2 px-1.5 text-right border border-outline"><span class="' + cls + '">' + label + '</span></td>';
+            return '<td class="py-2 px-3 border-b border-slate-200 border-l border-slate-300 bg-slate-50"></td>' +
+              '<td class="py-2 px-3 text-center border-b border-slate-200 border-l border-slate-200 bg-slate-50"><span class="' + cls + '">' + label + '</span></td>';
           }).join('');
-          const diffCell = perVendor.length > 1 ? '<td class="py-2 pl-2 text-label-sm text-surface text-right border border-outline">—</td>' : '';
-          return '<tr><td colspan="2" class="py-2 pr-2 text-label-sm text-surface font-title border border-outline">Selection</td>' + cellsHtml + diffCell + '</tr>';
+          const diffCell = perVendor.length > 1 ? '<td class="py-2 px-3 text-[13px] text-slate-400 text-right border-b border-slate-200 border-l border-slate-300 bg-slate-50">—</td>' : '';
+          return '<tr><td colspan="2" class="py-2 px-3 text-[13px] font-medium text-slate-700 border-b border-slate-200 bg-slate-50">Selection</td>' + cellsHtml + diffCell + '</tr>';
         })();
-        const headRow = '<tr class="text-surface">' +
-          '<th scope="col" rowspan="2" class="py-1.5 pr-2 font-label text-label-sm align-middle border border-outline">Items</th>' +
-          '<th scope="col" rowspan="2" class="py-1.5 px-2 font-label text-label-sm text-right align-middle border border-outline">Qty</th>' +
-          perVendor.map(v => '<th scope="col" colspan="2" class="py-1.5 px-2 font-title text-label-md text-surface border border-outline">' + _vendorHead(v.d, v.landed > 0 && v.landed === _minLanded) + '</th>').join('') +
-          (useDrafts.length > 1 ? '<th scope="col" rowspan="2" class="py-1.5 pl-2 font-title text-label-md text-surface text-right border border-outline align-middle">Diff (vs L1)</th>' : '') +
+        const headRow = '<tr class="bg-slate-100 text-slate-800">' +
+          '<th scope="col" rowspan="2" class="py-2.5 px-3 text-[11px] font-semibold uppercase tracking-wider text-slate-600 align-middle border-b border-r border-slate-300">Items</th>' +
+          '<th scope="col" rowspan="2" class="py-2.5 px-3 text-[11px] font-semibold uppercase tracking-wider text-slate-600 text-right align-middle border-b border-slate-300">Qty</th>' +
+          perVendor.map(v => '<th scope="col" colspan="2" class="py-2.5 px-3 text-[13px] font-semibold text-slate-900 border-b border-l border-slate-300 align-middle">' + _vendorHead(v.d, v.landed > 0 && v.landed === _minLanded) + '</th>').join('') +
+          (useDrafts.length > 1 ? '<th scope="col" rowspan="2" class="py-2.5 px-3 text-[11px] font-semibold uppercase tracking-wider text-slate-600 text-right align-middle border-b border-l border-slate-300">Difference<br><span class="text-[10px] font-normal normal-case tracking-normal text-slate-500">(vs L1)</span></th>' : '') +
           '</tr>';
-        const subHeadRow = '<tr class="text-surface">' +
-          useDrafts.map(() => '<th scope="col" class="py-1.5 px-2 font-label text-label-sm text-right border border-outline">Price (₹)</th><th scope="col" class="py-1.5 px-2 font-label text-label-sm text-right border border-outline">Amount (₹)</th>').join('') +
+        const subHeadRow = '<tr class="bg-slate-50 text-slate-600">' +
+          useDrafts.map(() => '<th scope="col" class="py-2 px-3 text-[11px] font-semibold uppercase tracking-wider text-right border-b border-l border-slate-300">Price (₹)</th><th scope="col" class="py-2 px-3 text-[11px] font-semibold uppercase tracking-wider text-right border-b border-l border-slate-200">Amount (₹)</th>').join('') +
           '</tr>';
         const _catByUnit = {};
         rows.forEach(r => { const u = r.it.unit || 'Nos'; _catByUnit[u] = (_catByUnit[u] || 0) + (parseFloat(r.it.qty) || 0); });
@@ -5311,10 +5311,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         const _colgroupHtml = '<colgroup><col style="width:28%"><col style="width:8%">' +
           perVendor.map(() => '<col style="width:' + (_perVendorW * 0.42).toFixed(1) + '%"><col style="width:' + (_perVendorW * 0.58).toFixed(1) + '%">').join('') +
           (_nV > 1 ? '<col style="width:' + _diffW + '%">' : '') + '</colgroup>';
-        return '<div class="flex flex-col gap-gutter-xs' + (ci > 0 ? ' border-t border-surface pt-gutter-md' : '') + '">' +
-          '<span class="text-title-sm text-on-primary font-title">' + escRecHtml(catTitle) + '</span>' +
-          '<div class="overflow-x-auto"><table class="w-full border-collapse text-left border border-outline" style="table-layout:fixed;min-width:' + Math.max(640, 260 + _nV * 200) + 'px">' + _colgroupHtml +
-          '<thead>' + headRow + subHeadRow + '</thead>' +
+        return '<div class="flex flex-col gap-2' + (ci > 0 ? ' border-t border-slate-200 pt-4' : '') + '">' +
+          '<div class="flex items-baseline justify-between gap-3 px-0.5"><span class="text-[12px] font-bold uppercase tracking-wider text-slate-800">' + escRecHtml('Category ' + (ci + 1) + ': ' + cat) + '</span>' + (_catTotalParts ? '<span class="text-[12px] text-slate-500">Total ' + escRecHtml(_catTotalParts) + '</span>' : '') + '</div>' +
+          '<div class="overflow-x-auto rounded-lg border border-slate-300 bg-white"><table class="w-full border-collapse text-left bg-white" style="table-layout:fixed;min-width:' + Math.max(640, 260 + _nV * 200) + 'px">' + _colgroupHtml +
+          '<thead class="bg-slate-100">' + headRow + subHeadRow + '</thead>' +
           '<tbody>' + itemRowsHtml +
           summaryRow('Basic Total', 'basic', _minBasic, false) +
           summaryRow(_gstLabel, 'gst', _minGst, false, (v, val) => {
@@ -5323,7 +5323,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             const p = _gstPctOf(v);
             return (p !== null && val > 0) ? (baseTxt + ' (@' + p + '%)') : baseTxt;
           }) +
-          summaryRow('Freight', 'freight', _minFreight, false, (v, val) => val > 0 ? _num(Math.round(val)) : 'Not quoted') +
+          summaryRow('Freight', 'freight', _minFreight, false, (v, val) => val > 0 ? _num(Math.round(val)) : '<span class="italic text-slate-500">Not quoted</span>') +
           summaryRow('Landed Cost', 'landed', _minLanded, true) +
           deliveryRow + selectionRow +
           '</tbody></table></div></div>';
@@ -5352,7 +5352,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         '<span class="text-label-sm" style="color:#4a4453">Ref: ' + escRecHtml(prNo || '—') + '</span></div></div>' +
         (drafts.length && items.length
           ? '<div class="flex flex-col gap-gutter-md">' + _catTablesHtml + '</div>' +
-            '<div class="text-label-sm text-on-surface-variant pt-gutter-sm">Prepared by: Site Procurement</div>'
+            '<div class="text-[12px] text-slate-500 border-t border-slate-200 pt-3">Prepared by: Site Procurement</div>'
           : '<p class="text-label-sm text-on-surface-variant text-center py-4">No quotations to compare yet.</p>');
     }
     function _repProjectForPr(prNo) {
