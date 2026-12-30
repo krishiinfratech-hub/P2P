@@ -4394,7 +4394,32 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       }
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
+    function populateInvoiceVendorGstin(poNo) {
+      const gstinEl = document.getElementById('inv-gstin');
+      if (!gstinEl) return;
+      gstinEl.value = '';
+      if (!poNo) return;
+      const row = Array.from(document.querySelectorAll('#issued-po-tbody tr')).find(function (tr) {
+        var tds = tr.querySelectorAll('td');
+        return tds[1] && tds[1].textContent.trim() === poNo;
+      });
+      if (!row) return;
+      const tds = row.querySelectorAll('td');
+      const vendorName = String(row.dataset.vendor || (tds[2] ? tds[2].textContent.trim() : '')).trim();
+      if (!vendorName) return;
+      const vCard = Array.from(document.querySelectorAll('#vendors-saved-list .vendor-item')).find(el => {
+        const n = String(el.dataset.name || '').trim();
+        if (n) return n === vendorName;
+        const title = el.querySelector('.vendor-title')?.textContent?.split('·')[0]?.trim() || '';
+        return title === vendorName;
+      });
+      if (vCard) {
+        const g = String(vCard.dataset.gstin || '').trim();
+        gstinEl.value = (g && g !== '—') ? g : '';
+      }
+    }
     function onGrnPoChange(poNo) {
+      populateInvoiceVendorGstin(poNo);
       var lbl = document.getElementById('grn-vendor-label');
       var row = Array.from(document.querySelectorAll('#issued-po-tbody tr')).find(function (tr) {
         var tds = tr.querySelectorAll('td');
@@ -4406,6 +4431,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       if (tb) tb.innerHTML = '';
       const sc = document.getElementById('grn-site-contact');
       if (sc) sc.textContent = '';
+      const _t = document.getElementById('inv-taxable');
+      const _g = document.getElementById('inv-gst-amt');
+      const _a = document.getElementById('inv-amt');
+      if (_t) _t.value = '';
+      if (_g) _g.value = '';
+      if (_a) _a.value = '';
     }
     function refreshEnquiryPrDropdown() {
       var sel = document.getElementById('enq-pr-select');
@@ -6893,6 +6924,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               '<td class="py-1.5 pl-1 text-body-sm text-on-surface-variant text-right tabular-nums"><span data-design-text-token="body-sm">' + escRecHtml(ordered + ' ' + (it.unit || 'Nos')) + '</span></td></tr>';
           }).filter(Boolean).join('') || '<tr><td colspan="3" class="py-1.5 text-center text-label-sm text-on-surface-variant">No ordered items for this location in the selected PO.</td></tr>';
         }
+        if (typeof populateInvoiceAmountsFromPoLocation === 'function') populateInvoiceAmountsFromPoLocation();
         recalcGrnCategoryTotals();
         return;
       }
@@ -7175,9 +7207,50 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     }
 
     function recalcInvoiceTotal() {
-      const tax = parseFloat(document.getElementById('inv-taxable').value) || 0;
-      const gst = parseFloat(document.getElementById('inv-gst-amt').value) || 0;
-      document.getElementById('inv-amt').value = formatInr(tax + gst);
+      const taxEl = document.getElementById('inv-taxable');
+      const gstEl = document.getElementById('inv-gst-amt');
+      const amtEl = document.getElementById('inv-amt');
+      if (!taxEl || !gstEl || !amtEl) return;
+      const tax = parseFloat(taxEl.value) || 0;
+      const gst = parseFloat(gstEl.value) || 0;
+      amtEl.value = formatInr(tax + gst);
+    }
+    function populateInvoiceAmountsFromPoLocation() {
+      const poNo = document.getElementById('grn-po')?.value || '';
+      const locSel = document.getElementById('grn-loc');
+      const taxEl = document.getElementById('inv-taxable');
+      const gstEl = document.getElementById('inv-gst-amt');
+      if (!poNo || !taxEl || !gstEl) return;
+      const data = (typeof getPoItemsData === 'function') ? getPoItemsData(poNo) : null;
+      if (!data || !data.items || !data.items.length) return;
+      const locIdx = locSel ? locSel.selectedIndex - 1 : -1;
+      let taxable = 0;
+      let gstAmt = 0;
+      if (data.locations && locIdx >= 0 && data.locations[locIdx]) {
+        const loc = data.locations[locIdx];
+        data.items.forEach((it, idx) => {
+          const qty = (loc.quantities && idx < loc.quantities.length) ? (parseFloat(loc.quantities[idx]) || 0) : 0;
+          if (!(qty > 0)) return;
+          const rate = parseFloat(it.rate) || 0;
+          const gstPct = parseFloat(it.gst) || 0;
+          const amt = qty * rate;
+          taxable += amt;
+          gstAmt += amt * (gstPct / 100);
+        });
+      } else {
+        data.items.forEach(it => {
+          const qty = parseFloat(String(it.qty || '').replace(/[^0-9.\-]/g, '')) || 0;
+          if (!(qty > 0)) return;
+          const rate = parseFloat(it.rate) || 0;
+          const gstPct = parseFloat(it.gst) || 0;
+          const amt = qty * rate;
+          taxable += amt;
+          gstAmt += amt * (gstPct / 100);
+        });
+      }
+      taxEl.value = taxable ? String(Math.round(taxable * 100) / 100) : '';
+      gstEl.value = gstAmt ? String(Math.round(gstAmt * 100) / 100) : '';
+      recalcInvoiceTotal();
     }
 
     // =========================================================================
