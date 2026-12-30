@@ -428,7 +428,8 @@
         pdfName: pdfName,
         pdfFileId: prev.pdfFileId || pdfIdByName[pdfName] || '',
         eway: prev.eway || '', taxable: prev.taxable || '', gstAmt: prev.gstAmt || '',
-        status: tr.dataset.status || ''
+        status: tr.dataset.status || '',
+        itemsJson: tr.dataset.itemsJson || prev.itemsJson || ''
       };
     }).filter(function (r) { return r.invNo; });
   }
@@ -1061,32 +1062,14 @@
       .some(function (k) { return (data[k] || []).length > 0; });
   }
   function seedFromCurrentDom() {
-    // First admin sign-in against an empty database: upload the demo rows
-    // already on screen so you start from your existing design data.
-    // (Delete demo rows anytime in the portal / Sheets.)
-    return syncCollection('projects', scrProjects())
-      .then(function () { return syncCollection('locations', scrLocations()); })
-      .then(function () { return syncCollection('materials', scrMaterials()); })
-      .then(function () { return syncCollection('vendors', scrVendors()); })
-      .then(function () { return syncCollection('prs', scrPRs()); })
-      .then(function () { return syncCollection('pos', scrPOs()); })
-      .then(function () { return syncCollection('invoices', scrInvoices()); })
-      .then(function () { return syncCollection('payments', scrPayments()); })
-      .then(function () { return syncCollection('pdcs', scrPDCs()); })
-      .then(function () {
-        // IMPORTANT: the setup admin (created by setupPortal) exists in Sheets
-        // but NOT in the demo table on screen. Merge existing server users in,
-        // otherwise the diff would wrongly DELETE the admin account.
-        var domUsers = scrUsers();
-        var known = {};
-        domUsers.forEach(function (u) { known[String(u.username).toLowerCase()] = 1; });
-        cacheRecords('users').forEach(function (u) {
-          if (u.username && !known[String(u.username).toLowerCase()]) {
-            domUsers.push(Object.assign({}, u, { password: '' }));
-          }
-        });
-        return syncCollection('users', domUsers);
-      })
+    // Empty database: do NOT copy any on-screen/demo rows into Sheets.
+    // Only persist the signed-in admin account (already on the server) and
+    // the default settings stores, so the portal starts clean with zero
+    // records. Masters/transactions are entered by the user after login.
+    var serverUsers = cacheRecords('users').map(function (u) {
+      return Object.assign({}, u, { password: '' });
+    });
+    return syncCollection('users', serverUsers)
       .then(function () { return Promise.all([
         setSetting('permissions', cloneStore('rolePermissionsStore')),
         setSetting('roleLabels', cloneStore('roleKeyLabels')),
@@ -1094,9 +1077,9 @@
         setSetting('poNumbering', cloneStore('poNumberingState')),
         setSetting('prNumbering', cloneStore('prProjectSiteNumberingStore')),
         setSetting('qcTolerance', safeGet('qcTolerancePct')),
-        setSetting('seeded', { at: new Date().toISOString(), by: session.user.username, source: 'initial-dom-seed' })
+        setSetting('seeded', { at: new Date().toISOString(), by: session.user.username, source: 'empty-start' })
       ]); })
-      .then(function () { toast('Demo data copied to Google Sheets. Change demo passwords in Admin → Users.'); });
+      .then(function () { toast('Connected to Google Sheets — portal starts empty. Enter Masters first.'); });
   }
   function safeGet(name) { try { return eval(name); } catch (e) { return undefined; } }
   function cloneStore(name) {

@@ -109,7 +109,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         </div>
         <div class="flex flex-col gap-0.5 min-w-0">
           <span id="sidebar-company-name" class="font-headline text-title-md text-on-surface truncate" data-design-text-token="title-md">KRISHI INFRATECH</span>
-          <span id="sidebar-company-subtitle" class="text-label-sm text-primary truncate" data-design-text-token="label-sm">Procurement Portal · K/PR/0001</span>
+          <span id="sidebar-company-subtitle" class="text-label-sm text-primary truncate" data-design-text-token="label-sm">Procurement Portal</span>
         </div>
       </div>
 
@@ -213,7 +213,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           </div>
           <div class="flex flex-col min-w-0">
             <span id="mobile-company-name" class="font-headline text-title-sm text-on-surface truncate leading-tight" data-design-text-token="title-sm">KRISHI INFRATECH</span>
-            <span id="mobile-company-subtitle" class="text-label-sm text-primary truncate leading-tight" data-design-text-token="label-sm">Procurement Portal · K/PR/0001</span>
+            <span id="mobile-company-subtitle" class="text-label-sm text-primary truncate leading-tight" data-design-text-token="label-sm">Procurement Portal</span>
           </div>
         </div>
         <button type="button" onclick="handleSidebarAuthAction()" class="shrink-0 inline-flex items-center gap-1 bg-secondary-container text-on-secondary-container border border-outline-variant px-2 py-1 rounded font-title text-label-sm" title="Logout">
@@ -293,31 +293,31 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <section class="grid grid-cols-2 lg:grid-cols-5 gap-gutter-sm">
           <button type="button" onclick="openSubmittedPrList(&#39;Open&#39;)" class="text-left bg-surface-container-low border border-outline-variant hover:border-primary rounded-lg p-gutter-md flex flex-col gap-1 transition-colors">
             <span class="text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Open PR Count</span>
-            <span id="dash-open-pr-count" class="font-headline text-headline-sm text-on-surface tabular-nums" data-design-text-token="headline-sm">2</span>
+            <span id="dash-open-pr-count" class="font-headline text-headline-sm text-on-surface tabular-nums" data-design-text-token="headline-sm">0</span>
             <span class="text-label-sm text-primary" data-design-text-token="label-sm">View Open PRs →</span>
           </button>
 
           <button type="button" onclick="openIssuedPoList(&#39;all&#39;)" class="text-left bg-surface-container-low border border-outline-variant hover:border-primary rounded-lg p-gutter-md flex flex-col gap-1 transition-colors">
             <span class="text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Total PO Issued</span>
-            <span id="dash-total-po-count" class="font-headline text-headline-sm text-on-surface tabular-nums" data-design-text-token="headline-sm">6</span>
+            <span id="dash-total-po-count" class="font-headline text-headline-sm text-on-surface tabular-nums" data-design-text-token="headline-sm">0</span>
             <span class="text-label-sm text-primary" data-design-text-token="label-sm">View Issued POs →</span>
           </button>
 
           <button type="button" onclick="openIssuedPoList(&#39;all&#39;)" class="text-left bg-surface-container-low border border-outline-variant hover:border-primary rounded-lg p-gutter-md flex flex-col gap-1 transition-colors">
             <span class="text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Total PO Value</span>
-            <span id="dash-total-po-value" class="font-headline text-title-md text-primary tabular-nums" data-design-text-token="title-md">₹34,82,400</span>
+            <span id="dash-total-po-value" class="font-headline text-title-md text-primary tabular-nums" data-design-text-token="title-md">₹0</span>
             <span class="text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Incl. GST</span>
           </button>
 
           <button type="button" onclick="openIssuedPoList(&#39;Pending Delivery&#39;)" class="text-left bg-surface-container-low border border-outline-variant hover:border-primary rounded-lg p-gutter-md flex flex-col gap-1 transition-colors">
             <span class="text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Pending Delivery POs</span>
-            <span id="dash-pending-po-count" class="font-headline text-headline-sm text-on-surface tabular-nums" data-design-text-token="headline-sm">2</span>
+            <span id="dash-pending-po-count" class="font-headline text-headline-sm text-on-surface tabular-nums" data-design-text-token="headline-sm">0</span>
             <span class="text-label-sm text-primary" data-design-text-token="label-sm">View Pending POs →</span>
           </button>
 
           <button type="button" onclick="openReceivedInvList()" class="col-span-2 lg:col-span-1 text-left bg-surface-container-low border border-outline-variant hover:border-primary rounded-lg p-gutter-md flex flex-col gap-1 transition-colors">
             <span class="text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Invoices Received</span>
-            <span id="dash-inv-received-count" class="font-headline text-headline-sm text-on-surface tabular-nums" data-design-text-token="headline-sm">5</span>
+            <span id="dash-inv-received-count" class="font-headline text-headline-sm text-on-surface tabular-nums" data-design-text-token="headline-sm">0</span>
             <span class="text-label-sm text-primary" data-design-text-token="label-sm">View Invoices →</span>
           </button>
         </section>
@@ -913,8 +913,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <span class="text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Project</span>
               <select id="pr-project-filter" aria-label="Filter submitted requirements by project" onchange="filterSubmittedPrs()" class="w-full bg-surface-container-lowest text-on-surface border border-outline-variant rounded px-2.5 py-1.5 text-body-sm focus:border-primary focus:ring-0">
                 <option value="all" selected>All projects</option>
-                <option value="LC-36">LC-36 (Yerpedu)</option>
-                <option value="LC-37">LC-37 (Tirupati)</option>
               </select>
             </label>
 
@@ -1091,7 +1089,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           </div>
           <input id="enq-editing-draft-id" type="hidden" value>
           <p id="quote-saved-msg" class="hidden text-label-sm text-primary" data-design-text-token="label-sm">
-            Quotation SSSA/Q/2026-84 saved against ENQ/0001.
+            Quotation saved.
           </p>
 
           <!-- Enquiry Saved Drafts Spreadsheet -->
@@ -1187,16 +1185,16 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           </div>
           <div id="award-summary-list" class="flex flex-col gap-gutter-xs text-body-sm">
             <div class="flex items-center justify-between">
-              <span class="text-on-surface-variant" data-design-text-token="body-sm">Sri Sai Steel &amp; Alloys (3 items)</span>
+              <span class="text-on-surface-variant" data-design-text-token="body-sm">—</span>
               <span class="font-mono text-mono-sm text-on-surface tabular-nums" data-design-text-token="mono-sm">₹20,44,940</span>
             </div>
             <div class="flex items-center justify-between">
-              <span class="text-on-surface-variant" data-design-text-token="body-sm">Tirupati Infra Traders (1 item)</span>
+              <span class="text-on-surface-variant" data-design-text-token="body-sm">—</span>
               <span class="font-mono text-mono-sm text-on-surface tabular-nums" data-design-text-token="mono-sm">₹2,12,400</span>
             </div>
             <div class="flex items-center justify-between border-t border-outline-variant pt-gutter-xs">
               <span class="text-title-sm text-on-surface" data-design-text-token="title-sm">Combined Total (incl. GST)</span>
-              <span class="font-mono text-mono-sm text-primary tabular-nums" data-design-text-token="mono-sm">₹22,57,340</span>
+              <span class="font-mono text-mono-sm text-primary tabular-nums" data-design-text-token="mono-sm">₹0</span>
             </div>
           </div>
 
@@ -1222,7 +1220,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <div class="flex flex-wrap items-center justify-between gap-2 border-b border-outline-variant pb-gutter-sm">
               <div class="flex items-center gap-gutter-sm">
                 <span class="font-mono text-mono-sm text-primary bg-surface-container border border-outline-variant rounded px-2 py-0.5" data-design-text-token="mono-sm">MD PREVIEW ONLY</span>
-                <span class="font-headline text-title-sm text-on-surface" data-design-text-token="title-sm">Comparison Sheet · ENQ/0001</span>
+                <span class="font-headline text-title-sm text-on-surface" data-design-text-token="title-sm">Comparison Sheet</span>
               </div>
               <div class="flex items-center gap-gutter-xs">
                 <button type="button" onclick="downloadReceiptPdf(this); document.getElementById(&#39;md-download-msg&#39;).classList.remove(&#39;hidden&#39;);" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-1.5 bg-primary-container text-on-primary-container px-3 py-1.5 rounded font-title text-title-sm hover:opacity-90">
@@ -1237,7 +1235,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             </div>
 
             <p id="md-download-msg" class="hidden text-label-sm text-primary text-right" data-design-text-token="label-sm">
-              Comparison sheet ENQ/0001 PDF is ready to share with MD.
+              Comparison sheet PDF is ready to share with MD.
             </p>
 
         <!-- Printable / Downloadable Paper Comparison Sheet -->
@@ -1247,375 +1245,16 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <div class="flex flex-col gap-0.5">
               <span class="font-headline text-title-md text-surface" data-design-text-token="title-md">KRISHI INFRATECH</span>
               <span class="text-label-md text-on-primary font-title" data-design-text-token="label-md">QUOTATION COMPARISON SHEET — FOR MD REVIEW &amp; APPROVAL</span>
-              <span class="text-label-sm text-surface" data-design-text-token="label-sm">Projects: LC-36 (Yerpedu) &amp; LC-37 (Tirupati) · Categories: Steel (30 MT), Cement (500 Bags)</span>
+              <span class="text-label-sm text-surface" data-design-text-token="label-sm">Projects: — · Categories: —</span>
             </div>
             <div class="text-right flex flex-col gap-0.5 shrink-0">
-              <span class="font-mono text-mono-sm text-surface" data-design-text-token="mono-sm">ENQ/0001</span>
-              <span class="text-label-sm text-surface tabular-nums" data-design-text-token="label-sm">Date: 12-12-2026</span>
-              <span class="text-label-sm text-on-primary" data-design-text-token="label-sm">Ref: K/PR/0001</span>
+              <span class="font-mono text-mono-sm text-surface" data-design-text-token="mono-sm">—</span>
+              <span class="text-label-sm text-surface tabular-nums" data-design-text-token="label-sm">Date: —</span>
+              <span class="text-label-sm text-on-primary" data-design-text-token="label-sm">Ref: —</span>
             </div>
           </div>
 
-          <!-- DESKTOP 7-COLUMN TABLES -->
-          <div class="hidden md:flex flex-col gap-gutter-md">
-            <!-- Category 1: Steel (Desktop 7-Column) -->
-            <div class="flex flex-col gap-gutter-xs">
-              <span class="text-title-sm text-on-primary font-title" data-design-text-token="title-sm">Category 1: Steel (TMT 8 / 12 / 16 mm · 30 MT)</span>
-              <table class="w-full border-collapse text-left">
-                <thead>
-                  <tr class="border-b border-outline text-surface">
-                    <th scope="col" colspan="2" class="py-1.5 pr-2 font-label text-label-sm w-[24%]"></th>
-                    <th scope="col" colspan="2" class="py-1.5 px-2 font-title text-label-md text-on-primary border-l border-outline w-[30%]">
-                      <span data-design-text-token="label-md">Sri Sai Steel &amp; Alloys (SSS/Q/08)</span>
-                    </th>
-                    <th scope="col" colspan="2" class="py-1.5 px-2 font-title text-label-md text-surface border-l border-outline w-[30%]">
-                      <span data-design-text-token="label-md">Tirupati Infra Traders (TIT/Q/19)</span>
-                    </th>
-                    <th scope="col" class="py-1.5 pl-2 font-title text-label-md text-surface text-right border-l border-outline w-[16%]">
-                      <span data-design-text-token="label-md">Diff (vs L1)</span>
-                    </th>
-                  </tr>
-                  <tr class="border-b border-surface text-surface">
-                    <th scope="col" class="py-1.5 pr-2 font-label text-label-sm"><span data-design-text-token="label-sm">Items</span></th>
-                    <th scope="col" class="py-1.5 px-2 font-label text-label-sm text-right"><span data-design-text-token="label-sm">Qty</span></th>
-                    <th scope="col" class="py-1.5 px-2 font-label text-label-sm text-right border-l border-outline"><span data-design-text-token="label-sm">Price (₹)</span></th>
-                    <th scope="col" class="py-1.5 px-2 font-label text-label-sm text-right"><span data-design-text-token="label-sm">Amount (₹)</span></th>
-                    <th scope="col" class="py-1.5 px-2 font-label text-label-sm text-right border-l border-outline"><span data-design-text-token="label-sm">Price (₹)</span></th>
-                    <th scope="col" class="py-1.5 px-2 font-label text-label-sm text-right"><span data-design-text-token="label-sm">Amount (₹)</span></th>
-                    <th scope="col" class="py-1.5 pl-2 font-label text-label-sm text-right border-l border-outline"><span data-design-text-token="label-sm">Difference</span></th>
-                  </tr>
-                </thead>
-                <tbody class="divide-y divide-outline">
-                  <tr>
-                    <td class="py-1.5 pr-2 text-body-sm text-surface"><span data-design-text-token="body-sm">TMT Steel · 8 mm</span></td>
-                    <td class="py-1.5 px-2 text-body-sm text-surface text-right tabular-nums"><span data-design-text-token="body-sm">5 MT</span></td>
-                    <td class="py-1.5 px-2 font-mono text-mono-sm text-surface text-right tabular-nums border-l border-outline"><span data-design-text-token="mono-sm">58,500</span></td>
-                    <td class="py-1.5 px-2 font-mono text-mono-sm text-surface text-right tabular-nums"><span data-design-text-token="mono-sm">2,92,500</span></td>
-                    <td class="py-1.5 px-2 font-mono text-mono-sm text-surface text-right tabular-nums border-l border-outline"><span data-design-text-token="mono-sm">60,200</span></td>
-                    <td class="py-1.5 px-2 font-mono text-mono-sm text-surface text-right tabular-nums"><span data-design-text-token="mono-sm">3,01,000</span></td>
-                    <td class="py-1.5 pl-2 font-mono text-mono-sm text-surface text-right tabular-nums border-l border-outline"><span data-design-text-token="mono-sm">+8,500</span></td>
-                  </tr>
-                  <tr>
-                    <td class="py-1.5 pr-2 text-body-sm text-surface"><span data-design-text-token="body-sm">TMT Steel · 12 mm</span></td>
-                    <td class="py-1.5 px-2 text-body-sm text-surface text-right tabular-nums"><span data-design-text-token="body-sm">10 MT</span></td>
-                    <td class="py-1.5 px-2 font-mono text-mono-sm text-surface text-right tabular-nums border-l border-outline"><span data-design-text-token="mono-sm">57,800</span></td>
-                    <td class="py-1.5 px-2 font-mono text-mono-sm text-surface text-right tabular-nums"><span data-design-text-token="mono-sm">5,78,000</span></td>
-                    <td class="py-1.5 px-2 font-mono text-mono-sm text-surface text-right tabular-nums border-l border-outline"><span data-design-text-token="mono-sm">59,000</span></td>
-                    <td class="py-1.5 px-2 font-mono text-mono-sm text-surface text-right tabular-nums"><span data-design-text-token="mono-sm">5,90,000</span></td>
-                    <td class="py-1.5 pl-2 font-mono text-mono-sm text-surface text-right tabular-nums border-l border-outline"><span data-design-text-token="mono-sm">+12,000</span></td>
-                  </tr>
-                  <tr>
-                    <td class="py-1.5 pr-2 text-body-sm text-surface"><span data-design-text-token="body-sm">TMT Steel · 16 mm</span></td>
-                    <td class="py-1.5 px-2 text-body-sm text-surface text-right tabular-nums"><span data-design-text-token="body-sm">15 MT</span></td>
-                    <td class="py-1.5 px-2 font-mono text-mono-sm text-surface text-right tabular-nums border-l border-outline"><span data-design-text-token="mono-sm">57,500</span></td>
-                    <td class="py-1.5 px-2 font-mono text-mono-sm text-surface text-right tabular-nums"><span data-design-text-token="mono-sm">8,62,500</span></td>
-                    <td class="py-1.5 px-2 font-mono text-mono-sm text-surface text-right tabular-nums border-l border-outline"><span data-design-text-token="mono-sm">58,400</span></td>
-                    <td class="py-1.5 px-2 font-mono text-mono-sm text-surface text-right tabular-nums"><span data-design-text-token="mono-sm">8,76,000</span></td>
-                    <td class="py-1.5 pl-2 font-mono text-mono-sm text-surface text-right tabular-nums border-l border-outline"><span data-design-text-token="mono-sm">+13,500</span></td>
-                  </tr>
-                  <tr class="border-t border-surface">
-                    <td colspan="2" class="py-1.5 pr-2"></td>
-                    <td class="py-1.5 px-2 text-label-sm text-surface font-title border-l border-outline"><span data-design-text-token="label-sm">Basic Total</span></td>
-                    <td class="py-1.5 px-2 font-mono text-mono-sm text-surface text-right tabular-nums"><span data-design-text-token="mono-sm">17,33,000</span></td>
-                    <td class="py-1.5 px-2 text-label-sm text-surface font-title border-l border-outline"><span data-design-text-token="label-sm">Basic Total</span></td>
-                    <td class="py-1.5 px-2 font-mono text-mono-sm text-surface text-right tabular-nums"><span data-design-text-token="mono-sm">17,67,000</span></td>
-                    <td class="py-1.5 pl-2 font-mono text-mono-sm text-surface text-right tabular-nums border-l border-outline"><span data-design-text-token="mono-sm">+34,000</span></td>
-                  </tr>
-                  <tr>
-                    <td colspan="2" class="py-1.5 pr-2"></td>
-                    <td class="py-1.5 px-2 text-label-sm text-surface border-l border-outline"><span data-design-text-token="label-sm">GST (18%)</span></td>
-                    <td class="py-1.5 px-2 font-mono text-mono-sm text-surface text-right tabular-nums"><span data-design-text-token="mono-sm">3,11,940</span></td>
-                    <td class="py-1.5 px-2 text-label-sm text-surface border-l border-outline"><span data-design-text-token="label-sm">GST (18%)</span></td>
-                    <td class="py-1.5 px-2 font-mono text-mono-sm text-surface text-right tabular-nums"><span data-design-text-token="mono-sm">3,18,060</span></td>
-                    <td class="py-1.5 pl-2 font-mono text-mono-sm text-surface text-right tabular-nums border-l border-outline"><span data-design-text-token="mono-sm">+6,120</span></td>
-                  </tr>
-                  <tr>
-                    <td colspan="2" class="py-1.5 pr-2"></td>
-                    <td class="py-1.5 px-2 text-label-sm text-surface border-l border-outline"><span data-design-text-token="label-sm">Freight</span></td>
-                    <td class="py-1.5 px-2 font-mono text-mono-sm text-surface text-right tabular-nums"><span data-design-text-token="mono-sm">18,500</span></td>
-                    <td class="py-1.5 px-2 text-label-sm text-surface border-l border-outline"><span data-design-text-token="label-sm">Freight</span></td>
-                    <td class="py-1.5 px-2 font-mono text-mono-sm text-surface text-right tabular-nums"><span data-design-text-token="mono-sm">22,000</span></td>
-                    <td class="py-1.5 pl-2 font-mono text-mono-sm text-surface text-right tabular-nums border-l border-outline"><span data-design-text-token="mono-sm">+3,500</span></td>
-                  </tr>
-                  <tr>
-                    <td colspan="2" class="py-1.5 pr-2"></td>
-                    <td class="py-1.5 px-2 text-label-sm text-on-primary font-title border-l border-outline"><span data-design-text-token="label-sm">Landed Cost</span></td>
-                    <td class="py-1.5 px-2 font-mono text-mono-sm text-on-primary font-title text-right tabular-nums"><span data-design-text-token="mono-sm">20,63,440</span></td>
-                    <td class="py-1.5 px-2 text-label-sm text-surface font-title border-l border-outline"><span data-design-text-token="label-sm">Landed Cost</span></td>
-                    <td class="py-1.5 px-2 font-mono text-mono-sm text-surface text-right tabular-nums"><span data-design-text-token="mono-sm">21,07,060</span></td>
-                    <td class="py-1.5 pl-2 font-mono text-mono-sm text-on-primary font-title text-right tabular-nums border-l border-outline"><span data-design-text-token="mono-sm">+43,620</span></td>
-                  </tr>
-                  <tr>
-                    <td colspan="2" class="py-1.5 pr-2"></td>
-                    <td class="py-1.5 px-2 text-label-sm text-surface border-l border-outline"><span data-design-text-token="label-sm">Delivery</span></td>
-                    <td class="py-1.5 px-2 text-label-sm text-surface text-right"><span data-design-text-token="label-sm">3 Days, 30d Net</span></td>
-                    <td class="py-1.5 px-2 text-label-sm text-surface border-l border-outline"><span data-design-text-token="label-sm">Delivery</span></td>
-                    <td class="py-1.5 px-2 text-label-sm text-surface text-right"><span data-design-text-token="label-sm">5 Days, 15d Credit</span></td>
-                    <td class="py-1.5 pl-2 text-label-sm text-surface text-right border-l border-outline"><span data-design-text-token="label-sm">+2 Days</span></td>
-                  </tr>
-                  <tr>
-                    <td colspan="2" class="py-2 pr-2 text-label-sm text-surface font-title"><span data-design-text-token="label-sm">Selection</span></td>
-                    <td colspan="2" class="py-2 px-2 border-l border-outline">
-                      <span class="inline-block text-label-sm bg-primary-container text-on-primary-container px-2.5 py-0.5 rounded font-title" data-design-text-token="label-sm">★ Lowest · Selected</span>
-                    </td>
-                    <td colspan="2" class="py-2 px-2 border-l border-outline">
-                      <span class="inline-block text-label-sm border border-outline text-surface px-2.5 py-0.5 rounded" data-design-text-token="label-sm">Option 2</span>
-                    </td>
-                    <td class="py-2 pl-2 text-label-sm text-surface text-right border-l border-outline"><span data-design-text-token="label-sm">—</span></td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-
-            <!-- Category 2: Cement (Desktop 7-Column) -->
-            <div class="border-t border-surface pt-gutter-md flex flex-col gap-gutter-xs">
-              <span class="text-title-sm text-on-primary font-title" data-design-text-token="title-sm">Category 2: Cement (OPC 53 Grade · 500 Bags)</span>
-              <table class="w-full border-collapse text-left">
-                <thead>
-                  <tr class="border-b border-outline text-surface">
-                    <th scope="col" colspan="2" class="py-1.5 pr-2 font-label text-label-sm w-[24%]"></th>
-                    <th scope="col" colspan="2" class="py-1.5 px-2 font-title text-label-md text-on-primary border-l border-outline w-[30%]">
-                      <span data-design-text-token="label-md">Tirupati Infra Traders (TIT/Q/19)</span>
-                    </th>
-                    <th scope="col" colspan="2" class="py-1.5 px-2 font-title text-label-md text-surface border-l border-outline w-[30%]">
-                      <span data-design-text-token="label-md">Kaveri Cement Supplies (KCS/Q/884)</span>
-                    </th>
-                    <th scope="col" class="py-1.5 pl-2 font-title text-label-md text-surface text-right border-l border-outline w-[16%]">
-                      <span data-design-text-token="label-md">Diff (vs L1)</span>
-                    </th>
-                  </tr>
-                  <tr class="border-b border-surface text-surface">
-                    <th scope="col" class="py-1.5 pr-2 font-label text-label-sm"><span data-design-text-token="label-sm">Items</span></th>
-                    <th scope="col" class="py-1.5 px-2 font-label text-label-sm text-right"><span data-design-text-token="label-sm">Qty</span></th>
-                    <th scope="col" class="py-1.5 px-2 font-label text-label-sm text-right border-l border-outline"><span data-design-text-token="label-sm">Price (₹)</span></th>
-                    <th scope="col" class="py-1.5 px-2 font-label text-label-sm text-right"><span data-design-text-token="label-sm">Amount (₹)</span></th>
-                    <th scope="col" class="py-1.5 px-2 font-label text-label-sm text-right border-l border-outline"><span data-design-text-token="label-sm">Price (₹)</span></th>
-                    <th scope="col" class="py-1.5 px-2 font-label text-label-sm text-right"><span data-design-text-token="label-sm">Amount (₹)</span></th>
-                    <th scope="col" class="py-1.5 pl-2 font-label text-label-sm text-right border-l border-outline"><span data-design-text-token="label-sm">Difference</span></th>
-                  </tr>
-                </thead>
-                <tbody class="divide-y divide-outline">
-                  <tr>
-                    <td class="py-1.5 pr-2 text-body-sm text-surface"><span data-design-text-token="body-sm">OPC Cement · 53G</span></td>
-                    <td class="py-1.5 px-2 text-body-sm text-surface text-right tabular-nums"><span data-design-text-token="body-sm">500 Bags</span></td>
-                    <td class="py-1.5 px-2 font-mono text-mono-sm text-surface text-right tabular-nums border-l border-outline"><span data-design-text-token="mono-sm">360</span></td>
-                    <td class="py-1.5 px-2 font-mono text-mono-sm text-surface text-right tabular-nums"><span data-design-text-token="mono-sm">1,80,000</span></td>
-                    <td class="py-1.5 px-2 font-mono text-mono-sm text-surface text-right tabular-nums border-l border-outline"><span data-design-text-token="mono-sm">382</span></td>
-                    <td class="py-1.5 px-2 font-mono text-mono-sm text-surface text-right tabular-nums"><span data-design-text-token="mono-sm">1,91,000</span></td>
-                    <td class="py-1.5 pl-2 font-mono text-mono-sm text-surface text-right tabular-nums border-l border-outline"><span data-design-text-token="mono-sm">+11,000</span></td>
-                  </tr>
-                  <tr class="border-t border-surface">
-                    <td colspan="2" class="py-1.5 pr-2"></td>
-                    <td class="py-1.5 px-2 text-label-sm text-surface font-title border-l border-outline"><span data-design-text-token="label-sm">Basic Total</span></td>
-                    <td class="py-1.5 px-2 font-mono text-mono-sm text-surface text-right tabular-nums"><span data-design-text-token="mono-sm">1,80,000</span></td>
-                    <td class="py-1.5 px-2 text-label-sm text-surface font-title border-l border-outline"><span data-design-text-token="label-sm">Basic Total</span></td>
-                    <td class="py-1.5 px-2 font-mono text-mono-sm text-surface text-right tabular-nums"><span data-design-text-token="mono-sm">1,91,000</span></td>
-                    <td class="py-1.5 pl-2 font-mono text-mono-sm text-surface text-right tabular-nums border-l border-outline"><span data-design-text-token="mono-sm">+11,000</span></td>
-                  </tr>
-                  <tr>
-                    <td colspan="2" class="py-1.5 pr-2"></td>
-                    <td class="py-1.5 px-2 text-label-sm text-surface border-l border-outline"><span data-design-text-token="label-sm">GST (28%)</span></td>
-                    <td class="py-1.5 px-2 font-mono text-mono-sm text-surface text-right tabular-nums"><span data-design-text-token="mono-sm">50,400</span></td>
-                    <td class="py-1.5 px-2 text-label-sm text-surface border-l border-outline"><span data-design-text-token="label-sm">GST (28%)</span></td>
-                    <td class="py-1.5 px-2 font-mono text-mono-sm text-surface text-right tabular-nums"><span data-design-text-token="mono-sm">53,480</span></td>
-                    <td class="py-1.5 pl-2 font-mono text-mono-sm text-surface text-right tabular-nums border-l border-outline"><span data-design-text-token="mono-sm">+3,080</span></td>
-                  </tr>
-                  <tr>
-                    <td colspan="2" class="py-1.5 pr-2"></td>
-                    <td class="py-1.5 px-2 text-label-sm text-surface border-l border-outline"><span data-design-text-token="label-sm">Freight</span></td>
-                    <td class="py-1.5 px-2 font-mono text-mono-sm text-surface text-right tabular-nums"><span data-design-text-token="mono-sm">4,500</span></td>
-                    <td class="py-1.5 px-2 text-label-sm text-surface border-l border-outline"><span data-design-text-token="label-sm">Freight</span></td>
-                    <td class="py-1.5 px-2 font-mono text-mono-sm text-surface text-right tabular-nums"><span data-design-text-token="mono-sm">6,000</span></td>
-                    <td class="py-1.5 pl-2 font-mono text-mono-sm text-surface text-right tabular-nums border-l border-outline"><span data-design-text-token="mono-sm">+1,500</span></td>
-                  </tr>
-                  <tr>
-                    <td colspan="2" class="py-1.5 pr-2"></td>
-                    <td class="py-1.5 px-2 text-label-sm text-on-primary font-title border-l border-outline"><span data-design-text-token="label-sm">Landed Cost</span></td>
-                    <td class="py-1.5 px-2 font-mono text-mono-sm text-on-primary font-title text-right tabular-nums"><span data-design-text-token="mono-sm">2,34,900</span></td>
-                    <td class="py-1.5 px-2 text-label-sm text-surface font-title border-l border-outline"><span data-design-text-token="label-sm">Landed Cost</span></td>
-                    <td class="py-1.5 px-2 font-mono text-mono-sm text-surface text-right tabular-nums"><span data-design-text-token="mono-sm">2,50,480</span></td>
-                    <td class="py-1.5 pl-2 font-mono text-mono-sm text-on-primary font-title text-right tabular-nums border-l border-outline"><span data-design-text-token="mono-sm">+15,580</span></td>
-                  </tr>
-                  <tr>
-                    <td colspan="2" class="py-1.5 pr-2"></td>
-                    <td class="py-1.5 px-2 text-label-sm text-surface border-l border-outline"><span data-design-text-token="label-sm">Delivery</span></td>
-                    <td class="py-1.5 px-2 text-label-sm text-surface text-right"><span data-design-text-token="label-sm">2 Days, 30d Net</span></td>
-                    <td class="py-1.5 px-2 text-label-sm text-surface border-l border-outline"><span data-design-text-token="label-sm">Delivery</span></td>
-                    <td class="py-1.5 px-2 text-label-sm text-surface text-right"><span data-design-text-token="label-sm">5 Days, 15d Credit</span></td>
-                    <td class="py-1.5 pl-2 text-label-sm text-surface text-right border-l border-outline"><span data-design-text-token="label-sm">+3 Days</span></td>
-                  </tr>
-                  <tr>
-                    <td colspan="2" class="py-2 pr-2 text-label-sm text-surface font-title"><span data-design-text-token="label-sm">Selection</span></td>
-                    <td colspan="2" class="py-2 px-2 border-l border-outline">
-                      <span class="inline-block text-label-sm bg-primary-container text-on-primary-container px-2.5 py-0.5 rounded font-title" data-design-text-token="label-sm">★ Lowest · Selected</span>
-                    </td>
-                    <td colspan="2" class="py-2 px-2 border-l border-outline">
-                      <span class="inline-block text-label-sm border border-outline text-surface px-2.5 py-0.5 rounded" data-design-text-token="label-sm">Option 2</span>
-                    </td>
-                    <td class="py-2 pl-2 text-label-sm text-surface text-right border-l border-outline"><span data-design-text-token="label-sm">—</span></td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-          </div>
-
-          <!-- MOBILE 4-COLUMN TABLES -->
-          <div class="flex md:hidden flex-col gap-gutter-md">
-            <!-- Category 1: Steel (Mobile 4-Column) -->
-            <div class="flex flex-col gap-gutter-xs">
-              <span class="text-label-sm text-on-primary font-title" data-design-text-token="label-sm">Category 1: Steel (30 MT)</span>
-              <table class="w-full border-collapse text-left">
-                <thead>
-                  <tr class="border-b border-surface text-surface align-bottom">
-                    <th scope="col" class="py-1.5 pr-1 font-label text-label-sm w-[26%]"><span data-design-text-token="label-sm">Item / Qty</span></th>
-                    <th scope="col" class="py-1.5 px-1 font-title text-label-sm text-right w-[27%]">
-                      <div class="flex flex-col items-end">
-                        <span class="text-on-primary" data-design-text-token="label-sm">Sri Sai</span>
-                        <span class="font-mono text-mono-sm text-surface" data-design-text-token="mono-sm">SSS/Q/08</span>
-                      </div>
-                    </th>
-                    <th scope="col" class="py-1.5 px-1 font-title text-label-sm text-right w-[27%]">
-                      <div class="flex flex-col items-end">
-                        <span data-design-text-token="label-sm">Tirupati</span>
-                        <span class="font-mono text-mono-sm text-surface" data-design-text-token="mono-sm">TIT/Q/19</span>
-                      </div>
-                    </th>
-                    <th scope="col" class="py-1.5 pl-1 font-title text-label-sm text-right w-[20%]"><span data-design-text-token="label-sm">Diff</span></th>
-                  </tr>
-                </thead>
-                <tbody class="divide-y divide-outline">
-                  <tr>
-                    <td class="py-1.5 pr-1 align-top"><div class="flex flex-col"><span class="text-label-sm text-surface font-title" data-design-text-token="label-sm">8mm</span><span class="text-label-sm text-surface tabular-nums" data-design-text-token="label-sm">5 MT</span></div></td>
-                    <td class="py-1.5 px-1 text-right tabular-nums align-top"><div class="flex flex-col items-end"><span class="text-label-sm text-surface" data-design-text-token="label-sm">₹58,500</span><span class="font-mono text-mono-sm text-on-primary" data-design-text-token="mono-sm">2,92,500</span></div></td>
-                    <td class="py-1.5 px-1 text-right tabular-nums align-top"><div class="flex flex-col items-end"><span class="text-label-sm text-surface" data-design-text-token="label-sm">₹60,200</span><span class="font-mono text-mono-sm text-surface" data-design-text-token="mono-sm">3,01,000</span></div></td>
-                    <td class="py-1.5 pl-1 text-right tabular-nums align-top"><span class="font-mono text-mono-sm text-surface" data-design-text-token="mono-sm">+8,500</span></td>
-                  </tr>
-                  <tr>
-                    <td class="py-1.5 pr-1 align-top"><div class="flex flex-col"><span class="text-label-sm text-surface font-title" data-design-text-token="label-sm">12mm</span><span class="text-label-sm text-surface tabular-nums" data-design-text-token="label-sm">10 MT</span></div></td>
-                    <td class="py-1.5 px-1 text-right tabular-nums align-top"><div class="flex flex-col items-end"><span class="text-label-sm text-surface" data-design-text-token="label-sm">₹57,800</span><span class="font-mono text-mono-sm text-on-primary" data-design-text-token="mono-sm">5,78,000</span></div></td>
-                    <td class="py-1.5 px-1 text-right tabular-nums align-top"><div class="flex flex-col items-end"><span class="text-label-sm text-surface" data-design-text-token="label-sm">₹59,000</span><span class="font-mono text-mono-sm text-surface" data-design-text-token="mono-sm">5,90,000</span></div></td>
-                    <td class="py-1.5 pl-1 text-right tabular-nums align-top"><span class="font-mono text-mono-sm text-surface" data-design-text-token="mono-sm">+12,000</span></td>
-                  </tr>
-                  <tr>
-                    <td class="py-1.5 pr-1 align-top"><div class="flex flex-col"><span class="text-label-sm text-surface font-title" data-design-text-token="label-sm">16mm</span><span class="text-label-sm text-surface tabular-nums" data-design-text-token="label-sm">15 MT</span></div></td>
-                    <td class="py-1.5 px-1 text-right tabular-nums align-top"><div class="flex flex-col items-end"><span class="text-label-sm text-surface" data-design-text-token="label-sm">₹57,500</span><span class="font-mono text-mono-sm text-on-primary" data-design-text-token="mono-sm">8,62,500</span></div></td>
-                    <td class="py-1.5 px-1 text-right tabular-nums align-top"><div class="flex flex-col items-end"><span class="text-label-sm text-surface" data-design-text-token="label-sm">₹58,400</span><span class="font-mono text-mono-sm text-surface" data-design-text-token="mono-sm">8,76,000</span></div></td>
-                    <td class="py-1.5 pl-1 text-right tabular-nums align-top"><span class="font-mono text-mono-sm text-surface" data-design-text-token="mono-sm">+13,500</span></td>
-                  </tr>
-                  <tr class="border-t border-surface">
-                    <td class="py-1.5 pr-1 text-label-sm text-surface font-title"><span data-design-text-token="label-sm">Basic</span></td>
-                    <td class="py-1.5 px-1 font-mono text-mono-sm text-surface text-right tabular-nums"><span data-design-text-token="mono-sm">17,33,000</span></td>
-                    <td class="py-1.5 px-1 font-mono text-mono-sm text-surface text-right tabular-nums"><span data-design-text-token="mono-sm">17,67,000</span></td>
-                    <td class="py-1.5 pl-1 font-mono text-mono-sm text-surface text-right tabular-nums"><span data-design-text-token="mono-sm">+34,000</span></td>
-                  </tr>
-                  <tr>
-                    <td class="py-1.5 pr-1 text-label-sm text-surface"><span data-design-text-token="label-sm">GST (18%)</span></td>
-                    <td class="py-1.5 px-1 font-mono text-mono-sm text-surface text-right tabular-nums"><span data-design-text-token="mono-sm">3,11,940</span></td>
-                    <td class="py-1.5 px-1 font-mono text-mono-sm text-surface text-right tabular-nums"><span data-design-text-token="mono-sm">3,18,060</span></td>
-                    <td class="py-1.5 pl-1 font-mono text-mono-sm text-surface text-right tabular-nums"><span data-design-text-token="mono-sm">+6,120</span></td>
-                  </tr>
-                  <tr>
-                    <td class="py-1.5 pr-1 text-label-sm text-surface"><span data-design-text-token="label-sm">Freight</span></td>
-                    <td class="py-1.5 px-1 font-mono text-mono-sm text-surface text-right tabular-nums"><span data-design-text-token="mono-sm">18,500</span></td>
-                    <td class="py-1.5 px-1 font-mono text-mono-sm text-surface text-right tabular-nums"><span data-design-text-token="mono-sm">22,000</span></td>
-                    <td class="py-1.5 pl-1 font-mono text-mono-sm text-surface text-right tabular-nums"><span data-design-text-token="mono-sm">+3,500</span></td>
-                  </tr>
-                  <tr>
-                    <td class="py-1.5 pr-1 text-label-sm text-on-primary font-title"><span data-design-text-token="label-sm">Landed</span></td>
-                    <td class="py-1.5 px-1 font-mono text-mono-sm text-on-primary font-title text-right tabular-nums"><span data-design-text-token="mono-sm">20,63,440</span></td>
-                    <td class="py-1.5 px-1 font-mono text-mono-sm text-surface text-right tabular-nums"><span data-design-text-token="mono-sm">21,07,060</span></td>
-                    <td class="py-1.5 pl-1 font-mono text-mono-sm text-on-primary font-title text-right tabular-nums"><span data-design-text-token="mono-sm">+43,620</span></td>
-                  </tr>
-                  <tr>
-                    <td class="py-1.5 pr-1 text-label-sm text-surface"><span data-design-text-token="label-sm">Delivery</span></td>
-                    <td class="py-1.5 px-1 text-label-sm text-surface text-right"><span data-design-text-token="label-sm">3d · 30d Net</span></td>
-                    <td class="py-1.5 px-1 text-label-sm text-surface text-right"><span data-design-text-token="label-sm">5d · 15d Cr</span></td>
-                    <td class="py-1.5 pl-1 text-label-sm text-surface text-right"><span data-design-text-token="label-sm">+2d</span></td>
-                  </tr>
-                  <tr>
-                    <td class="py-2 pr-1 text-label-sm text-surface font-title"><span data-design-text-token="label-sm">Selection</span></td>
-                    <td class="py-2 px-1 text-right"><span class="inline-block text-label-sm bg-primary-container text-on-primary-container px-1.5 py-0.5 rounded font-title" data-design-text-token="label-sm">★ Lowest</span></td>
-                    <td class="py-2 px-1 text-right"><span class="inline-block text-label-sm border border-outline text-surface px-1.5 py-0.5 rounded" data-design-text-token="label-sm">Option 2</span></td>
-                    <td class="py-2 pl-1 text-label-sm text-surface text-right"><span data-design-text-token="label-sm">—</span></td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-
-            <!-- Category 2: Cement (Mobile 4-Column) -->
-            <div class="border-t border-surface pt-gutter-sm flex flex-col gap-gutter-xs">
-              <span class="text-label-sm text-on-primary font-title" data-design-text-token="label-sm">Category 2: Cement (500 Bags)</span>
-              <table class="w-full border-collapse text-left">
-                <thead>
-                  <tr class="border-b border-surface text-surface align-bottom">
-                    <th scope="col" class="py-1.5 pr-1 font-label text-label-sm w-[26%]"><span data-design-text-token="label-sm">Item / Qty</span></th>
-                    <th scope="col" class="py-1.5 px-1 font-title text-label-sm text-right w-[27%]">
-                      <div class="flex flex-col items-end">
-                        <span class="text-on-primary" data-design-text-token="label-sm">Tirupati</span>
-                        <span class="font-mono text-mono-sm text-surface" data-design-text-token="mono-sm">TIT/Q/19</span>
-                      </div>
-                    </th>
-                    <th scope="col" class="py-1.5 px-1 font-title text-label-sm text-right w-[27%]">
-                      <div class="flex flex-col items-end">
-                        <span data-design-text-token="label-sm">Kaveri</span>
-                        <span class="font-mono text-mono-sm text-surface" data-design-text-token="mono-sm">KCS/Q/884</span>
-                      </div>
-                    </th>
-                    <th scope="col" class="py-1.5 pl-1 font-title text-label-sm text-right w-[20%]"><span data-design-text-token="label-sm">Diff</span></th>
-                  </tr>
-                </thead>
-                <tbody class="divide-y divide-outline">
-                  <tr>
-                    <td class="py-1.5 pr-1 align-top"><div class="flex flex-col"><span class="text-label-sm text-surface font-title" data-design-text-token="label-sm">OPC 53G</span><span class="text-label-sm text-surface tabular-nums" data-design-text-token="label-sm">500 Bag</span></div></td>
-                    <td class="py-1.5 px-1 text-right tabular-nums align-top"><div class="flex flex-col items-end"><span class="text-label-sm text-surface" data-design-text-token="label-sm">₹360</span><span class="font-mono text-mono-sm text-on-primary" data-design-text-token="mono-sm">1,80,000</span></div></td>
-                    <td class="py-1.5 px-1 text-right tabular-nums align-top"><div class="flex flex-col items-end"><span class="text-label-sm text-surface" data-design-text-token="label-sm">₹382</span><span class="font-mono text-mono-sm text-surface" data-design-text-token="mono-sm">1,91,000</span></div></td>
-                    <td class="py-1.5 pl-1 text-right tabular-nums align-top"><span class="font-mono text-mono-sm text-surface" data-design-text-token="mono-sm">+11,000</span></td>
-                  </tr>
-                  <tr class="border-t border-surface">
-                    <td class="py-1.5 pr-1 text-label-sm text-surface font-title"><span data-design-text-token="label-sm">Basic</span></td>
-                    <td class="py-1.5 px-1 font-mono text-mono-sm text-surface text-right tabular-nums"><span data-design-text-token="mono-sm">1,80,000</span></td>
-                    <td class="py-1.5 px-1 font-mono text-mono-sm text-surface text-right tabular-nums"><span data-design-text-token="mono-sm">1,91,000</span></td>
-                    <td class="py-1.5 pl-1 font-mono text-mono-sm text-surface text-right tabular-nums"><span data-design-text-token="mono-sm">+11,000</span></td>
-                  </tr>
-                  <tr>
-                    <td class="py-1.5 pr-1 text-label-sm text-surface"><span data-design-text-token="label-sm">GST (28%)</span></td>
-                    <td class="py-1.5 px-1 font-mono text-mono-sm text-surface text-right tabular-nums"><span data-design-text-token="mono-sm">50,400</span></td>
-                    <td class="py-1.5 px-1 font-mono text-mono-sm text-surface text-right tabular-nums"><span data-design-text-token="mono-sm">53,480</span></td>
-                    <td class="py-1.5 pl-1 font-mono text-mono-sm text-surface text-right tabular-nums"><span data-design-text-token="mono-sm">+3,080</span></td>
-                  </tr>
-                  <tr>
-                    <td class="py-1.5 pr-1 text-label-sm text-surface"><span data-design-text-token="label-sm">Freight</span></td>
-                    <td class="py-1.5 px-1 font-mono text-mono-sm text-surface text-right tabular-nums"><span data-design-text-token="mono-sm">4,500</span></td>
-                    <td class="py-1.5 px-1 font-mono text-mono-sm text-surface text-right tabular-nums"><span data-design-text-token="mono-sm">6,000</span></td>
-                    <td class="py-1.5 pl-1 font-mono text-mono-sm text-surface text-right tabular-nums"><span data-design-text-token="mono-sm">+1,500</span></td>
-                  </tr>
-                  <tr>
-                    <td class="py-1.5 pr-1 text-label-sm text-on-primary font-title"><span data-design-text-token="label-sm">Landed</span></td>
-                    <td class="py-1.5 px-1 font-mono text-mono-sm text-on-primary font-title text-right tabular-nums"><span data-design-text-token="mono-sm">2,34,900</span></td>
-                    <td class="py-1.5 px-1 font-mono text-mono-sm text-surface text-right tabular-nums"><span data-design-text-token="mono-sm">2,50,480</span></td>
-                    <td class="py-1.5 pl-1 font-mono text-mono-sm text-on-primary font-title text-right tabular-nums"><span data-design-text-token="mono-sm">+15,580</span></td>
-                  </tr>
-                  <tr>
-                    <td class="py-1.5 pr-1 text-label-sm text-surface"><span data-design-text-token="label-sm">Delivery</span></td>
-                    <td class="py-1.5 px-1 text-label-sm text-surface text-right"><span data-design-text-token="label-sm">2d · 30d Net</span></td>
-                    <td class="py-1.5 px-1 text-label-sm text-surface text-right"><span data-design-text-token="label-sm">5d · 15d Cr</span></td>
-                    <td class="py-1.5 pl-1 text-label-sm text-surface text-right"><span data-design-text-token="label-sm">+3d</span></td>
-                  </tr>
-                  <tr>
-                    <td class="py-2 pr-1 text-label-sm text-surface font-title"><span data-design-text-token="label-sm">Selection</span></td>
-                    <td class="py-2 px-1 text-right"><span class="inline-block text-label-sm bg-primary-container text-on-primary-container px-1.5 py-0.5 rounded font-title" data-design-text-token="label-sm">★ Lowest</span></td>
-                    <td class="py-2 px-1 text-right"><span class="inline-block text-label-sm border border-outline text-surface px-1.5 py-0.5 rounded" data-design-text-token="label-sm">Option 2</span></td>
-                    <td class="py-2 pl-1 text-label-sm text-surface text-right"><span data-design-text-token="label-sm">—</span></td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-          </div>
-
-          <!-- Sign-off -->
-          <div class="border-t border-outline pt-gutter-md flex items-end justify-between">
-            <span class="text-label-sm text-surface" data-design-text-token="label-sm">Prepared by: Site Procurement</span>
-          </div>
+          <p class="text-label-sm text-on-surface-variant text-center py-4">No quotations to compare yet. Choose a PR and save vendor quotations first.</p>
         </article>
           </div>
         </div>
@@ -1627,8 +1266,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <div class="w-full max-w-3xl max-h-[921px] overflow-y-auto bg-surface-container-low border border-outline-variant rounded-xl p-gutter-md md:p-gutter-lg flex flex-col gap-gutter-md shadow-2xl" data-stitch-vh="max-h-[921px]===max-h-[90vh]">
             <div class="flex flex-wrap items-center justify-between gap-2 border-b border-outline-variant pb-gutter-sm">
               <div class="flex items-center gap-gutter-sm">
-                <span id="enq-rec-no-pill" class="font-mono text-mono-sm text-primary bg-surface-container border border-outline-variant rounded px-2 py-0.5" data-design-text-token="mono-sm">ENQ/0001</span>
-                <span id="enq-rec-modal-title" class="font-headline text-title-sm text-on-surface" data-design-text-token="title-sm">Request for Quotation · K/PR/0001</span>
+                <span id="enq-rec-no-pill" class="font-mono text-mono-sm text-primary bg-surface-container border border-outline-variant rounded px-2 py-0.5" data-design-text-token="mono-sm">—</span>
+                <span id="enq-rec-modal-title" class="font-headline text-title-sm text-on-surface" data-design-text-token="title-sm">Request for Quotation</span>
               </div>
               <div class="flex items-center gap-gutter-xs">
                 <button type="button" onclick="downloadReceiptPdf(this); document.getElementById(&#39;receipt-download-msg&#39;).classList.remove(&#39;hidden&#39;);" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-1.5 bg-primary-container text-on-primary-container px-3 py-1.5 rounded font-title text-title-sm hover:opacity-90">
@@ -1656,7 +1295,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                 </div>
                 <div class="flex flex-col">
                   <span id="enq-rec-company-name" class="font-headline text-title-md text-surface tracking-tight uppercase" data-design-text-token="title-md">KRISHI INFRATECH</span>
-                  <span id="enq-rec-company-sub" class="text-label-sm text-surface" data-design-text-token="label-sm">GSTIN: 37AAKCK1234F1Z5</span>
+                  <span id="enq-rec-company-sub" class="text-label-sm text-surface" data-design-text-token="label-sm">GSTIN: —</span>
                 </div>
               </div>
 
@@ -1669,9 +1308,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md border-b border-outline pb-gutter-sm">
                 <div id="enq-rec-meta-grid" class="grid grid-cols-[110px_1fr] gap-y-1 text-label-sm">
                   <span class="text-surface">Enquiry No</span>
-                  <span class="font-mono text-mono-sm text-surface">ENQ/0001</span>
+                  <span class="font-mono text-mono-sm text-surface">—</span>
                   <span class="text-surface">PR Reference</span>
-                  <span class="font-mono text-mono-sm text-surface">K/PR/0001</span>
+                  <span class="font-mono text-mono-sm text-surface">—</span>
                   <span class="text-surface">Due Date</span>
                   <span class="text-surface tabular-nums">15-12-2026</span>
                   <span class="text-surface">Project Name</span>
@@ -1680,8 +1319,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                 <div id="enq-rec-billing-block" class="flex flex-col gap-0.5 text-label-sm sm:border-l sm:border-outline sm:pl-gutter-md">
                   <span class="font-title text-surface underline">Billing Address</span>
                   <span class="text-surface">Krishi Infratech</span>
-                  <span class="text-surface">Main Road, Yerpedu, Tirupati, Andhra Pradesh - 517619</span>
-                  <span class="font-mono text-mono-sm text-surface pt-0.5">GSTIN: 37AAKCK1234F1Z5</span>
+                  <span class="text-surface">—</span>
+                  <span class="font-mono text-mono-sm text-surface pt-0.5">GSTIN: —</span>
                 </div>
               </div>
 
@@ -1759,10 +1398,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <span data-design-text-token="label-md">Choose CSV / Excel File</span>
               <input id="po-bulk-file-input" type="file" accept=".csv,.txt,.tsv" class="sr-only" onchange="handlePoBulkFile(this)">
             </label>
-            <button type="button" onclick="loadSamplePoImport()" class="inline-flex items-center gap-1.5 bg-surface-container text-on-surface border border-outline-variant px-3 py-1.5 rounded font-title text-label-md hover:bg-surface-container-high">
-              <span class="material-symbols-outlined text-[15px]" aria-hidden="true">playlist_add</span>
-              <span data-design-text-token="label-md">Load Sample Existing POs (2)</span>
-            </button>
+            
             <span id="po-import-file-name" class="text-label-sm text-on-surface-variant font-mono" data-design-text-token="label-sm">No file selected</span>
           </div>
 
@@ -1819,7 +1455,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <section class="grid grid-cols-3 gap-gutter-sm">
           <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
             <span data-design-text-token="label-md" class="text-label-md text-on-surface">PO No.</span>
-            <input id="po-number" type="text" value="K/PO/0001" class="w-full bg-surface-container-low text-on-surface border border-outline-variant rounded px-2 py-1.5 font-mono text-mono-sm focus:border-primary focus:ring-0">
+            <input id="po-number" type="text" placeholder="Choose PO after approval" class="w-full bg-surface-container-low text-on-surface border border-outline-variant rounded px-2 py-1.5 font-mono text-mono-sm focus:border-primary focus:ring-0">
           </label>
 
           <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-gutter-xs">
@@ -1843,20 +1479,20 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-sm">
           <section class="bg-surface-container-low border border-outline-variant rounded-lg p-gutter-md flex flex-col gap-gutter-xs">
             <div class="flex items-center justify-between">
-              <span id="vendor-categories" class="text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Supplier · Steel &amp; Cement</span>
-              <span id="vendor-quote-ref" class="font-mono text-mono-sm text-primary" data-design-text-token="mono-sm">Quote: TIT/Q/2026-19</span>
+              <span id="vendor-categories" class="text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Supplier</span>
+              <span id="vendor-quote-ref" class="font-mono text-mono-sm text-primary" data-design-text-token="mono-sm">Quote: —</span>
             </div>
-            <h2 id="vendor-name" class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">Tirupati Infra Traders</h2>
-            <p id="vendor-meta" class="text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">Yerpedu · +91 98480 44556 · GSTIN: 37AABCT8812K1Z9</p>
+            <h2 id="vendor-name" class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">—</h2>
+            <p id="vendor-meta" class="text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">—</p>
           </section>
 
           <div class="bg-surface-container-low border border-outline-variant rounded-lg p-gutter-md flex flex-col gap-1">
             <span class="text-label-sm text-primary" data-design-text-token="label-sm">Bill To</span>
             <div class="flex items-center justify-between gap-2">
               <span id="po-bill-entity" class="text-title-sm text-on-surface" data-design-text-token="title-sm">Krishi Infratech</span>
-              <span id="po-bill-gstin" class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">37AAKCK1234F1Z5</span>
+              <span id="po-bill-gstin" class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">—</span>
             </div>
-            <span id="po-bill-address" class="text-label-sm text-on-surface-variant text-pretty" data-design-text-token="label-sm">Main Road, Yerpedu, Tirupati, Andhra Pradesh - 517619</span>
+            <span id="po-bill-address" class="text-label-sm text-on-surface-variant text-pretty" data-design-text-token="label-sm">—</span>
           </div>
         </div>
 
@@ -1866,52 +1502,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <h2 class="font-headline text-title-sm text-on-surface">
               <span data-design-text-token="title-sm">Deliver To (Projects &amp; Locations)</span>
             </h2>
-            <span id="po-loc-count" class="text-label-sm text-primary tabular-nums" data-design-text-token="label-sm">2 projects</span>
+            <span id="po-loc-count" class="text-label-sm text-primary tabular-nums" data-design-text-token="label-sm">0 projects</span>
           </div>
 
           <div id="po-locations-list" class="grid grid-cols-1 md:grid-cols-2 gap-gutter-xs">
-            <div class="bg-surface-container border border-outline-variant rounded p-gutter-sm flex flex-col gap-1.5">
-              <div class="flex items-center justify-between gap-2">
-                <span class="text-title-sm text-on-surface" data-design-text-token="title-sm">1. LC-36 (Yerpedu) — Main Site</span>
-                <span class="text-label-sm text-on-surface-variant tabular-nums" data-design-text-token="label-sm">Ramesh, 9848123456</span>
-              </div>
-              <div class="grid grid-cols-3 gap-gutter-xs">
-                <label class="flex flex-col gap-0.5">
-                  <span class="text-label-sm text-on-surface-variant" data-design-text-token="label-sm">8mm (MT)</span>
-                  <input type="number" value="3" min="0" data-item-idx="0" oninput="recalcFromLocations()" class="loc-qty-input w-full bg-surface-container-lowest text-on-surface border border-outline-variant rounded px-1.5 py-1 text-label-sm tabular-nums focus:border-primary focus:ring-0">
-                </label>
-                <label class="flex flex-col gap-0.5">
-                  <span class="text-label-sm text-on-surface-variant" data-design-text-token="label-sm">12mm (MT)</span>
-                  <input type="number" value="6" min="0" data-item-idx="1" oninput="recalcFromLocations()" class="loc-qty-input w-full bg-surface-container-lowest text-on-surface border border-outline-variant rounded px-1.5 py-1 text-label-sm tabular-nums focus:border-primary focus:ring-0">
-                </label>
-                <label class="flex flex-col gap-0.5">
-                  <span class="text-label-sm text-on-surface-variant" data-design-text-token="label-sm">OPC (Bags)</span>
-                  <input type="number" value="300" min="0" data-item-idx="2" oninput="recalcFromLocations()" class="loc-qty-input w-full bg-surface-container-lowest text-on-surface border border-outline-variant rounded px-1.5 py-1 text-label-sm tabular-nums focus:border-primary focus:ring-0">
-                </label>
-              </div>
+              <p class="text-label-sm text-on-surface-variant col-span-full">No locations yet. Locations will appear from the selected PR.</p>
             </div>
-
-            <div class="bg-surface-container border border-outline-variant rounded p-gutter-sm flex flex-col gap-1.5">
-              <div class="flex items-center justify-between gap-2">
-                <span class="text-title-sm text-on-surface" data-design-text-token="title-sm">2. LC-37 (Tirupati) — North Yard</span>
-                <span class="text-label-sm text-on-surface-variant tabular-nums" data-design-text-token="label-sm">Suresh, 9848155667</span>
-              </div>
-              <div class="grid grid-cols-3 gap-gutter-xs">
-                <label class="flex flex-col gap-0.5">
-                  <span class="text-label-sm text-on-surface-variant" data-design-text-token="label-sm">8mm (MT)</span>
-                  <input type="number" value="2" min="0" data-item-idx="0" oninput="recalcFromLocations()" class="loc-qty-input w-full bg-surface-container-lowest text-on-surface border border-outline-variant rounded px-1.5 py-1 text-label-sm tabular-nums focus:border-primary focus:ring-0">
-                </label>
-                <label class="flex flex-col gap-0.5">
-                  <span class="text-label-sm text-on-surface-variant" data-design-text-token="label-sm">12mm (MT)</span>
-                  <input type="number" value="4" min="0" data-item-idx="1" oninput="recalcFromLocations()" class="loc-qty-input w-full bg-surface-container-lowest text-on-surface border border-outline-variant rounded px-1.5 py-1 text-label-sm tabular-nums focus:border-primary focus:ring-0">
-                </label>
-                <label class="flex flex-col gap-0.5">
-                  <span class="text-label-sm text-on-surface-variant" data-design-text-token="label-sm">OPC (Bags)</span>
-                  <input type="number" value="200" min="0" data-item-idx="2" oninput="recalcFromLocations()" class="loc-qty-input w-full bg-surface-container-lowest text-on-surface border border-outline-variant rounded px-1.5 py-1 text-label-sm tabular-nums focus:border-primary focus:ring-0">
-                </label>
-              </div>
-            </div>
-          </div>
 
           <div>
             <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" onclick="addDeliveryLocation()" class="inline-flex items-center justify-center gap-1 bg-secondary-container text-on-secondary-container border border-outline-variant px-2.5 py-1 rounded font-title text-label-md hover:bg-surface-container">
@@ -1930,7 +1526,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               </h2>
               <span class="text-label-sm text-primary" data-design-text-token="label-sm">Auto-populated from comparison · Edit if needed</span>
             </div>
-            <span id="po-items-count" class="text-label-sm text-on-surface-variant tabular-nums" data-design-text-token="label-sm">3 items</span>
+            <span id="po-items-count" class="text-label-sm text-on-surface-variant tabular-nums" data-design-text-token="label-sm">0 items</span>
           </div>
 
           <div data-component-id="table-standard" data-component-type="table" data-component-variant="standard" class="w-full overflow-x-auto">
@@ -1945,27 +1541,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                 </tr>
               </thead>
               <tbody id="po-items-body" class="divide-y divide-outline-variant">
-                <tr>
-                  <td class="py-1.5 pr-1 text-body-sm text-on-surface"><span data-design-text-token="body-sm">TMT Steel · 8 mm</span><span class="block text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Steel</span></td>
-                  <td class="py-1.5 px-1 text-body-sm text-on-surface-variant text-right tabular-nums"><span data-design-text-token="body-sm">5 MT</span></td>
-                  <td class="py-1.5 px-1 text-right"><input type="number" value="60200" min="0" aria-label="Rate row 1" oninput="recalcFromLocations()" class="po-rate-input w-20 bg-surface-container-lowest text-on-surface border border-outline-variant rounded px-1 py-0.5 text-label-sm text-right tabular-nums focus:border-primary focus:ring-0"></td>
-                  <td class="py-1.5 px-1 text-right"><input type="number" value="18" min="0" max="28" aria-label="GST % row 1" oninput="recalcPoTotals()" class="po-gst-input w-14 bg-surface-container-lowest text-on-surface border border-outline-variant rounded px-1 py-0.5 text-label-sm text-right tabular-nums focus:border-primary focus:ring-0" data-base="301000"></td>
-                  <td class="py-1.5 pl-1 text-body-sm text-on-surface text-right tabular-nums"><span data-design-text-token="body-sm">₹3,01,000</span></td>
-                </tr>
-                <tr>
-                  <td class="py-1.5 pr-1 text-body-sm text-on-surface"><span data-design-text-token="body-sm">TMT Steel · 12 mm</span><span class="block text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Steel</span></td>
-                  <td class="py-1.5 px-1 text-body-sm text-on-surface-variant text-right tabular-nums"><span data-design-text-token="body-sm">10 MT</span></td>
-                  <td class="py-1.5 px-1 text-right"><input type="number" value="59000" min="0" aria-label="Rate row 2" oninput="recalcFromLocations()" class="po-rate-input w-20 bg-surface-container-lowest text-on-surface border border-outline-variant rounded px-1 py-0.5 text-label-sm text-right tabular-nums focus:border-primary focus:ring-0"></td>
-                  <td class="py-1.5 px-1 text-right"><input type="number" value="18" min="0" max="28" aria-label="GST % row 2" oninput="recalcPoTotals()" class="po-gst-input w-14 bg-surface-container-lowest text-on-surface border border-outline-variant rounded px-1 py-0.5 text-label-sm text-right tabular-nums focus:border-primary focus:ring-0" data-base="590000"></td>
-                  <td class="py-1.5 pl-1 text-body-sm text-on-surface text-right tabular-nums"><span data-design-text-token="body-sm">₹5,90,000</span></td>
-                </tr>
-                <tr>
-                  <td class="py-1.5 pr-1 text-body-sm text-on-surface"><span data-design-text-token="body-sm">OPC Cement · 53 Grade</span><span class="block text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Cement</span></td>
-                  <td class="py-1.5 px-1 text-body-sm text-on-surface-variant text-right tabular-nums"><span data-design-text-token="body-sm">500 Bags</span></td>
-                  <td class="py-1.5 px-1 text-right"><input type="number" value="360" min="0" aria-label="Rate row 3" oninput="recalcFromLocations()" class="po-rate-input w-20 bg-surface-container-lowest text-on-surface border border-outline-variant rounded px-1 py-0.5 text-label-sm text-right tabular-nums focus:border-primary focus:ring-0"></td>
-                  <td class="py-1.5 px-1 text-right"><input type="number" value="28" min="0" max="28" aria-label="GST % row 3" oninput="recalcPoTotals()" class="po-gst-input w-14 bg-surface-container-lowest text-on-surface border border-outline-variant rounded px-1 py-0.5 text-label-sm text-right tabular-nums focus:border-primary focus:ring-0" data-base="180000"></td>
-                  <td class="py-1.5 pl-1 text-body-sm text-on-surface text-right tabular-nums"><span data-design-text-token="body-sm">₹1,80,000</span></td>
-                </tr>
+                <tr><td colspan="5" class="py-3 px-1 text-center text-label-sm text-on-surface-variant">No items yet. Select a vendor in Enquiry &amp; Quotes to generate PO items.</td></tr>
               </tbody>
             </table>
           </div>
@@ -1974,19 +1550,19 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <div class="border-t border-outline-variant pt-gutter-sm flex flex-col gap-1 text-body-sm">
             <div class="flex items-center justify-between">
               <span class="text-on-surface-variant" data-design-text-token="body-sm">Subtotal (Excl. GST)</span>
-              <span id="po-subtotal" class="font-mono text-mono-sm text-on-surface tabular-nums" data-design-text-token="mono-sm">₹10,71,000</span>
+              <span id="po-subtotal" class="font-mono text-mono-sm text-on-surface tabular-nums" data-design-text-token="mono-sm">₹0</span>
             </div>
             <div class="flex items-center justify-between">
               <span class="text-on-surface-variant" data-design-text-token="body-sm">Total GST (Line-wise)</span>
-              <span id="po-gst" class="font-mono text-mono-sm text-on-surface tabular-nums" data-design-text-token="mono-sm">₹2,10,780</span>
+              <span id="po-gst" class="font-mono text-mono-sm text-on-surface tabular-nums" data-design-text-token="mono-sm">₹0</span>
             </div>
             <div class="flex items-center justify-between">
               <span class="text-on-surface-variant" data-design-text-token="body-sm">Freight &amp; Handling</span>
-              <span id="po-freight" class="font-mono text-mono-sm text-on-surface tabular-nums" data-design-text-token="mono-sm">₹4,500</span>
+              <span id="po-freight" class="font-mono text-mono-sm text-on-surface tabular-nums" data-design-text-token="mono-sm">₹0</span>
             </div>
             <div class="flex items-center justify-between border-t border-outline-variant pt-gutter-xs">
               <span class="text-title-sm text-on-surface" data-design-text-token="title-sm">Grand Total (INR)</span>
-              <span id="po-grand-total" class="font-mono text-mono-sm text-primary tabular-nums" data-design-text-token="mono-sm">₹12,86,280</span>
+              <span id="po-grand-total" class="font-mono text-mono-sm text-primary tabular-nums" data-design-text-token="mono-sm">₹0</span>
             </div>
           </div>
         </section>
@@ -2008,7 +1584,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                 <span data-design-text-token="label-md" class="text-label-md text-on-surface">PDC Cheque Number</span>
                 <span class="text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Optional</span>
               </div>
-              <input id="po-pdc-cheque" type="text" placeholder="e.g. CHQ-448912" oninput="syncPoPaymentToInvoicePayment()" class="w-full bg-surface-container-lowest text-on-surface border border-outline-variant rounded px-2 py-1.5 font-mono text-mono-sm focus:border-primary focus:ring-0">
+              <input id="po-pdc-cheque" type="text" placeholder="Enter cheque no." oninput="syncPoPaymentToInvoicePayment()" class="w-full bg-surface-container-lowest text-on-surface border border-outline-variant rounded px-2 py-1.5 font-mono text-mono-sm focus:border-primary focus:ring-0">
             </label>
 
             <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
@@ -2056,7 +1632,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
         <input id="po-editing-draft-id" type="hidden" value>
         <p id="po-issued-msg" class="hidden text-label-sm text-primary text-center" data-design-text-token="label-sm">
-          Purchase Order issued and logged against K/PR/0001.
+          Purchase Order issued and logged.
         </p>
 
         <!-- Saved PO Drafts Spreadsheet -->
@@ -2110,11 +1686,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <span class="text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Vendor</span>
               <select id="po-vendor-filter" aria-label="Filter issued POs by vendor" onchange="filterIssuedPos()" class="w-full bg-surface-container-lowest text-on-surface border border-outline-variant rounded px-2.5 py-1.5 text-body-sm focus:border-primary focus:ring-0">
                 <option value="all" selected>All vendors</option>
-                <option value="Tirupati Infra Traders">Tirupati Infra Traders</option>
-                <option value="Sri Sai Steel &amp; Alloys">Sri Sai Steel &amp; Alloys</option>
-                <option value="Kaveri Cement Distributors">Kaveri Cement Distributors</option>
-                <option value="Balaji Pipes &amp; Fittings">Balaji Pipes &amp; Fittings</option>
-                <option value="Deccan Safety Supplies">Deccan Safety Supplies</option>
               </select>
             </label>
 
@@ -2122,9 +1693,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <span class="text-label-sm text-on-surface-variant" data-design-text-token="label-sm">PR Ref</span>
               <select id="po-pr-filter" aria-label="Filter issued POs by PR reference" onchange="filterIssuedPos()" class="w-full bg-surface-container-lowest text-on-surface border border-outline-variant rounded px-2.5 py-1.5 text-body-sm focus:border-primary focus:ring-0">
                 <option value="all" selected>All PRs</option>
-                <option value="K/PR/0001">K/PR/0001</option>
-                <option value="K/PR/0002">K/PR/0002</option>
-                <option value="K/PR/0004">K/PR/0004</option>
               </select>
             </label>
 
@@ -2202,7 +1770,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             </div>
             <div class="flex flex-col">
               <span id="poprev-company-name" class="font-headline text-title-md text-surface tracking-tight uppercase" data-design-text-token="title-md">KRISHI INFRATECH</span>
-              <span id="poprev-company-sub" class="text-label-sm text-surface" data-design-text-token="label-sm">GSTIN: 37AAKCK1234F1Z5</span>
+              <span id="poprev-company-sub" class="text-label-sm text-surface" data-design-text-token="label-sm">GSTIN: —</span>
             </div>
           </div>
 
@@ -2318,10 +1886,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <span data-design-text-token="label-md">Bulk Match PDFs</span>
               <input id="inv-bulk-pdf-input" type="file" accept="application/pdf" multiple class="sr-only" onchange="handleInvBulkPdfs(this)">
             </label>
-            <button type="button" onclick="loadSampleInvImport()" class="inline-flex items-center gap-1.5 bg-surface-container text-on-surface border border-outline-variant px-3 py-1.5 rounded font-title text-label-md hover:bg-surface-container-high">
-              <span class="material-symbols-outlined text-[15px]" aria-hidden="true">playlist_add</span>
-              <span data-design-text-token="label-md">Load Sample Invoices (2)</span>
-            </button>
+            
             <span id="inv-import-file-name" class="text-label-sm text-on-surface-variant font-mono" data-design-text-token="label-sm">No file selected</span>
           </div>
 
@@ -2385,7 +1950,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
             <div class="flex items-center justify-between text-label-sm text-on-surface-variant border-t border-outline-variant pt-gutter-xs">
               <span id="grn-vendor-label" data-design-text-token="label-sm">Vendor: Tirupati Infra Traders</span>
-              <span id="grn-site-contact" class="tabular-nums" data-design-text-token="label-sm">Ramesh, 9848123456</span>
+              <span id="grn-site-contact" class="tabular-nums" data-design-text-token="label-sm">—</span>
             </div>
           </section>
 
@@ -2413,10 +1978,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                   </tr>
                 </thead>
                 <tbody id="grn-items-body" class="divide-y divide-outline-variant">
-                  <tr data-cat="Steel" data-unit="MT" data-po="3">
-                    <td class="py-1.5 pr-1 text-body-sm text-on-surface"><span data-design-text-token="body-sm">TMT Steel · 8 mm</span></td>
-                    <td class="py-1.5 px-1 text-body-sm text-on-surface-variant"><span data-design-text-token="body-sm">Steel</span></td>
-                    <td class="py-1.5 pl-1 text-body-sm text-on-surface-variant text-right tabular-nums"><span data-design-text-token="body-sm">3 MT</span></td>
+                  <tr>
+                    <td colspan="3" class="py-1.5 text-center text-label-sm text-on-surface-variant">Choose a PO and delivery location — ordered items will appear here.</td>
                   </tr>
                   <tr data-cat="Steel" data-unit="MT" data-po="6">
                     <td class="py-1.5 pr-1 text-body-sm text-on-surface"><span data-design-text-token="body-sm">TMT Steel · 12 mm</span></td>
@@ -2449,18 +2012,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                     </tr>
                   </thead>
                   <tbody id="grn-cat-totals-body" class="divide-y divide-outline-variant text-body-sm">
-                    <tr>
-                      <td class="px-2.5 py-1.5 text-body-sm text-on-surface"><span data-design-text-token="body-sm">Total Steel</span></td>
-                      <td class="px-2.5 py-1.5 text-body-sm text-on-surface-variant text-right tabular-nums"><span data-design-text-token="body-sm">9 MT</span></td>
-                      <td class="px-2.5 py-1.5 text-right"><input type="number" step="0.5" min="0" value="8.5" data-po="9" data-unit="MT" data-cat="Steel" aria-label="Total Steel received" oninput="updateCategoryQcBadge(this)" class="w-20 bg-surface-container-low text-on-surface border border-outline-variant rounded px-1.5 py-1 text-label-sm text-right tabular-nums focus:border-primary focus:ring-0"></td>
-                      <td class="px-2.5 py-1.5 text-right"><span class="cat-qc-badge text-label-sm text-error" data-design-text-token="label-sm">-0.5 QC</span></td>
-                    </tr>
-                    <tr>
-                      <td class="px-2.5 py-1.5 text-body-sm text-on-surface"><span data-design-text-token="body-sm">Total Cement</span></td>
-                      <td class="px-2.5 py-1.5 text-body-sm text-on-surface-variant text-right tabular-nums"><span data-design-text-token="body-sm">300 Bags</span></td>
-                      <td class="px-2.5 py-1.5 text-right"><input type="number" step="1" min="0" value="300" data-po="300" data-unit="Bags" data-cat="Cement" aria-label="Total Cement received" oninput="updateCategoryQcBadge(this)" class="w-20 bg-surface-container-low text-on-surface border border-outline-variant rounded px-1.5 py-1 text-label-sm text-right tabular-nums focus:border-primary focus:ring-0"></td>
-                      <td class="px-2.5 py-1.5 text-right"><span class="cat-qc-badge text-label-sm text-primary" data-design-text-token="label-sm">Pass</span></td>
-                    </tr>
+                    <tr><td colspan="4" class="px-2.5 py-3 text-center text-label-sm text-on-surface-variant">No category totals yet. Choose a PO and location first.</td></tr>
                   </tbody>
                 </table>
               </div>
@@ -2468,7 +2020,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
             <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
               <span data-design-text-token="label-md" class="text-label-md text-on-surface">QC / Short-Supply Remarks</span>
-              <input type="text" value="0.5 MT TMT 12mm rejected due to surface rust during site QC." class="w-full bg-surface-container-lowest text-on-surface placeholder-on-surface-variant border border-outline-variant rounded px-2 py-1.5 text-body-sm focus:border-primary focus:ring-0">
+              <input type="text" placeholder="Enter QC / short-supply remarks (optional)" class="w-full bg-surface-container-lowest text-on-surface placeholder-on-surface-variant border border-outline-variant rounded px-2 py-1.5 text-body-sm focus:border-primary focus:ring-0">
             </label>
           </section>
 
@@ -2485,7 +2037,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
               <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
                 <span data-design-text-token="label-md" class="text-label-md text-on-surface">Vendor GSTIN (Auto-filled)</span>
-                <input id="inv-gstin" type="text" readonly value="37AABCT8812K1Z9" class="w-full bg-surface-container text-on-surface-variant border border-outline-variant rounded px-2 py-1.5 font-mono text-mono-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <input id="inv-gstin" type="text" readonly placeholder="Auto from vendor" class="w-full bg-surface-container text-on-surface-variant border border-outline-variant rounded px-2 py-1.5 font-mono text-mono-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
               </label>
 
               <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
@@ -2517,24 +2069,24 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <div class="grid grid-cols-2 gap-gutter-sm">
               <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
                 <span data-design-text-token="label-md" class="text-label-md text-on-surface">DC No.</span>
-                <input id="inv-dc" type="text" value="DC/2026-884" placeholder="Delivery challan no." class="w-full bg-surface-container-lowest text-on-surface placeholder-on-surface-variant border border-outline-variant rounded px-2 py-1.5 font-mono text-mono-sm focus:border-primary focus:ring-0">
+                <input id="inv-dc" type="text" placeholder="Enter delivery challan no." class="w-full bg-surface-container-lowest text-on-surface placeholder-on-surface-variant border border-outline-variant rounded px-2 py-1.5 font-mono text-mono-sm focus:border-primary focus:ring-0">
               </label>
 
               <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
                 <span data-design-text-token="label-md" class="text-label-md text-on-surface">Weighbridge Slip No.</span>
-                <input id="inv-wb" type="text" value="WB/YRP/1092" placeholder="Weighbridge slip no." class="w-full bg-surface-container-lowest text-on-surface placeholder-on-surface-variant border border-outline-variant rounded px-2 py-1.5 font-mono text-mono-sm focus:border-primary focus:ring-0">
+                <input id="inv-wb" type="text" placeholder="Enter weighbridge slip no." class="w-full bg-surface-container-lowest text-on-surface placeholder-on-surface-variant border border-outline-variant rounded px-2 py-1.5 font-mono text-mono-sm focus:border-primary focus:ring-0">
               </label>
             </div>
 
             <div class="grid grid-cols-2 gap-gutter-sm">
               <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
                 <span data-design-text-token="label-md" class="text-label-md text-on-surface">E-Way Bill No. *</span>
-                <input id="inv-eway" type="text" required value="371009845122" class="w-full bg-surface-container-lowest text-on-surface border border-outline-variant rounded px-2 py-1.5 font-mono text-mono-sm tabular-nums focus:border-primary focus:ring-0">
+                <input id="inv-eway" type="text" placeholder="Enter e-way bill no." class="w-full bg-surface-container-lowest text-on-surface border border-outline-variant rounded px-2 py-1.5 font-mono text-mono-sm tabular-nums focus:border-primary focus:ring-0">
               </label>
 
               <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
                 <span data-design-text-token="label-md" class="text-label-md text-on-surface">Vehicle / LR No.</span>
-                <input type="text" value="AP 03 TX 4419" placeholder="Transport vehicle number" class="w-full bg-surface-container-lowest text-on-surface placeholder-on-surface-variant border border-outline-variant rounded px-2 py-1.5 font-mono text-mono-sm focus:border-primary focus:ring-0">
+                <input type="text" placeholder="Enter transport vehicle number" class="w-full bg-surface-container-lowest text-on-surface placeholder-on-surface-variant border border-outline-variant rounded px-2 py-1.5 font-mono text-mono-sm focus:border-primary focus:ring-0">
               </label>
             </div>
 
@@ -2542,12 +2094,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-sm">
               <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
                 <span data-design-text-token="label-md" class="text-label-md text-on-surface">Taxable Value (₹) *</span>
-                <input id="inv-taxable" type="number" min="0" required value="646102" oninput="recalcInvoiceTotal()" class="w-full bg-surface-container-lowest text-on-surface border border-outline-variant rounded px-2 py-1.5 font-mono text-mono-sm tabular-nums focus:border-primary focus:ring-0">
+                <input id="inv-taxable" type="number" min="0" placeholder="Enter taxable amount" oninput="recalcInvoiceTotal()" class="w-full bg-surface-container-lowest text-on-surface border border-outline-variant rounded px-2 py-1.5 font-mono text-mono-sm tabular-nums focus:border-primary focus:ring-0">
               </label>
 
               <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
                 <span data-design-text-token="label-md" class="text-label-md text-on-surface">GST Amount (₹) *</span>
-                <input id="inv-gst-amt" type="number" min="0" required value="116298" oninput="recalcInvoiceTotal()" class="w-full bg-surface-container-lowest text-on-surface border border-outline-variant rounded px-2 py-1.5 font-mono text-mono-sm tabular-nums focus:border-primary focus:ring-0">
+                <input id="inv-gst-amt" type="number" min="0" placeholder="Enter GST amount" oninput="recalcInvoiceTotal()" class="w-full bg-surface-container-lowest text-on-surface border border-outline-variant rounded px-2 py-1.5 font-mono text-mono-sm tabular-nums focus:border-primary focus:ring-0">
               </label>
 
               <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
@@ -2559,7 +2111,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <!-- Sign-off -->
             <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
               <span data-design-text-token="label-md" class="text-label-md text-on-surface">Received &amp; Verified By</span>
-              <input id="inv-verified-by" type="text" value="Ramesh Kumar (Site Engineer)" placeholder="Site engineer / storekeeper name" class="w-full bg-surface-container-lowest text-on-surface placeholder-on-surface-variant border border-outline-variant rounded px-2 py-1.5 text-body-sm focus:border-primary focus:ring-0">
+              <input id="inv-verified-by" type="text" placeholder="Enter site engineer / storekeeper name" class="w-full bg-surface-container-lowest text-on-surface placeholder-on-surface-variant border border-outline-variant rounded px-2 py-1.5 text-body-sm focus:border-primary focus:ring-0">
             </label>
           </section>
 
@@ -2615,7 +2167,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
           <input id="inv-editing-draft-id" type="hidden" value>
           <p id="grn-submit-msg" class="hidden text-label-sm text-primary text-center" data-design-text-token="label-sm">
-            Invoice TIT/INV/2026-412 submitted for accounts approval.
+            Invoice submitted for accounts approval.
           </p>
         </form>
 
@@ -2668,11 +2220,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <span class="text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Vendor</span>
               <select id="inv-vendor-filter" aria-label="Filter received invoices by vendor" onchange="filterReceivedInvs()" class="w-full bg-surface-container-lowest text-on-surface border border-outline-variant rounded px-2.5 py-1.5 text-body-sm focus:border-primary focus:ring-0">
                 <option value="all" selected>All vendors</option>
-                <option value="Tirupati Infra Traders">Tirupati Infra Traders</option>
-                <option value="Sri Sai Steel &amp; Alloys">Sri Sai Steel &amp; Alloys</option>
-                <option value="Kaveri Cement Distributors">Kaveri Cement Distributors</option>
-                <option value="Balaji Pipes &amp; Fittings">Balaji Pipes &amp; Fittings</option>
-                <option value="Deccan Safety Supplies">Deccan Safety Supplies</option>
               </select>
             </label>
 
@@ -2680,11 +2227,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <span class="text-label-sm text-on-surface-variant" data-design-text-token="label-sm">PO Ref</span>
               <select id="inv-po-filter" aria-label="Filter received invoices by PO reference" onchange="filterReceivedInvs()" class="w-full bg-surface-container-lowest text-on-surface border border-outline-variant rounded px-2.5 py-1.5 text-body-sm focus:border-primary focus:ring-0">
                 <option value="all" selected>All POs</option>
-                <option value="K/PO/0001">K/PO/0001</option>
-                <option value="K/PO/0002">K/PO/0002</option>
-                <option value="K/PO/0003">K/PO/0003</option>
-                <option value="K/PO/0004">K/PO/0004</option>
-                <option value="K/PO/0005">K/PO/0005</option>
               </select>
             </label>
 
@@ -2782,7 +2324,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                 <h2 class="font-headline text-title-md text-on-surface">
                   <span data-design-text-token="title-md">Payment Entry Details</span>
                 </h2>
-                <span class="font-mono text-mono-sm text-on-surface-variant bg-surface-container border border-outline-variant rounded px-2 py-0.5" data-design-text-token="mono-sm">TIT/INV/2026-412</span>
+                <span class="font-mono text-mono-sm text-on-surface-variant bg-surface-container border border-outline-variant rounded px-2 py-0.5" data-design-text-token="mono-sm">—</span>
               </div>
 
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
@@ -2822,24 +2364,24 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
                 <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
                   <span data-design-text-token="label-md" class="text-label-md text-on-surface">Debit Note (₹)</span>
-                  <input id="pay-debit" type="number" min="0" value="34810" oninput="recalcPaymentBalance()" class="w-full bg-surface-container-lowest text-on-surface border border-outline-variant rounded px-2 py-1.5 font-mono text-mono-sm tabular-nums focus:border-primary focus:ring-0">
+                  <input id="pay-debit" type="number" min="0" placeholder="0" oninput="recalcPaymentBalance()" class="w-full bg-surface-container-lowest text-on-surface border border-outline-variant rounded px-2 py-1.5 font-mono text-mono-sm tabular-nums focus:border-primary focus:ring-0">
                 </label>
               </div>
 
               <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-sm">
                 <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
                   <span data-design-text-token="label-md" class="text-label-md text-on-surface">PDC No.</span>
-                  <input id="pay-pdc-no" type="text" value="CHQ-448921" placeholder="Cheque / PDC No." class="w-full bg-surface-container-lowest text-on-surface placeholder-on-surface-variant border border-outline-variant rounded px-2 py-1.5 font-mono text-mono-sm focus:border-primary focus:ring-0">
+                  <input id="pay-pdc-no" type="text" placeholder="Enter cheque / PDC no." class="w-full bg-surface-container-lowest text-on-surface placeholder-on-surface-variant border border-outline-variant rounded px-2 py-1.5 font-mono text-mono-sm focus:border-primary focus:ring-0">
                 </label>
 
                 <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
                   <span data-design-text-token="label-md" class="text-label-md text-on-surface">PDC Value (₹)</span>
-                  <input id="pay-pdc-val" type="number" min="0" value="300000" oninput="recalcPaymentBalance()" class="w-full bg-surface-container-lowest text-on-surface border border-outline-variant rounded px-2 py-1.5 font-mono text-mono-sm tabular-nums focus:border-primary focus:ring-0">
+                  <input id="pay-pdc-val" type="number" min="0" placeholder="0" oninput="recalcPaymentBalance()" class="w-full bg-surface-container-lowest text-on-surface border border-outline-variant rounded px-2 py-1.5 font-mono text-mono-sm tabular-nums focus:border-primary focus:ring-0">
                 </label>
 
                 <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
                   <span data-design-text-token="label-md" class="text-label-md text-on-surface">Balance (₹)</span>
-                  <input id="pay-balance" type="text" readonly value="₹2,27,590" class="w-full bg-surface-container text-primary border border-outline-variant rounded px-2 py-1.5 font-mono text-mono-sm tabular-nums focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                  <input id="pay-balance" type="text" readonly placeholder="₹0" class="w-full bg-surface-container text-primary border border-outline-variant rounded px-2 py-1.5 font-mono text-mono-sm tabular-nums focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
                 </label>
               </div>
 
@@ -2881,7 +2423,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                 </button>
               </div>
               <p id="pay-saved-msg" class="hidden text-label-sm text-primary text-center" data-design-text-token="label-sm">
-                Payment record updated for TIT/INV/2026-412.
+                Payment record updated.
               </p>
             </section>
           </form>
@@ -2912,11 +2454,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <span class="text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Vendor</span>
               <select id="pay-vendor-filter" aria-label="Filter payment ledger by vendor" onchange="filterPaymentLedger()" class="w-full bg-surface-container-lowest text-on-surface border border-outline-variant rounded px-2.5 py-1.5 text-body-sm focus:border-primary focus:ring-0">
                 <option value="all" selected>All vendors</option>
-                <option value="Tirupati Infra Traders">Tirupati Infra Traders</option>
-                <option value="Sri Sai Steel &amp; Alloys">Sri Sai Steel &amp; Alloys</option>
-                <option value="Kaveri Cement Distributors">Kaveri Cement Distributors</option>
-                <option value="Balaji Pipes &amp; Fittings">Balaji Pipes &amp; Fittings</option>
-                <option value="Deccan Safety Supplies">Deccan Safety Supplies</option>
               </select>
             </label>
 
@@ -3031,9 +2568,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <span class="text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Vendor</span>
             <select id="pdc-vendor-filter" onchange="filterPdcRows()" class="w-full bg-surface-container-lowest text-on-surface border border-outline-variant rounded px-2.5 py-1.5 text-body-sm focus:border-primary focus:ring-0">
               <option value="all" selected>All vendors</option>
-              <option value="Tirupati Infra Traders">Tirupati Infra Traders</option>
-              <option value="Balaji Steel &amp; Cement">Balaji Steel &amp; Cement</option>
-              <option value="Sri Sai Pipes &amp; Fittings">Sri Sai Pipes &amp; Fittings</option>
             </select>
           </label>
           <label class="flex flex-col gap-1">
@@ -3301,11 +2835,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <div class="grid grid-cols-2 gap-gutter-sm">
               <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
                 <span data-design-text-token="label-md" class="text-label-md text-on-surface">Project Name</span>
-                <input id="proj-name" type="text" placeholder="e.g. LC-37, (Tirupati)" class="w-full bg-surface-container-lowest text-on-surface placeholder-on-surface-variant border border-outline-variant rounded px-2 py-1.5 text-body-sm focus:border-primary focus:ring-0">
+                <input id="proj-name" type="text" placeholder="Enter project name" class="w-full bg-surface-container-lowest text-on-surface placeholder-on-surface-variant border border-outline-variant rounded px-2 py-1.5 text-body-sm focus:border-primary focus:ring-0">
               </label>
               <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
                 <span data-design-text-token="label-md" class="text-label-md text-on-surface">Billing GSTIN</span>
-                <input id="proj-gstin" type="text" placeholder="37AAKCK1234F1Z5" class="w-full bg-surface-container-lowest text-on-surface placeholder-on-surface-variant border border-outline-variant rounded px-2 py-1.5 font-mono text-mono-sm focus:border-primary focus:ring-0">
+                <input id="proj-gstin" type="text" placeholder="Enter GSTIN" class="w-full bg-surface-container-lowest text-on-surface placeholder-on-surface-variant border border-outline-variant rounded px-2 py-1.5 font-mono text-mono-sm focus:border-primary focus:ring-0">
               </label>
             </div>
 
@@ -3444,7 +2978,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               </label>
               <label class="flex flex-col gap-gutter-xs">
                 <span data-design-text-token="label-md" class="text-label-md text-on-surface">Default Units (Comma-separated)</span>
-                <input id="mat-units" type="text" value="MT, Bags, Mtr, Nos" placeholder="e.g. MT, Bags, Mtr, Nos" class="w-full bg-surface-container-lowest text-on-surface placeholder-on-surface-variant border border-outline-variant rounded px-2 py-1.5 text-body-sm focus:border-primary focus:ring-0">
+                <input id="mat-units" type="text" placeholder="Enter units, e.g. MT, Bags, Nos" class="w-full bg-surface-container-lowest text-on-surface placeholder-on-surface-variant border border-outline-variant rounded px-2 py-1.5 text-body-sm focus:border-primary focus:ring-0">
               </label>
             </div>
             <button type="submit" class="w-full inline-flex items-center justify-center gap-1.5 bg-primary-container text-on-primary-container px-3 py-2 rounded font-title text-title-sm hover:opacity-90">
@@ -3488,15 +3022,15 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-sm">
               <label class="flex flex-col gap-gutter-xs">
                 <span data-design-text-token="label-md" class="text-label-md text-on-surface">Phone</span>
-                <input id="vendor-phone-input" type="tel" placeholder="+91 98480 00000" class="w-full bg-surface-container-lowest text-on-surface placeholder-on-surface-variant border border-outline-variant rounded px-2 py-1.5 text-body-sm tabular-nums focus:border-primary focus:ring-0">
+                <input id="vendor-phone-input" type="tel" placeholder="Enter mobile number" class="w-full bg-surface-container-lowest text-on-surface placeholder-on-surface-variant border border-outline-variant rounded px-2 py-1.5 text-body-sm tabular-nums focus:border-primary focus:ring-0">
               </label>
               <label class="flex flex-col gap-gutter-xs">
                 <span data-design-text-token="label-md" class="text-label-md text-on-surface">City</span>
-                <input id="vendor-city-input" type="text" placeholder="Tirupati" class="w-full bg-surface-container-lowest text-on-surface placeholder-on-surface-variant border border-outline-variant rounded px-2 py-1.5 text-body-sm focus:border-primary focus:ring-0">
+                <input id="vendor-city-input" type="text" placeholder="Enter city" class="w-full bg-surface-container-lowest text-on-surface placeholder-on-surface-variant border border-outline-variant rounded px-2 py-1.5 text-body-sm focus:border-primary focus:ring-0">
               </label>
               <label class="flex flex-col gap-gutter-xs">
                 <span data-design-text-token="label-md" class="text-label-md text-on-surface">GSTIN</span>
-                <input id="vendor-gstin-input" type="text" placeholder="37AABCT8812K1Z9" class="w-full bg-surface-container-lowest text-on-surface placeholder-on-surface-variant border border-outline-variant rounded px-2 py-1.5 font-mono text-mono-sm focus:border-primary focus:ring-0">
+                <input id="vendor-gstin-input" type="text" placeholder="Enter GSTIN" class="w-full bg-surface-container-lowest text-on-surface placeholder-on-surface-variant border border-outline-variant rounded px-2 py-1.5 font-mono text-mono-sm focus:border-primary focus:ring-0">
               </label>
             </div>
             <label class="flex flex-col gap-gutter-xs">
@@ -3740,7 +3274,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               </label>
               <label class="flex flex-col gap-1">
                 <span class="text-label-md text-on-surface" data-design-text-token="label-md">Mobile / Email *</span>
-                <input id="new-user-contact" type="text" required placeholder="+91 98480 00000" class="w-full bg-surface-container-lowest text-on-surface placeholder-on-surface-variant border border-outline-variant rounded px-2.5 py-1.5 text-body-sm focus:border-primary focus:ring-0">
+                <input id="new-user-contact" type="text" required placeholder="Enter mobile number" class="w-full bg-surface-container-lowest text-on-surface placeholder-on-surface-variant border border-outline-variant rounded px-2.5 py-1.5 text-body-sm focus:border-primary focus:ring-0">
               </label>
               <label class="flex flex-col gap-1">
                 <span class="text-label-md text-on-surface" data-design-text-token="label-md">Username *</span>
@@ -3787,8 +3321,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <span class="text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Project</span>
             <select id="user-project-filter" onchange="filterAdminUsers()" class="w-full bg-surface-container-lowest text-on-surface border border-outline-variant rounded px-2.5 py-1.5 text-body-sm focus:border-primary focus:ring-0">
               <option value="all" selected>All projects</option>
-              <option value="LC-36 (Yerpedu)">LC-36 (Yerpedu)</option>
-              <option value="LC-37 (Tirupati)">LC-37 (Tirupati)</option>
               <option value="All Projects">All Projects</option>
               <option value="Head Office">Head Office</option>
             </select>
@@ -3882,10 +3414,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <span class="text-label-sm text-on-surface-variant" data-design-text-token="label-sm">User</span>
             <select id="audit-user-filter" onchange="filterAuditLogs()" class="w-full bg-surface-container-lowest text-on-surface border border-outline-variant rounded px-2.5 py-1.5 text-body-sm focus:border-primary focus:ring-0">
               <option value="all" selected>All users</option>
-              <option value="K. Srinivas">K. Srinivas</option>
-              <option value="Venkatesh R.">Venkatesh R.</option>
-              <option value="Ramesh Kumar">Ramesh Kumar</option>
-              <option value="Anitha Reddy">Anitha Reddy</option>
             </select>
           </label>
         </div>
@@ -4032,7 +3560,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             </label>
             <label class="flex flex-col gap-1">
               <span class="text-label-md text-on-surface" data-design-text-token="label-md">Subtitle *</span>
-              <input id="portal-brand-subtitle-input" type="text" value="Procurement Portal · K/PR/0001" oninput="applyPortalBranding(false)" class="w-full bg-surface-container-lowest text-on-surface border border-outline-variant rounded px-2.5 py-1.5 text-body-sm focus:border-primary focus:ring-0">
+              <input id="portal-brand-subtitle-input" type="text" value="Procurement Portal" oninput="applyPortalBranding(false)" class="w-full bg-surface-container-lowest text-on-surface border border-outline-variant rounded px-2.5 py-1.5 text-body-sm focus:border-primary focus:ring-0">
             </label>
           </div>
           <p id="portal-branding-saved-msg" class="hidden text-label-sm text-primary" data-design-text-token="label-sm">Company branding updated across sidebar, mobile header, and login page.</p>
@@ -4193,7 +3721,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           </div>
           <div class="flex flex-col">
             <span id="dyn-rec-company-name" class="font-headline text-title-md text-surface tracking-tight uppercase" data-design-text-token="title-md">KRISHI INFRATECH</span>
-            <span id="dyn-rec-company-sub" class="text-label-sm text-surface" data-design-text-token="label-sm">GSTIN: 37AAKCK1234F1Z5</span>
+            <span id="dyn-rec-company-sub" class="text-label-sm text-surface" data-design-text-token="label-sm">GSTIN: —</span>
           </div>
         </div>
 
@@ -4237,7 +3765,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           </div>
           <div class="flex flex-col min-w-0">
             <span id="login-company-name" class="font-headline text-title-md text-on-surface truncate" data-design-text-token="title-md">KRISHI INFRATECH</span>
-            <span id="login-company-subtitle" class="text-label-sm text-primary truncate" data-design-text-token="label-sm">Procurement Portal · K/PR/0001</span>
+            <span id="login-company-subtitle" class="text-label-sm text-primary truncate" data-design-text-token="label-sm">Procurement Portal</span>
           </div>
         </div>
         <button id="login-close-btn" type="button" onclick="closeLoginModal()" class="text-on-surface-variant hover:text-on-surface p-1 rounded" aria-label="Close login">
@@ -5252,12 +4780,35 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       refreshPrSiteDropdowns();
       refreshGrnLocationDropdown();
     }
+    function refreshFilterDropdowns() {
+      try {
+        const prOpts = Array.from(document.querySelectorAll('#submitted-pr-tbody tr')).map(tr => {
+          const tds = tr.querySelectorAll('td');
+          return tds[1] ? tds[1].textContent.trim() : '';
+        }).filter(Boolean);
+        const poOpts = Array.from(document.querySelectorAll('#issued-po-tbody tr')).map(tr => {
+          const tds = tr.querySelectorAll('td');
+          return tds[1] ? tds[1].textContent.trim() : '';
+        }).filter(Boolean);
+        const setOpts = (id, firstText, values) => {
+          const sel = document.getElementById(id);
+          if (!sel) return;
+          const cur = sel.value;
+          const unique = Array.from(new Set(values));
+          sel.innerHTML = '<option value="all">' + firstText + '</option>' + unique.map(v => '<option value="' + String(v).replace(/"/g, '&quot;') + '">' + String(v).replace(/</g, '&lt;') + '</option>').join('');
+          sel.value = unique.includes(cur) ? cur : 'all';
+        };
+        setOpts('po-pr-filter', 'All PRs', prOpts);
+        setOpts('inv-po-filter', 'All POs', poOpts);
+      } catch (e) {}
+    }
     function refreshAllDropdowns() {
       if (typeof refreshProjectDropdowns === 'function') refreshProjectDropdowns();
       if (typeof refreshEnquiryPrDropdown === 'function') refreshEnquiryPrDropdown();
       if (typeof refreshInvoicePoDropdown === 'function') refreshInvoicePoDropdown();
       if (typeof refreshPaymentInvoiceDropdown === 'function') refreshPaymentInvoiceDropdown();
       if (typeof syncMasterVendorsToDropdowns === 'function') syncMasterVendorsToDropdowns();
+      if (typeof refreshFilterDropdowns === 'function') refreshFilterDropdowns();
       if (typeof refreshPermissionsRoleDropdown === 'function') refreshPermissionsRoleDropdown();
       if (typeof refreshEnquiryItemsFromPr === 'function') refreshEnquiryItemsFromPr();
       if (typeof refreshReportFilterDropdowns === 'function') refreshReportFilterDropdowns();
@@ -6411,7 +5962,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         const nextIdx = tbody.querySelectorAll('tr').length + 1;
         const tr = document.createElement('tr');
         tr.dataset.status = 'Open';
-        tr.dataset.project = projectText.split(',')[0].split(' ')[0].trim() || 'LC-36';
+        tr.dataset.project = projectText.split(',')[0].split(' ')[0].trim() || '';
         tr.dataset.categories = catStr;
         tr.dataset.date = prDate;
         tr.dataset.itemsJson = JSON.stringify(snap.rows);
@@ -6639,36 +6190,30 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     // =========================================================================
     const poData = {
       po1: {
-        number: 'K/PO/0001',
-        categories: 'Supplier · Steel & Cement',
-        quoteRef: 'Quote: TIT/Q/2026-19',
-        vendorName: 'Tirupati Infra Traders',
-        vendorMeta: 'Yerpedu · +91 98480 44556 · GSTIN: 37AABCT8812K1Z9',
-        count: '3 items',
-        rows: [
-          ['TMT Steel · 8 mm', 'Steel', '5 MT', '₹60,200', 18, 301000, '₹3,01,000'],
-          ['TMT Steel · 12 mm', 'Steel', '10 MT', '₹59,000', 18, 590000, '₹5,90,000'],
-          ['OPC Cement · 53 Grade', 'Cement', '500 Bags', '₹360', 28, 180000, '₹1,80,000']
-        ],
-        freightNum: 4500,
-        freight: '₹4,500'
+        number: '',
+        categories: 'Supplier',
+        quoteRef: 'Quote: —',
+        vendorName: '—',
+        vendorMeta: '—',
+        count: '0 items',
+        rows: [],
+        freightNum: 0,
+        freight: '₹0'
       },
       po2: {
-        number: 'K/PO/0002',
-        categories: 'Supplier · Steel',
-        quoteRef: 'Quote: SSSA/Q/2026-84',
-        vendorName: 'Sri Sai Steel & Alloys',
-        vendorMeta: 'Tirupati · +91 98480 11223 · GSTIN: 37AABCS1429B1Z2',
-        count: '1 item',
-        rows: [
-          ['TMT Steel · 16 mm', 'Steel', '15 MT', '₹57,500', 18, 862500, '₹8,62,500']
-        ],
+        number: '',
+        categories: 'Supplier',
+        quoteRef: 'Quote: —',
+        vendorName: '—',
+        vendorMeta: '—',
+        count: '0 items',
+        rows: [],
         freightNum: 0,
         freight: '₹0'
       }
     };
 
-    let currentFreight = 4500;
+    let currentFreight = 0;
 
     function formatInr(n) {
       return '₹' + Math.round(n).toLocaleString('en-IN');
@@ -6826,7 +6371,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       const inputs = quoteForm ? Array.from(quoteForm.querySelectorAll('input[type="text"]')) : [];
       const values = inputs.map(i => i.value);
       const quoteNo = (values[0] || '').trim() || `Q-DRAFT-${enqDraftSeq}`;
-      const quoteDate = (values[1] || '').trim() || '12-12-2026';
+      const quoteDate = (values[1] || '').trim() || '';
       const leadTime = (values[2] || '').trim() || '3 Days';
       const vendor = getSelectedEnqVendor();
       const editInput = document.getElementById('enq-editing-draft-id');
@@ -6952,8 +6497,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       const poNo = document.getElementById('po-number')?.value.trim() || `K/PO/DRAFT-${poDraftSeq}`;
       const poDate = document.getElementById('po-date-input')?.value.trim() || '';
       const deliveryBy = document.getElementById('po-delivery-by-input')?.value.trim() || '';
-      const vendor = document.getElementById('vendor-name')?.textContent.trim() || 'Tirupati Infra Traders';
-      const grandTotal = document.getElementById('po-grand-total')?.textContent.trim() || '₹12,86,280';
+      const vendor = document.getElementById('vendor-name')?.textContent.trim() || '';
+      const grandTotal = document.getElementById('po-grand-total')?.textContent.trim() || '₹0';
       const advPay = document.getElementById('po-advance-payment')?.value || '';
       const pdcNo = document.getElementById('po-pdc-cheque')?.value || '';
       const pdcVal = document.getElementById('po-pdc-value')?.value || '';
@@ -7050,7 +6595,15 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
     function updatePoNumberInput() {
       const poInp = document.getElementById('po-number');
-      if (poInp) poInp.value = `${poNumberingState.prefix}${String(poNumberingState.nextNum).padStart(4, '0')}`;
+      if (poInp) {
+        // Show the next PO number only as a placeholder suggestion; the
+        // field stays empty until a real (pending/issued) PO sets it.
+        const _suggested = `${poNumberingState.prefix}${String(poNumberingState.nextNum).padStart(4, '0')}`;
+        const _cur = (poInp.value || '').trim();
+        const _expectedPrev = `${poNumberingState.prefix}${String((parseInt(poNumberingState.nextNum, 10) || 1) - 1).padStart(4, '0')}`;
+        if (!_cur || _cur === _expectedPrev) poInp.value = '';
+        poInp.placeholder = 'Next: ' + _suggested;
+      }
       const startInp = document.getElementById('master-po-start-num');
       if (startInp) startInp.value = poNumberingState.nextNum;
     }
@@ -7069,10 +6622,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         editInput.value = '';
         renderPoDrafts();
       }
-      const poNo = document.getElementById('po-number')?.value.trim() || 'K/PO/0001';
-      const vendor = document.getElementById('vendor-name')?.textContent.trim() || 'Tirupati Infra Traders';
+      const poNo = window.__pendingPoNo || document.getElementById('po-number')?.value.trim() || `${poNumberingState.prefix}${String(poNumberingState.nextNum).padStart(4, '0')}`;
+      const vendor = document.getElementById('vendor-name')?.textContent.trim() || '';
       const grandTotalEl = document.getElementById('po-grand-total') || document.getElementById('po-total-val');
-      const grandTotal = grandTotalEl?.textContent.trim() || '₹1,25,000';
+      const grandTotal = grandTotalEl?.textContent.trim() || '₹0';
       const prRef = (window.__poSelection && window.__poSelection.prNo) || document.getElementById('enq-pr-select')?.value || '—';
       const _pad = (x) => String(x).padStart(2, '0');
       const _today = `${_pad(new Date().getDate())}-${_pad(new Date().getMonth() + 1)}-${new Date().getFullYear()}`;
@@ -7226,7 +6779,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     // =========================================================================
     const locItems = {
       loc1: {
-        contact: 'Ramesh, 9848123456',
+        contact: '—',
         rows: [
           ['TMT Steel · 8 mm', '3 MT', 3, 3, '0.5'],
           ['TMT Steel · 12 mm', '6 MT', 6, 5.5, '0.5'],
@@ -7234,7 +6787,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         ]
       },
       loc2: {
-        contact: 'Suresh, 9848155667',
+        contact: '—',
         rows: [
           ['TMT Steel · 8 mm', '2 MT', 2, 2, '0.5'],
           ['TMT Steel · 12 mm', '4 MT', 4, 4, '0.5'],
@@ -7468,13 +7021,13 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       }
       const invNo = document.getElementById('inv-no')?.value.trim() || `INV-DRAFT-${invDraftSeq}`;
       const invDate = document.getElementById('inv-date')?.value.trim() || '';
-      const poRef = poSel?.value || 'K/PO/0001';
+      const poRef = poSel?.value || '';
       const locKey = locSel?.value || 'loc1';
-      const locLabel = locSel?.selectedOptions?.[0]?.textContent.trim() || 'LC-36 — Main Site';
+      const locLabel = locSel?.selectedOptions?.[0]?.textContent.trim() || '';
       const eway = document.getElementById('inv-eway')?.value || '';
       const taxable = document.getElementById('inv-taxable')?.value || '';
       const gstAmt = document.getElementById('inv-gst-amt')?.value || '';
-      const invAmt = document.getElementById('inv-amt')?.value || '₹7,62,400';
+      const invAmt = document.getElementById('inv-amt')?.value || '₹0';
       const verifiedBy = document.getElementById('inv-verified-by')?.value || '';
       const editInput = document.getElementById('inv-editing-draft-id');
       const editingId = editInput?.value || '';
@@ -7545,7 +7098,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         editInput.value = '';
         renderInvDrafts();
       }
-      const invNo = document.getElementById('inv-no')?.value.trim() || 'TIT/INV/2026-412';
+      const invNo = document.getElementById('inv-no')?.value.trim() || '';
       const msg = document.getElementById('grn-submit-msg');
       msg.textContent = `Invoice ${invNo} submitted for accounts approval.`;
       msg.classList.remove('hidden');
@@ -7635,7 +7188,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       const advRaw = document.getElementById('po-advance-payment')?.value.trim();
       const pdcNoRaw = document.getElementById('po-pdc-cheque')?.value.trim();
       const pdcValRaw = document.getElementById('po-pdc-value')?.value.trim();
-      const poNo = document.getElementById('po-number')?.value.trim() || 'K/PO/0001';
+      const poNo = document.getElementById('po-number')?.value.trim() || '';
 
       if (advRaw !== '' && advRaw !== undefined) {
         paymentInvoices.inv1.adv = parseFloat(advRaw) || 0;
@@ -7848,7 +7401,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     function addProject() {
       const name = document.getElementById('proj-name').value.trim();
       const entity = document.getElementById('proj-entity').value.trim() || 'Krishi Infratech';
-      const gstin = document.getElementById('proj-gstin').value.trim() || '37AAKCK1234F1Z5';
+      const gstin = document.getElementById('proj-gstin').value.trim() || '';
       const address = document.getElementById('proj-address').value.trim() || 'Registered address';
       if (!name) return;
 
@@ -7968,7 +7521,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
     function saveLocationItem() {
       const projSel = document.getElementById('ml-loc-project-select');
-      const projectLabel = projSel?.selectedOptions?.[0]?.textContent?.trim() || 'LC-36, (Yerpedu)';
+      const projectLabel = projSel?.selectedOptions?.[0]?.textContent?.trim() || '';
       const name = document.getElementById('loc-name-input')?.value.trim();
       const address = document.getElementById('loc-address-input')?.value.trim() || 'Site delivery address';
       const contact = document.getElementById('loc-contact-input')?.value.trim() || 'Site Engineer';
@@ -8418,7 +7971,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       document.getElementById('edit-user-row-idx').value = String(idx);
       document.getElementById('new-user-name').value = cells[2]?.textContent.trim() || '';
       document.getElementById('new-user-role').value = tr.dataset.role || 'Site Engineer';
-      document.getElementById('new-user-project').value = tr.dataset.project || 'LC-36 (Yerpedu)';
+      document.getElementById('new-user-project').value = tr.dataset.project || '';
       document.getElementById('new-user-username').value = tr.dataset.username || cells[5]?.textContent.trim() || '';
       document.getElementById('new-user-password').value = tr.dataset.password || cells[6]?.textContent.trim() || '';
       document.getElementById('new-user-contact').value = cells[7]?.textContent.trim() || '';
@@ -8444,7 +7997,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     function saveAdminUser() {
       const name = document.getElementById('new-user-name')?.value.trim();
       const role = document.getElementById('new-user-role')?.value || 'Site Engineer';
-      const project = document.getElementById('new-user-project')?.value || 'LC-36 (Yerpedu)';
+      const project = document.getElementById('new-user-project')?.value || '';
       const contact = document.getElementById('new-user-contact')?.value.trim();
       const username = document.getElementById('new-user-username')?.value.trim();
       const password = document.getElementById('new-user-password')?.value.trim();
@@ -8823,7 +8376,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         gstin: '37AAKCK1234F1Z5',
         docTitle: 'PURCHASE ORDER',
         prefix: 'K/PO/',
-        address: 'Main Road, Yerpedu, Tirupati, Andhra Pradesh - 517619',
+        address: '—',
         footer: 'Subject to Tirupati Jurisdiction. Supply must match approved PO specifications.',
         showGst: true,
         showSign: true,
@@ -8834,7 +8387,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         gstin: '37AAKCK1234F1Z5',
         docTitle: 'SITE REQUIREMENT SLIP',
         prefix: 'PR/',
-        address: 'Main Road, Yerpedu, Tirupati, Andhra Pradesh - 517619',
+        address: '—',
         footer: 'Internal site indent slip. Requires Procurement Head & Project Manager approval.',
         showGst: false,
         showSign: true,
@@ -8845,7 +8398,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         gstin: '37AAKCK1234F1Z5',
         docTitle: 'REQUEST FOR QUOTATION',
         prefix: 'ENQ/',
-        address: 'Main Road, Yerpedu, Tirupati, Andhra Pradesh - 517619',
+        address: '—',
         footer: 'Please quote unit rate, GST%, delivery timeline, and payment terms clearly.',
         showGst: true,
         showSign: true,
@@ -8856,7 +8409,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         gstin: '37AAKCK1234F1Z5',
         docTitle: 'GRN / QC RECEIPT',
         prefix: 'GRN/',
-        address: 'Main Road, Yerpedu, Tirupati, Andhra Pradesh - 517619',
+        address: '—',
         footer: 'Material received subject to site QC inspection and PO quantity verification.',
         showGst: true,
         showSign: true,
@@ -8867,7 +8420,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         gstin: '37AAKCK1234F1Z5',
         docTitle: 'PAYMENT VOUCHER',
         prefix: 'PAY/',
-        address: 'Main Road, Yerpedu, Tirupati, Andhra Pradesh - 517619',
+        address: '—',
         footer: 'Payment released against verified Tax Invoice and GRN clearance.',
         showGst: true,
         showSign: true,
@@ -9060,7 +8613,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
     function applyPortalBranding(showSavedMsg = true) {
       const name = document.getElementById('portal-brand-name-input')?.value.trim() || 'KRISHI INFRATECH';
-      const subtitle = document.getElementById('portal-brand-subtitle-input')?.value.trim() || 'Procurement Portal · K/PR/0001';
+      const subtitle = document.getElementById('portal-brand-subtitle-input')?.value.trim() || 'Procurement Portal';
       const initials = name.split(/\s+/).filter(Boolean).slice(0, 2).map(w => w[0].toUpperCase()).join('') || 'KI';
 
       ['sidebar-company-name', 'mobile-company-name', 'login-company-name'].forEach(id => {
@@ -9435,24 +8988,24 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       }) || cards[0];
       if (matched) {
         return {
-          entity: (matched.dataset.entity || 'Krishi Infratech').trim(),
-          gstin: (matched.dataset.gstin || '37AAKCK1234F1Z5').trim(),
-          address: (matched.dataset.address || 'Main Road, Yerpedu, Tirupati, Andhra Pradesh - 517619').trim()
+          entity: (matched.dataset.entity || '').trim(),
+          gstin: (matched.dataset.gstin || '').trim(),
+          address: (matched.dataset.address || '').trim()
         };
       }
       return {
-        entity: 'Krishi Infratech',
-        gstin: '37AAKCK1234F1Z5',
-        address: 'Main Road, Yerpedu, Tirupati, Andhra Pradesh - 517619'
+        entity: '',
+        gstin: '',
+        address: '—'
       };
     }
 
     function applyReceiptHeaderSettings(domPrefix, cfg, fallbackTitle, projectHint) {
       const projBilling = getProjectBillingForReceipt(projectHint);
-      const company = (cfg?.companyName || projBilling.entity || 'Krishi Infratech').trim();
+      const company = (cfg?.companyName || projBilling.entity || '').trim();
       const gstin = projBilling.gstin || (cfg?.gstin || '').trim();
       const title = (cfg?.docTitle || fallbackTitle || 'DOCUMENT').trim();
-      const addr = projBilling.address || (cfg?.address || 'Main Road, Yerpedu, Tirupati, Andhra Pradesh - 517619').trim();
+      const addr = projBilling.address || (cfg?.address || '—').trim();
       const footer = (cfg?.footer || '').trim();
       const showGst = cfg?.showGst !== false;
       const showSign = cfg?.showSign !== false;
@@ -9630,9 +9183,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       const cfg = (typeof receiptSettingsStore !== 'undefined' && receiptSettingsStore.enq) ? receiptSettingsStore.enq : {};
       const panel = document.getElementById('panel-enq');
       const prSelect = document.getElementById('enq-pr-select') || panel?.querySelector('select');
-      const prText = prSelect?.selectedOptions?.[0]?.textContent?.trim() || 'K/PR/0001 · LC-36, (Yerpedu)';
-      const prCode = prText.split('·')[0].trim() || 'K/PR/0001';
-      const projName = prText.split('·')[1]?.trim() || 'LC-36, (Yerpedu)';
+      const prText = prSelect?.selectedOptions?.[0]?.textContent?.trim() || '';
+      const prCode = prText.split('·')[0].trim() || '';
+      const projName = prText.split('·')[1]?.trim() || '';
       applyReceiptHeaderSettings('enq-rec', cfg, 'REQUEST FOR QUOTATION', projName);
       const dueInput = panel?.querySelector('input[value*="202"], input[placeholder*="dd-mm"]');
       const dueDate = dueInput?.value?.trim() || '—';
@@ -9706,16 +9259,16 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       const cfg = (typeof receiptSettingsStore !== 'undefined' && receiptSettingsStore.po) ? receiptSettingsStore.po : {};
       applyReceiptHeaderSettings('poprev', cfg, 'PURCHASE ORDER');
 
-      const poNo = document.getElementById('po-number')?.value.trim() || 'K/PO/0001';
+      const poNo = document.getElementById('po-number')?.value.trim() || '';
       const poDate = document.getElementById('po-date-input')?.value.trim() || '—';
       const deliveryBy = document.getElementById('po-delivery-by-input')?.value.trim() || '—';
 
-      const vendorName = document.getElementById('vendor-name')?.textContent.trim() || 'Tirupati Infra Traders';
+      const vendorName = document.getElementById('vendor-name')?.textContent.trim() || '';
       const vendorMeta = document.getElementById('vendor-meta')?.textContent.trim() || '';
-      const vendorQuote = document.getElementById('vendor-quote-ref')?.textContent.trim() || 'Quote: TIT/Q/2026-19';
+      const vendorQuote = document.getElementById('vendor-quote-ref')?.textContent.trim() || 'Quote: —';
       const payTerms = document.getElementById('po-gen-payment-terms')?.selectedOptions?.[0]?.textContent?.trim()
         || document.getElementById('po-gen-payment-terms')?.value
-        || 'Net 30 Days';
+        || '';
       const advPaid = parseFloat(document.getElementById('po-advance-payment')?.value || '0') || 0;
       const pdcChq = document.getElementById('po-pdc-cheque')?.value.trim() || '';
       const pdcVal = parseFloat(document.getElementById('po-pdc-value')?.value || '0') || 0;
@@ -9930,7 +9483,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         const prNo = document.getElementById('pr-number-input')?.value.trim() || inputs[1]?.value.trim() || `${cfg.prefix || 'PR/'}0001`;
         const prDate = inputs[2]?.value.trim() || '—';
         const neededBy = inputs[3]?.value.trim() || '—';
-        const project = form?.querySelector('#pr-project-select')?.selectedOptions?.[0]?.textContent?.trim() || 'LC-36, (Yerpedu)';
+        const project = form?.querySelector('#pr-project-select')?.selectedOptions?.[0]?.textContent?.trim() || '';
         applyReceiptHeaderSettings('dyn-rec', cfg, fallbackTitles[secKey] || 'RECEIPT', project);
 
         if (pill) pill.textContent = prNo;
@@ -9981,10 +9534,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             : '<p class="text-label-sm opacity-70 text-center py-2">No locations or line items entered yet.</p>';
         }
       } else if (secKey === 'inv') {
-        const poRef = document.getElementById('grn-po')?.value || 'K/PO/0001';
-        const locName = document.getElementById('grn-loc')?.selectedOptions?.[0]?.textContent?.trim() || 'LC-36 — Main Site';
+        const poRef = document.getElementById('grn-po')?.value || '';
+        const locName = document.getElementById('grn-loc')?.selectedOptions?.[0]?.textContent?.trim() || '';
         const siteContact = document.getElementById('grn-site-contact')?.textContent.trim() || '';
-        const invNo = document.getElementById('inv-no')?.value.trim() || 'TIT/INV/2026-412';
+        const invNo = document.getElementById('inv-no')?.value.trim() || '';
         const invDate = document.getElementById('inv-date')?.value.trim() || '—';
         const recvDate = document.getElementById('inv-recv-date')?.value.trim() || '—';
         const dcNo = document.getElementById('inv-dc')?.value.trim() || '—';
@@ -10059,7 +9612,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           `;
         }
       } else if (secKey === 'pay') {
-        const invLabel = document.getElementById('pay-invoice-select')?.selectedOptions?.[0]?.textContent?.trim() || 'TIT/INV/2026-412 · Tirupati Infra Traders';
+        const invLabel = document.getElementById('pay-invoice-select')?.selectedOptions?.[0]?.textContent?.trim() || '';
         const invTotal = parseFloat(document.getElementById('pay-inv-total')?.value || '0') || 0;
         const adv = parseFloat(document.getElementById('pay-advance')?.value || '0') || 0;
         const credit = parseFloat(document.getElementById('pay-credit')?.value || '0') || 0;
@@ -10287,7 +9840,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       const name = document.getElementById('vendor-name-input')?.value.trim();
       const cat = document.getElementById('vendor-cat-input')?.value || 'Steel';
       const phone = document.getElementById('vendor-phone-input')?.value.trim() || '';
-      const city = document.getElementById('vendor-city-input')?.value.trim() || 'Tirupati';
+      const city = document.getElementById('vendor-city-input')?.value.trim() || '';
       const gstin = document.getElementById('vendor-gstin-input')?.value.trim() || '—';
       const address = document.getElementById('vendor-address-input')?.value.trim() || city;
       if (!name) return;
@@ -10762,7 +10315,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         const parsed = parseSimpleCsvLines(e.target?.result || '');
         pendingPoImportRows = parsed.map((cols, i) => ({
           poNo: cols[0] || `K/PO/OLD-${i + 1}`,
-          vendor: cols[1] || 'Tirupati Infra Traders',
+          vendor: cols[1] || '',
           prRef: cols[2] || 'Legacy',
           orderDate: cols[3] || '01-11-2026',
           expDate: cols[4] || '10-11-2026',
@@ -10774,15 +10327,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       reader.readAsText(file);
     }
 
-    function loadSamplePoImport() {
-      const fnEl = document.getElementById('po-import-file-name');
-      if (fnEl) fnEl.textContent = 'legacy_pos_sample.csv';
-      pendingPoImportRows = [
-        { poNo: 'K/PO/0007', vendor: 'Tirupati Infra Traders', prRef: 'Legacy', orderDate: '22-11-2026', expDate: '30-11-2026', grandTotal: '₹6,84,200', status: 'Delivered' },
-        { poNo: 'K/PO/0008', vendor: 'Kaveri Cement Distributors', prRef: 'Legacy', orderDate: '28-11-2026', expDate: '05-12-2026', grandTotal: '₹3,92,500', status: 'Partially Delivered' }
-      ];
-      renderPoImportPreview();
-    }
+    function loadSamplePoImport() { pendingPoImportRows = []; renderPoImportPreview(); const el = document.getElementById('po-import-status'); if (el) { el.textContent = 'No sample data. Choose a CSV file to import.'; el.classList.remove('hidden'); } }
 
     function commitPoBulkImport() {
       const tbody = document.getElementById('issued-po-tbody');
@@ -10898,8 +10443,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           grnNo: cols[0] || `GRN/OLD-${i + 1}`,
           invNo: cols[1] || `INV/OLD-${i + 1}`,
           recvDate: cols[2] || '01-11-2026',
-          poRef: cols[3] || 'K/PO/0001',
-          vendor: cols[4] || 'Tirupati Infra Traders',
+          poRef: cols[3] || '',
+          vendor: cols[4] || '',
           totalAmt: cols[5] || '₹0',
           qcStatus: cols[6] || 'Pass',
           pdfName: cols[7] || ''
@@ -10909,15 +10454,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       reader.readAsText(file);
     }
 
-    function loadSampleInvImport() {
-      const fnEl = document.getElementById('inv-import-file-name');
-      if (fnEl) fnEl.textContent = 'legacy_invoices_sample.csv';
-      pendingInvImportRows = [
-        { grnNo: 'GRN/0006', invNo: 'TIT/INV/2026-380', recvDate: '25-11-2026', poRef: 'K/PO/0007', vendor: 'Tirupati Infra Traders', totalAmt: '₹6,84,200', qcStatus: 'Pass', pdfName: 'TIT_380.pdf' },
-        { grnNo: 'GRN/0007', invNo: 'KCD/INV/2026-061', recvDate: '30-11-2026', poRef: 'K/PO/0008', vendor: 'Kaveri Cement Distributors', totalAmt: '₹3,92,500', qcStatus: 'Pass', pdfName: '' }
-      ];
-      renderInvImportPreview();
-    }
+    function loadSampleInvImport() { pendingInvImportRows = []; renderInvImportPreview(); const el = document.getElementById('inv-import-status'); if (el) { el.textContent = 'No sample data. Choose a CSV/PDF files to import.'; el.classList.remove('hidden'); } }
 
     function commitInvBulkImport() {
       const tbody = document.getElementById('received-inv-tbody');
