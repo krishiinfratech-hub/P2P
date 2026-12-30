@@ -9658,13 +9658,27 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <span class="font-mono text-mono-sm text-surface">${escRecHtml(poRef)}</span>
             <span class="text-surface">Invoice No</span>
             <span class="font-mono text-mono-sm text-surface">${escRecHtml(invNo)}</span>
-            <span class="text-surface">Invoice / Recv Date</span>
-            <span class="text-surface tabular-nums">${escRecHtml(invDate)} / ${escRecHtml(recvDate)}</span>
-            <span class="text-surface">Delivery Site</span>
-            <span class="font-title text-surface">${escRecHtml(locName || '—')}${siteContact ? ' (' + escRecHtml(siteContact) + ')' : ''}</span>
+            <span class="text-surface">Invoice Date</span>
+            <span class="text-surface tabular-nums">${escRecHtml(invDate)}</span>
+            <span class="text-surface">Material Received Date</span>
+            <span class="text-surface tabular-nums">${escRecHtml(recvDate)}</span>
             <span class="text-surface">DC / WB / E-Way</span>
             <span class="font-mono text-mono-sm text-surface">${escRecHtml(dcNo)} · ${escRecHtml(wbNo)} · ${escRecHtml(ewayNo)}</span>
           `;
+          const billingEl = document.getElementById('dyn-rec-billing-block');
+          if (billingEl) {
+            billingEl.querySelectorAll('[data-delivery-block]').forEach(n => n.remove());
+            const wrap = document.createElement('div');
+            wrap.setAttribute('data-delivery-block', '1');
+            wrap.className = 'flex flex-col gap-0.5';
+            wrap.style.marginTop = '10px';
+            wrap.innerHTML = `
+              <span class="font-title text-surface underline">Delivery Site</span>
+              <span class="text-surface font-title">${escRecHtml(locName || '—')}</span>
+              ${siteContact ? `<span class="text-surface">${escRecHtml(siteContact)}</span>` : ''}
+            `;
+            billingEl.appendChild(wrap);
+          }
         }
 
         const _catRecvMap = {};
@@ -9695,10 +9709,20 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           const totalRecvTxt = info.qty ? `${info.qty} ${info.unit}`.trim() : '—';
           return `
             <tr>
-              <td class="px-2.5 py-1.5 font-title">Total ${escRecHtml(catName)}</td>
-              <td class="px-2.5 py-1.5 text-right tabular-nums">${escRecHtml(totalPoTxt)}</td>
-              <td class="px-2.5 py-1.5 text-right tabular-nums">${escRecHtml(totalRecvTxt)}</td>
-              <td class="px-2.5 py-1.5 text-right font-title">${escRecHtml(info.qc || '—')}</td>
+              <td class="px-2.5 py-1.5 font-title text-surface" style="width:45%">Category</td>
+              <td class="px-2.5 py-1.5 font-title text-surface">Total ${escRecHtml(catName)}</td>
+            </tr>
+            <tr>
+              <td class="px-2.5 py-1.5 text-surface">Total PO Qty</td>
+              <td class="px-2.5 py-1.5 text-right tabular-nums text-surface">${escRecHtml(totalPoTxt)}</td>
+            </tr>
+            <tr>
+              <td class="px-2.5 py-1.5 text-surface">Total Received Qty</td>
+              <td class="px-2.5 py-1.5 text-right tabular-nums text-surface">${escRecHtml(totalRecvTxt)}</td>
+            </tr>
+            <tr>
+              <td class="px-2.5 py-1.5 text-surface">Category QC</td>
+              <td class="px-2.5 py-1.5 text-right font-title text-surface">${escRecHtml(info.qc || '—')}</td>
             </tr>
           `;
         }).join('');
@@ -9720,14 +9744,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             ${_catRowsHtml ? `
             <div class="overflow-x-auto border border-outline rounded">
               <table class="w-full border-collapse text-left">
-                <thead>
-                  <tr class="bg-outline/10 border-b border-outline text-surface">
-                    <th scope="col" class="px-2.5 py-1.5 font-title text-label-sm">Category</th>
-                    <th scope="col" class="px-2.5 py-1.5 font-title text-label-sm text-right">Total PO Qty</th>
-                    <th scope="col" class="px-2.5 py-1.5 font-title text-label-sm text-right">Total Received</th>
-                    <th scope="col" class="px-2.5 py-1.5 font-title text-label-sm text-right">Category QC</th>
-                  </tr>
-                </thead>
                 <tbody class="divide-y divide-outline/40 text-label-sm text-surface">${_catRowsHtml}</tbody>
               </table>
             </div>` : ''}
