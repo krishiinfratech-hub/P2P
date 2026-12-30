@@ -1287,7 +1287,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                 </div>
                 <div class="flex flex-col">
                   <span id="enq-rec-company-name" class="font-headline text-title-md text-surface tracking-tight uppercase" data-design-text-token="title-md">KRISHI INFRATECH</span>
-                  <span id="enq-rec-company-sub" class="text-label-sm text-surface" data-design-text-token="label-sm">GSTIN: —</span>
+                  <span id="enq-rec-company-sub" class="hidden" data-design-text-token="label-sm"></span>
                 </div>
               </div>
 
@@ -1762,7 +1762,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             </div>
             <div class="flex flex-col">
               <span id="poprev-company-name" class="font-headline text-title-md text-surface tracking-tight uppercase" data-design-text-token="title-md">KRISHI INFRATECH</span>
-              <span id="poprev-company-sub" class="text-label-sm text-surface" data-design-text-token="label-sm">GSTIN: —</span>
+              <span id="poprev-company-sub" class="hidden" data-design-text-token="label-sm"></span>
             </div>
           </div>
 
@@ -3696,14 +3696,14 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       <!-- White Paper Receipt Document -->
       <article class="bg-on-primary-container text-surface rounded-lg p-gutter-md md:p-gutter-lg flex flex-col gap-gutter-md border border-outline-variant">
         <!-- Company Header -->
-        <div class="flex items-center gap-gutter-md">
-          <div class="w-20 h-12 border border-dashed border-outline rounded flex items-center justify-center shrink-0 overflow-hidden">
+        <div class="flex items-center gap-gutter-md border-b border-outline pb-gutter-sm">
+          <div class="w-14 h-14 rounded flex items-center justify-center shrink-0 overflow-hidden">
             <img id="dyn-rec-logo-img" src alt="Company Logo" class="hidden w-full h-full object-contain">
-            <span id="dyn-rec-logo-fallback" class="font-label text-label-sm text-surface" data-design-text-token="label-sm">KI</span>
+            <span id="dyn-rec-logo-fallback" class="w-full h-full bg-primary-container text-on-primary-container font-headline text-title-md flex items-center justify-center" data-design-text-token="title-md">KI</span>
           </div>
-          <div class="flex flex-col">
-            <span id="dyn-rec-company-name" class="font-headline text-title-md text-surface tracking-tight uppercase" data-design-text-token="title-md">KRISHI INFRATECH</span>
-            <span id="dyn-rec-company-sub" class="text-label-sm text-surface" data-design-text-token="label-sm">GSTIN: —</span>
+          <div class="flex flex-col gap-0.5 min-w-0">
+            <span id="dyn-rec-company-name" class="font-headline text-headline-sm text-surface tracking-tight uppercase" data-design-text-token="headline-sm">KRISHI INFRATECH</span>
+            <span id="dyn-rec-company-sub" class="hidden" data-design-text-token="label-sm"></span>
           </div>
         </div>
 
@@ -9125,7 +9125,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       if (compEl) compEl.textContent = company.toUpperCase();
 
       const subEl = document.getElementById(`${domPrefix}-company-sub`);
-      if (subEl) subEl.textContent = showGst && gstin ? `GSTIN: ${gstin}` : addr.split('\n')[0] || '';
+      if (subEl) { subEl.textContent = ''; subEl.classList.add('hidden'); }
 
       const titleEl = document.getElementById(`${domPrefix}-doc-title`);
       if (titleEl) titleEl.textContent = title.toUpperCase();
@@ -9630,7 +9630,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         }
       } else if (secKey === 'inv') {
         const poRef = document.getElementById('grn-po')?.value || '';
-        const locName = document.getElementById('grn-loc')?.selectedOptions?.[0]?.textContent?.trim() || '';
+        const locNameRaw = document.getElementById('grn-loc')?.selectedOptions?.[0]?.textContent?.trim() || '';
+        const locName = locNameRaw.replace(/^\d+\.\s*/, '').trim();
         const siteContact = document.getElementById('grn-site-contact')?.textContent.trim() || '';
         const invNo = document.getElementById('inv-no')?.value.trim() || '';
         const invDate = document.getElementById('inv-date')?.value.trim() || '—';
@@ -9641,7 +9642,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         const taxable = parseFloat(document.getElementById('inv-taxable')?.value || '0') || 0;
         const gstAmt = parseFloat(document.getElementById('inv-gst-amt')?.value || '0') || 0;
         const totalAmt = document.getElementById('inv-amt')?.value.trim() || fmtInrNum(taxable + gstAmt);
-        const verifiedBy = document.getElementById('inv-verified-by')?.value.trim() || 'Site Engineer';
+        const verifiedBy = document.getElementById('inv-verified-by')?.value.trim() || '—';
 
         const grnSeq = (typeof window.__portalGrnCount === 'number' ? window.__portalGrnCount : 0) + 1;
         const grnNo = `${cfg.prefix || 'GRN/'}${String(grnSeq).padStart(4, '0')}`;
@@ -9660,7 +9661,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <span class="text-surface">Invoice / Recv Date</span>
             <span class="text-surface tabular-nums">${escRecHtml(invDate)} / ${escRecHtml(recvDate)}</span>
             <span class="text-surface">Delivery Site</span>
-            <span class="font-title text-surface">${escRecHtml(locName)} (${escRecHtml(siteContact)})</span>
+            <span class="font-title text-surface">${escRecHtml(locName || '—')}${siteContact ? ' (' + escRecHtml(siteContact) + ')' : ''}</span>
             <span class="text-surface">DC / WB / E-Way</span>
             <span class="font-mono text-mono-sm text-surface">${escRecHtml(dcNo)} · ${escRecHtml(wbNo)} · ${escRecHtml(ewayNo)}</span>
           `;
@@ -9672,7 +9673,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           if (!cinp) return;
           const cname = (cinp.dataset.cat || '').trim() || (ctr.querySelector('td')?.textContent || '').replace(/^Total\s+/i, '').trim();
           const cbadge = ctr.querySelector('.cat-qc-badge')?.textContent.trim() || '';
-          _catRecvMap[cname] = { qty: cinp.value || '', unit: cinp.dataset.unit || '', qc: cbadge };
+          _catRecvMap[cname] = { qty: cinp.value || '', unit: cinp.dataset.unit || '', qc: cbadge, po: cinp.dataset.po || '' };
         });
         const grnRows = Array.from(document.querySelectorAll('#grn-items-body tr')).filter(tr => {
           const _po = parseFloat(tr.dataset.po || '0') || 0;
@@ -9680,18 +9681,24 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         }).map((tr, i) => {
           const itemCell = tr.querySelector('td:nth-child(1)');
           const item = itemCell ? Array.from(itemCell.querySelectorAll('span')).map(s => s.textContent.trim()).filter(Boolean)[0] || itemCell.textContent.trim() : '';
-          const catFromRow = (tr.dataset.cat || '').trim();
           const poQty = tr.querySelector('td:nth-child(3)')?.textContent.trim() || '';
-          const catInfo = _catRecvMap[catFromRow] || {};
-          const recvQty = catInfo.qty ? `${catInfo.qty} ${catInfo.unit || tr.dataset.unit || ''}`.trim() : '—';
-          const qc = catInfo.qc || '—';
           return `
             <tr>
               <td class="py-1 px-1.5 tabular-nums">${i + 1}</td>
               <td class="py-1 px-1.5">${escRecHtml(item)}</td>
               <td class="py-1 px-1.5 text-right tabular-nums">${escRecHtml(poQty)}</td>
-              <td class="py-1 px-1.5 text-right tabular-nums">${escRecHtml(recvQty)}</td>
-              <td class="py-1 px-1.5 text-right font-title">${escRecHtml(qc)}</td>
+            </tr>
+          `;
+        }).join('');
+        const _catRowsHtml = Object.entries(_catRecvMap).map(([catName, info]) => {
+          const totalPoTxt = info.po ? `${info.po} ${info.unit}`.trim() : '—';
+          const totalRecvTxt = info.qty ? `${info.qty} ${info.unit}`.trim() : '—';
+          return `
+            <tr>
+              <td class="px-2.5 py-1.5 font-title">Total ${escRecHtml(catName)}</td>
+              <td class="px-2.5 py-1.5 text-right tabular-nums">${escRecHtml(totalPoTxt)}</td>
+              <td class="px-2.5 py-1.5 text-right tabular-nums">${escRecHtml(totalRecvTxt)}</td>
+              <td class="px-2.5 py-1.5 text-right font-title">${escRecHtml(info.qc || '—')}</td>
             </tr>
           `;
         }).join('');
@@ -9705,13 +9712,25 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                     <th scope="col" class="py-1.5 px-1.5 font-title text-label-sm w-10">S.No</th>
                     <th scope="col" class="py-1.5 px-1.5 font-title text-label-sm">Item</th>
                     <th scope="col" class="py-1.5 px-1.5 font-title text-label-sm text-right">PO Qty</th>
-                    <th scope="col" class="py-1.5 px-1.5 font-title text-label-sm text-right">Received</th>
-                    <th scope="col" class="py-1.5 px-1.5 font-title text-label-sm text-right">QC Status</th>
                   </tr>
                 </thead>
-                <tbody class="divide-y divide-outline/40 text-label-sm text-surface">${grnRows}</tbody>
+                <tbody class="divide-y divide-outline/40 text-label-sm text-surface">${grnRows || '<tr><td colspan="3" class="py-1.5 text-center">No ordered items for this PO/location.</td></tr>'}</tbody>
               </table>
             </div>
+            ${_catRowsHtml ? `
+            <div class="overflow-x-auto border border-outline rounded">
+              <table class="w-full border-collapse text-left">
+                <thead>
+                  <tr class="bg-outline/10 border-b border-outline text-surface">
+                    <th scope="col" class="px-2.5 py-1.5 font-title text-label-sm">Category</th>
+                    <th scope="col" class="px-2.5 py-1.5 font-title text-label-sm text-right">Total PO Qty</th>
+                    <th scope="col" class="px-2.5 py-1.5 font-title text-label-sm text-right">Total Received</th>
+                    <th scope="col" class="px-2.5 py-1.5 font-title text-label-sm text-right">Category QC</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-outline/40 text-label-sm text-surface">${_catRowsHtml}</tbody>
+              </table>
+            </div>` : ''}
             <div class="border border-outline rounded p-2.5 flex flex-col gap-1 text-label-sm">
               <div class="flex items-center justify-between"><span>Taxable Value</span><span class="font-mono text-mono-sm tabular-nums">${fmtInrNum(taxable)}</span></div>
               ${cfg.showGst !== false ? `<div class="flex items-center justify-between"><span>GST Amount</span><span class="font-mono text-mono-sm tabular-nums">${fmtInrNum(gstAmt)}</span></div>` : ''}
