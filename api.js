@@ -786,6 +786,19 @@
     });
     var pendingPos = pos.filter(function (r) { return r.status === 'Pending PO'; });
     var qcInv = invs.filter(function (r) { return r.qcStatus && r.qcStatus !== 'Pass'; });
+    // Issued POs awaiting invoice/delivery belong in Invoice Received inbox.
+    var invPendingPos = pos.filter(function (r) {
+      return r.status === 'Pending Delivery' || r.status === 'Partially Delivered';
+    });
+    var invSeen = {};
+    var invInboxRows = [];
+    invPendingPos.forEach(function (r) {
+      invInboxRows.push({ kind: 'po', poNo: r.poNo, vendor: r.vendor, status: r.status, amount: r.grandTotalText || '', deliveryBy: r.deliveryBy || '' });
+      invSeen[String(r.poNo).trim()] = 1;
+    });
+    qcInv.forEach(function (r) {
+      invInboxRows.push({ kind: 'inv', grnNo: r.grnNo, invNo: r.invNo, vendor: r.vendor, qcStatus: r.qcStatus, amount: r.totalAmt || '' });
+    });
     var overdue = pays.filter(function (r) { return r.status === 'Overdue'; });
     var enqPending = enqs.filter(function (r) {
       var ref = String(r.prRef || r.prNo || '').trim();
@@ -825,10 +838,17 @@
         actionBtn('Open PO →', "openPendingPoEntry('" + esc(r.poNo) + "')"));
     }).join('');
     t = $('inbox-tbl-inv') && $('inbox-tbl-inv').querySelector('tbody');
-    if (t) t.innerHTML = qcInv.map(function (r, i) {
-      return inboxRow(idxCell(i) + monoCell(r.grnNo + ' · ' + r.invNo, true) + textCell(r.vendor) +
-        '<td class="border-r border-outline-variant px-2.5 py-1.5 text-body-sm text-error whitespace-nowrap"><span data-design-text-token="body-sm">—</span></td>' +
-        '<td class="border-r border-outline-variant px-2.5 py-1.5 font-mono text-mono-sm text-on-surface text-right tabular-nums whitespace-nowrap"><span data-design-text-token="mono-sm">' + esc(r.totalAmt) + '</span></td>' +
+    if (t) t.innerHTML = invInboxRows.map(function (r, i) {
+      if (r.kind === 'po') {
+        return inboxRow(idxCell(i) + monoCell(r.poNo + ' · Awaiting Invoice', true) + textCell(r.vendor) +
+          '<td class="border-r border-outline-variant px-2.5 py-1.5 text-body-sm text-on-surface-variant whitespace-nowrap"><span data-design-text-token="body-sm">' + esc(r.status) + (r.deliveryBy ? ' · ' + r.deliveryBy : '') + '</span></td>' +
+          '<td class="border-r border-outline-variant px-2.5 py-1.5 font-mono text-mono-sm text-on-surface text-right tabular-nums whitespace-nowrap"><span data-design-text-token="mono-sm">' + esc(r.amount) + '</span></td>' +
+          '<td class="border-r border-outline-variant px-2.5 py-1.5 whitespace-nowrap"><span class="text-label-sm text-error" data-design-text-token="label-sm">' + esc(r.status) + '</span></td>',
+          actionBtn('Receive Invoice →', "openInvoiceForPo('" + esc(r.poNo) + "')"));
+      }
+      return inboxRow(idxCell(i) + monoCell((r.grnNo ? r.grnNo + ' · ' : '') + r.invNo, true) + textCell(r.vendor) +
+        '<td class="border-r border-outline-variant px-2.5 py-1.5 text-body-sm text-error whitespace-nowrap"><span data-design-text-token="body-sm">QC Variance</span></td>' +
+        '<td class="border-r border-outline-variant px-2.5 py-1.5 font-mono text-mono-sm text-on-surface text-right tabular-nums whitespace-nowrap"><span data-design-text-token="mono-sm">' + esc(r.amount) + '</span></td>' +
         '<td class="border-r border-outline-variant px-2.5 py-1.5 whitespace-nowrap"><span class="text-label-sm text-error" data-design-text-token="label-sm">' + esc(r.qcStatus) + '</span></td>',
         actionBtn('Review QC →', "switchModule('inv')"));
     }).join('');
@@ -841,7 +861,7 @@
         actionBtn('Settle Payment →', "switchModule('pay')"));
     }).join('');
 
-    var counts = [openPrs.length, enqPending.length, pendingPos.length, qcInv.length, overdue.length];
+    var counts = [openPrs.length, enqPending.length, pendingPos.length, invInboxRows.length, overdue.length];
     document.querySelectorAll('.inbox-cat-section .inbox-cat-badge').forEach(function (b, i) {
       if (counts[i] !== undefined) b.textContent = counts[i] + ' pending';
     });

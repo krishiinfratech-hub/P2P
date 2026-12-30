@@ -4375,6 +4375,25 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       });
       if (current && Array.from(sel.options).some(o => o.value === current)) sel.value = current;
     }
+    function openInvoiceForPo(poNo) {
+      switchModule('inv');
+      showInvEntryWorkspace();
+      if (typeof refreshInvoicePoDropdown === 'function') refreshInvoicePoDropdown();
+      const sel = document.getElementById('grn-po');
+      if (sel && poNo) {
+        const matched = Array.from(sel.options).find(o => o.value === poNo || o.textContent.trim() === poNo);
+        if (matched) {
+          sel.value = matched.value;
+          onGrnPoChange(poNo);
+        }
+      }
+      const locSel = document.getElementById('grn-loc');
+      if (locSel && locSel.options.length > 1) {
+        locSel.selectedIndex = 1;
+        switchGrnLocation(locSel.value);
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
     function onGrnPoChange(poNo) {
       var lbl = document.getElementById('grn-vendor-label');
       var row = Array.from(document.querySelectorAll('#issued-po-tbody tr')).find(function (tr) {
@@ -6862,6 +6881,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         if (_tb) {
           _tb.innerHTML = (_poData.items || []).map((it, idx) => {
             const ordered = (_loc.quantities && idx < _loc.quantities.length) ? _loc.quantities[idx] : 0;
+            if (!(ordered > 0)) return '';
             let _catLabel = String(it.cat || '').trim();
             if (!_catLabel || _catLabel.toLowerCase() === 'material') {
               const low = String(it.name || '').toLowerCase();
@@ -6871,7 +6891,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               '<td class="py-1.5 pr-1 text-body-sm text-on-surface"><span data-design-text-token="body-sm">' + escRecHtml(it.name || '') + '</span></td>' +
               '<td class="py-1.5 px-1 text-body-sm text-on-surface-variant"><span data-design-text-token="body-sm">' + escRecHtml(_catLabel) + '</span></td>' +
               '<td class="py-1.5 pl-1 text-body-sm text-on-surface-variant text-right tabular-nums"><span data-design-text-token="body-sm">' + escRecHtml(ordered + ' ' + (it.unit || 'Nos')) + '</span></td></tr>';
-          }).join('');
+          }).filter(Boolean).join('') || '<tr><td colspan="3" class="py-1.5 text-center text-label-sm text-on-surface-variant">No ordered items for this location in the selected PO.</td></tr>';
         }
         recalcGrnCategoryTotals();
         return;
