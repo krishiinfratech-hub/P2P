@@ -1242,7 +1242,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <div class="flex flex-col gap-0.5 min-w-0">
                 <span id="md-rec-company-name" class="font-headline text-headline-sm text-surface tracking-tight uppercase" data-design-text-token="headline-sm">KRISHI INFRATECH</span>
                 <span class="text-label-md text-on-surface-variant font-title" data-design-text-token="label-md">QUOTATION COMPARISON SHEET — FOR MD REVIEW &amp; APPROVAL</span>
-                <span class="text-label-sm text-surface" data-design-text-token="label-sm">Projects: — · Categories: —</span>
+                <span class="text-label-sm text-surface" data-design-text-token="label-sm">Projects: —</span>
               </div>
             </div>
             <div class="text-right flex flex-col gap-0.5 shrink-0">
@@ -5223,14 +5223,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           const enquired = (r.it.qty || '0') + ' ' + (r.it.unit || 'Nos');
           const _amts = perVendor.map(v => v.cells[r.idx] ? v.cells[r.idx].amt : 0).filter(a => a > 0);
           const _minAmt = _amts.length ? Math.min.apply(null, _amts) : 0;
-          const _rates = perVendor.map(v => v.cells[r.idx] ? v.cells[r.idx].rate : 0).filter(a => a > 0);
-          const _minRate = _rates.length ? Math.min.apply(null, _rates) : 0;
           const cellsHtml = perVendor.map(v => {
             const c = v.cells[r.idx];
             if (!c || !(c.rate > 0)) return '<td class="py-1.5 px-2 text-center text-on-surface-variant border-l border-outline">—</td><td class="py-1.5 px-2 text-center text-on-surface-variant">—</td>';
-            const isMinRate = _minRate > 0 && c.rate === _minRate;
             const isMinAmt = _minAmt > 0 && c.amt === _minAmt;
-            return '<td class="py-1.5 px-2 font-mono text-mono-sm text-right tabular-nums border-l border-outline ' + (isMinRate ? 'font-title text-surface' : 'text-surface') + '">' + _num(Math.round(c.rate)) + (isMinRate ? ' ★' : '') + '</td>' +
+            return '<td class="py-1.5 px-2 font-mono text-mono-sm text-surface text-right tabular-nums border-l border-outline">' + _num(Math.round(c.rate)) + '</td>' +
               '<td class="py-1.5 px-2 font-mono text-mono-sm text-right tabular-nums ' + (isMinAmt ? 'font-title text-surface' : 'text-surface') + '">' + _num(Math.round(c.amt)) + (isMinAmt ? ' ★' : '') + '</td>';
           }).join('');
           const diffCell = perVendor.length > 1
@@ -5296,15 +5293,13 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           return '<tr><td colspan="2" class="py-2 pr-2 text-label-sm text-surface font-title">Selection</td>' + cellsHtml + diffCell + '</tr>';
         })();
         const headRow = '<tr class="border-b border-outline text-surface">' +
-          '<th scope="col" colspan="2" class="py-1.5 pr-2 font-label text-label-sm w-[24%]"></th>' +
+          '<th scope="col" rowspan="2" class="py-1.5 pr-2 font-label text-label-sm align-middle">Items</th>' +
+          '<th scope="col" rowspan="2" class="py-1.5 px-2 font-label text-label-sm text-right border-l border-outline align-middle">Qty</th>' +
           perVendor.map(v => '<th scope="col" colspan="2" class="py-1.5 px-2 font-title text-label-md text-surface border-l border-outline">' + _vendorHead(v.d, v.landed > 0 && v.landed === _minLanded) + '</th>').join('') +
-          (useDrafts.length > 1 ? '<th scope="col" class="py-1.5 pl-2 font-title text-label-md text-surface text-right border-l border-outline w-[16%]">Diff (vs L1)</th>' : '') +
+          (useDrafts.length > 1 ? '<th scope="col" rowspan="2" class="py-1.5 pl-2 font-title text-label-md text-surface text-right border-l border-outline w-[16%] align-middle">Diff (vs L1)</th>' : '') +
           '</tr>';
-        const subHeadRow = '<tr class="border-b border-surface text-surface">' +
-          '<th scope="col" class="py-1.5 pr-2 font-label text-label-sm">Items</th>' +
-          '<th scope="col" class="py-1.5 px-2 font-label text-label-sm text-right">Qty</th>' +
+        const subHeadRow = '<tr class="border-b border-outline text-surface">' +
           useDrafts.map(() => '<th scope="col" class="py-1.5 px-2 font-label text-label-sm text-right border-l border-outline">Price (₹)</th><th scope="col" class="py-1.5 px-2 font-label text-label-sm text-right">Amount (₹)</th>').join('') +
-          (useDrafts.length > 1 ? '<th scope="col" class="py-1.5 pl-2 font-label text-label-sm text-right border-l border-outline"></th>' : '') +
           '</tr>';
         const _catByUnit = {};
         rows.forEach(r => { const u = r.it.unit || 'Nos'; _catByUnit[u] = (_catByUnit[u] || 0) + (parseFloat(r.it.qty) || 0); });
@@ -5344,7 +5339,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         '<div class="w-14 h-14 rounded flex items-center justify-center shrink-0 overflow-hidden">' + _mdLogoHtml + '</div>' +
         '<div class="flex flex-col gap-0.5 min-w-0"><span class="font-headline text-headline-sm tracking-tight uppercase" style="color:#1a1626">' + escRecHtml(_mdCompany.toUpperCase()) + '</span>' +
         '<span class="text-label-md font-title" style="color:#1a1626">' + escRecHtml(_mdTitle) + '</span>' +
-        (_projText || _catSummary ? '<span class="text-label-sm text-on-surface-variant">Projects: ' + escRecHtml(_projText) + (_projText && _catSummary ? ' · ' : '') + 'Categories: ' + escRecHtml(_catSummary) + '</span>' : '') +
+        (_projText ? '<span class="text-label-sm text-on-surface-variant">Projects: ' + escRecHtml(_projText) + '</span>' : '') +
         '</div></div>' +
         '<div class="text-right flex flex-col gap-0.5 shrink-0"><span class="font-mono text-mono-sm text-on-surface-variant">' + escRecHtml(enqNo) + '</span>' +
         '<span class="text-label-sm text-on-surface-variant tabular-nums">Date: ' + escRecHtml(_prDateText || _todayText || '—') + '</span>' +
