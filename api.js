@@ -398,7 +398,7 @@
       var prev = cacheGet('pos', { poNo: poNo }) || {};
       var deliveryBy = '', grandTotalText = '', source = '';
       if (tds.length >= 9) {
-        deliveryBy = cellText(tr, 5); grandTotalText = cellText(tr, 6); source = cellText(tr, 8);
+        deliveryBy = cellText(tr, 5); grandTotalText = cellText(tr, 6); source = cellText(tr, 8).replace(/(\s+(edit|delete))+\s*$/i, '').trim();
       } else {
         grandTotalText = cellText(tr, 5);
       }
@@ -416,7 +416,7 @@
   function scrInvoices() {
     return Array.from(document.querySelectorAll('#received-inv-tbody tr')).map(function (tr) {
       var invNo = cellText(tr, 2);
-      var pdfName = cellText(tr, 8);
+      var pdfName = cellText(tr, 8).replace(/(\s+(edit|delete))+\s*$/i, '').trim();
       var prev = cacheGet('invoices', { invNo: invNo }) || {};
       return {
         grnNo: cellText(tr, 1), invNo: invNo, recvDate: tr.dataset.date || cellText(tr, 3),
@@ -605,7 +605,7 @@
         '<td class="border-r border-outline-variant px-3 py-2 text-body-sm text-on-surface-variant tabular-nums whitespace-nowrap"><span data-design-text-token="body-sm">' + esc(r.deliveryBy) + '</span></td>' +
         '<td class="border-r border-outline-variant px-3 py-2 font-mono text-mono-sm text-on-surface text-right tabular-nums whitespace-nowrap"><span data-design-text-token="mono-sm">' + esc(r.grandTotalText) + '</span></td>' +
         '<td class="border-r border-outline-variant px-3 py-2 whitespace-nowrap"><span class="inline-block text-label-sm bg-surface-container border border-outline-variant ' + statusCls + ' px-2 py-0.5 rounded" data-design-text-token="label-sm">' + esc(r.status) + '</span></td>' +
-        '<td class="px-3 py-2 text-body-sm text-on-surface-variant whitespace-nowrap"><span data-design-text-token="body-sm">' + esc(r.source) + '</span></td></tr>';
+        '<td class="px-3 py-2 text-body-sm text-on-surface-variant whitespace-nowrap"><span data-design-text-token="body-sm">' + esc(String(r.source || '').replace(/(\s+(edit|delete))+\s*$/i, '').trim()) + '</span></td></tr>';
     }).join('');
   }
   function renderInvoices(records) {
@@ -614,7 +614,7 @@
       var qc = r.qcStatus === 'Pass'
         ? '<span class="inline-block text-label-sm bg-primary-container text-on-primary-container px-2 py-0.5 rounded" data-design-text-token="label-sm">Pass</span>'
         : '<span class="inline-block text-label-sm bg-surface-container border border-outline-variant text-error px-2 py-0.5 rounded" data-design-text-token="label-sm">' + esc(r.qcStatus || 'QC Hold') + '</span>';
-      var pdfLabel = r.pdfName || 'Pending PDF';
+      var pdfLabel = String(r.pdfName || '').replace(/(\s+(edit|delete))+\s*$/i, '').trim() || 'Pending PDF';
       var pdfCell = r.pdfFileId
         ? '<button type="button" data-pdf-file-id="' + esc(r.pdfFileId) + '" class="underline hover:opacity-80" title="Download from Google Drive">' + esc(pdfLabel) + '</button>'
         : '<span data-design-text-token="label-sm">' + esc(pdfLabel) + '</span>';
@@ -672,8 +672,8 @@
     }).join('');
   }
   function editBtns(editFn, deleteFn, label) {
-    return '<button type="button" onclick="' + editFn + '(this)" aria-label="Edit ' + label + '" class="text-primary p-1 rounded hover:bg-surface-container-high"><span class="material-symbols-outlined text-[15px]" aria-hidden="true">edit</span></button>' +
-      '<button type="button" onclick="' + deleteFn + '(this)" aria-label="Delete ' + label + '" class="text-error p-1 rounded hover:bg-surface-container-high"><span class="material-symbols-outlined text-[15px]" aria-hidden="true">delete</span></button>';
+    return '<button type="button" onclick="' + editFn + '(this)" aria-label="Edit ' + label + '" class="text-primary p-1 rounded hover:bg-surface-container-high"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg></button>' +
+      '<button type="button" onclick="' + deleteFn + '(this)" aria-label="Delete ' + label + '" class="text-error p-1 rounded hover:bg-surface-container-high"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><line x1="10" y1="11" x2="10" y2="17"/><line x1="14" y1="11" x2="14" y2="17"/></svg></button>';
   }
   function renderProjects(records) {
     var list = $('projects-list'); if (!list) return;
@@ -736,7 +736,7 @@
         '<td class="border-r border-outline-variant px-3 py-2 font-mono text-mono-sm text-on-surface-variant whitespace-nowrap"><span data-design-text-token="mono-sm">••••••••</span></td>' +
         '<td class="border-r border-outline-variant px-3 py-2 font-mono text-mono-sm text-on-surface whitespace-nowrap"><span data-design-text-token="mono-sm">' + esc(u.contact) + '</span></td>' +
         '<td class="border-r border-outline-variant px-3 py-2 whitespace-nowrap">' + badge + '</td>' +
-        '<td class="px-3 py-2 text-right whitespace-nowrap"><button type="button" onclick="editAdminUser(this)" class="text-primary p-1 rounded hover:bg-surface-container-high" aria-label="Edit ' + esc(u.name) + '"><span class="material-symbols-outlined text-[15px]" aria-hidden="true">edit</span></button></td></tr>';
+        '<td class="px-3 py-2 text-right whitespace-nowrap"><button type="button" onclick="editAdminUser(this)" class="text-primary p-1 rounded hover:bg-surface-container-high" aria-label="Edit ' + esc(u.name) + '"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg></button></td></tr>';
     }).join('');
     // Keep Admin -> Permissions roles in sync with the roles in Users.
     safeCall('refreshPermissionsRoleDropdown');

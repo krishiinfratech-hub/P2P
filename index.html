@@ -5,7 +5,7 @@
   <link rel="icon" type="image/svg+xml" href="./favicon.svg">
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.4.0/exceljs.min.js"></script>
   <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
 globalThis.tailwind = globalThis.tailwind || {};
 globalThis.tailwind.config = {
@@ -1916,7 +1916,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <!-- Actions Before Issuing -->
         <div class="grid grid-cols-2 gap-gutter-sm">
           <button type="button" onclick="switchModule(&#39;po&#39;)" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-1 bg-secondary-container text-on-secondary-container border border-outline-variant px-3 py-2 rounded font-title text-title-sm hover:bg-surface-container">
-            <span class="material-symbols-outlined text-[15px]" aria-hidden="true">edit</span>
+            <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
             <span data-design-text-token="title-sm">Edit PO</span>
           </button>
 
@@ -4188,59 +4188,66 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       return s;
     }
     function _buildXlsxBlob(sheetName, headers, rows) {
-      if (typeof XLSX === 'undefined') return Promise.reject(new Error('Excel library unavailable'));
-      const dateColIdx = new Set();
-      const amtColIdx = new Set();
+      if (typeof ExcelJS === 'undefined') return Promise.reject(new Error('Excel library unavailable'));
+      const wb = new ExcelJS.Workbook();
+      wb.creator = 'Krishi Infratech Procurement Portal';
+      wb.created = new Date();
+      const sheetTitle = String(sheetName || 'Sheet1').replace(/[\[\]:*?/\\]/g, ' ').slice(0, 31) || 'Sheet1';
+      const ws = wb.addWorksheet(sheetTitle);
+      const dateCols = new Set();
+      const amtCols = new Set();
       (headers || []).forEach((h, ci) => {
-        if (/date/i.test(String(h || ''))) dateColIdx.add(ci);
-        if (/₹|amount|value|balance|total/i.test(String(h || ''))) amtColIdx.add(ci);
+        if (/date|delivery/i.test(String(h || ''))) dateCols.add(ci);
+        if (/₹|amount|value|balance|total/i.test(String(h || ''))) amtCols.add(ci);
       });
-      const transformed = (rows || []).map(row => (row || []).map((val, ci) => {
-        const raw = String(val === undefined || val === null ? '' : val).trim();
-        if (dateColIdx.has(ci)) {
-          const m = raw.match(/^(\d{2})-(\d{2})-(\d{4})/);
-          if (m) return new Date(+m[3], +m[2] - 1, +m[1]);
-          return raw;
-        }
-        if (amtColIdx.has(ci)) {
-          const numClean = raw.replace(/₹/g, '').replace(/,/g, '').trim();
-          if (/^[+-]?(\d+(\.\d*)?|\.\d+)$/.test(numClean)) return Number(numClean);
-        }
-        return val;
-      }));
-      const ws = XLSX.utils.aoa_to_sheet([headers].concat(transformed));
-      ws['!cols'] = (headers || []).map((h, ci) => {
+      ws.columns = (headers || []).map((h, ci) => {
         let w = String(h || '').length;
         (rows || []).forEach(r => { w = Math.max(w, String((r || [])[ci] === undefined || (r || [])[ci] === null ? '' : (r || [])[ci]).length); });
-        return { wch: Math.min(60, Math.max(12, w + 2)) };
+        return { header: h, key: 'c' + ci, width: Math.min(60, Math.max(12, w + 2)) };
       });
-      const thinBorder = { style: 'thin', color: { rgb: 'CBD5E1' } };
-      const allBorders = { top: thinBorder, bottom: thinBorder, left: thinBorder, right: thinBorder };
-      Object.keys(ws).forEach(ref => {
-        if (ref[0] === '!') return;
-        const cell = ws[ref];
-        if (!cell) return;
-        const parsed = XLSX.utils.decode_cell(ref);
-        const isHeader = parsed.r === 0;
-        cell.s = {
-          font: isHeader ? { bold: true, color: { rgb: 'FFFFFF' }, sz: 11 } : { sz: 11 },
-          fill: isHeader ? { patternType: 'solid', fgColor: { rgb: '334155' }, bgColor: { rgb: '334155' } } : undefined,
-          alignment: isHeader ? { horizontal: 'center', vertical: 'center', wrapText: true } : { vertical: 'center' },
-          border: allBorders
-        };
-        if (!isHeader && amtColIdx.has(parsed.c) && cell.t === 'n') cell.z = '#,##0';
-        if (!isHeader && dateColIdx.has(parsed.c) && cell.t === 'd') cell.z = 'DD-MM-YYYY';
+      (rows || []).forEach(row => {
+        const vals = (row || []).map((val, ci) => {
+          const raw = String(val === undefined || val === null ? '' : val).trim();
+          if (dateCols.has(ci)) {
+            const m = raw.match(/^(\d{2})-(\d{2})-(\d{4})/);
+            return m ? new Date(+m[3], +m[2] - 1, +m[1]) : raw;
+          }
+          if (amtCols.has(ci)) {
+            const numClean = raw.replace(/₹/g, '').replace(/,/g, '').trim();
+            if (/^[+-]?(\d+(\.\d*)?|\.\d+)$/.test(numClean)) return Number(numClean);
+          }
+          return val;
+        });
+        ws.addRow(vals);
       });
-      ws['!views'] = [{ state: 'frozen', ySplit: 1, topLeftCell: 'A2', activePane: 'bottomLeft' }];
-      ws['!rows'] = [{ hpt: 30 }];
+      const thinSide = { style: 'thin', color: { argb: 'FFCBD5E1' } };
+      const allBorders = { top: thinSide, bottom: thinSide, left: thinSide, right: thinSide };
+      const headerRow = ws.getRow(1);
+      headerRow.height = 32;
+      headerRow.eachCell(cell => {
+        cell.font = { bold: true, color: { argb: 'FFFFFFFF' }, size: 11 };
+        cell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FF334155' } };
+        cell.alignment = { horizontal: 'center', vertical: 'middle', wrapText: true };
+        cell.border = allBorders;
+      });
+      ws.eachRow((row, rowNumber) => {
+        if (rowNumber === 1) return;
+        const isAlt = rowNumber % 2 === 0;
+        row.eachCell(cell => {
+          cell.font = { size: 11 };
+          cell.border = allBorders;
+          cell.alignment = { vertical: 'middle' };
+          if (isAlt) cell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FFF8FAFC' } };
+          const ci = cell.col - 1;
+          if (amtCols.has(ci) && typeof cell.value === 'number') cell.numFmt = '#,##0';
+          if (dateCols.has(ci) && cell.value instanceof Date) cell.numFmt = 'DD-MM-YYYY';
+        });
+      });
+      ws.views = [{ state: 'frozen', ySplit: 1 }];
       if ((headers || []).length) {
-        ws['!autofilter'] = { ref: XLSX.utils.encode_range({ s: { r: 0, c: 0 }, e: { r: (rows || []).length, c: headers.length - 1 } }) };
+        ws.autoFilter = { from: { row: 1, column: 1 }, to: { row: (rows || []).length + 1, column: headers.length } };
       }
-      const wb = XLSX.utils.book_new();
-      const sheetTitle = String(sheetName || 'Sheet1').replace(/[\[\]:*?/\\]/g, ' ').slice(0, 31) || 'Sheet1';
-      XLSX.utils.book_append_sheet(wb, ws, sheetTitle);
-      const out = XLSX.write(wb, { bookType: 'xlsx', type: 'array', cellStyles: true, cellDates: true });
-      return Promise.resolve(new Blob([out], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }));
+      return wb.xlsx.writeBuffer().then(buf => new Blob([buf], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }));
     }
     function _fmtFileDate(ts) {
       const d = new Date(ts); const p = (x) => String(x).padStart(2, '0');
@@ -4273,9 +4280,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           clone.querySelectorAll('.material-symbols-outlined').forEach(el => el.remove());
           clone.querySelectorAll('button').forEach(b => {
             const bt = b.textContent.trim().toLowerCase();
-            if (!bt || bt === 'edit' || bt === 'delete' || bt === 'editdelete') b.remove();
+            if (!bt || bt === 'edit' || bt === 'delete' || bt === 'editdelete' || bt.length <= 12) b.remove();
           });
-          return clone.textContent.trim();
+          let txt = clone.textContent.replace(/\s+/g, ' ').trim();
+          txt = txt.replace(/(\s+(edit|delete))+\s*$/i, '').trim();
+          return txt;
         });
         rowsData.push(cells);
         if (tableId === 'payment-ledger-table') {
@@ -4301,7 +4310,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           msgEl.classList.remove('hidden');
         }
       };
-      if (typeof XLSX !== 'undefined') {
+      if (typeof ExcelJS !== 'undefined') {
         const filename = `${slug}_${range[0]}_${range[1]}.xlsx`;
         _buildXlsxBlob(label, headerTexts, rowsData).then(blob => {
           _downloadExportBlob(blob, filename);
@@ -6647,8 +6656,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <td class="border-r border-outline-variant px-3 py-2 text-body-sm text-on-surface whitespace-nowrap"><span data-design-text-token="body-sm">${d.vendor}</span></td>
           <td class="border-r border-outline-variant px-3 py-2 text-body-sm text-on-surface-variant whitespace-nowrap"><span data-design-text-token="body-sm">${d.quoteDate} · ${d.leadTime}</span></td>
           <td class="px-3 py-2 text-right whitespace-nowrap">
-            <button type="button" onclick="editEnqDraft('${d.id}')" class="text-primary p-1 rounded hover:bg-surface-container-high" aria-label="Edit draft ${d.quoteNo}"><span class="material-symbols-outlined text-[15px]" aria-hidden="true">edit</span></button>
-            <button type="button" onclick="deleteEnqDraft('${d.id}')" class="text-error p-1 rounded hover:bg-surface-container-high" aria-label="Delete draft ${d.quoteNo}"><span class="material-symbols-outlined text-[15px]" aria-hidden="true">delete</span></button>
+            <button type="button" onclick="editEnqDraft('${d.id}')" class="text-primary p-1 rounded hover:bg-surface-container-high" aria-label="Edit draft ${d.quoteNo}"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg></button>
+            <button type="button" onclick="deleteEnqDraft('${d.id}')" class="text-error p-1 rounded hover:bg-surface-container-high" aria-label="Delete draft ${d.quoteNo}"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><line x1="10" y1="11" x2="10" y2="17"/><line x1="14" y1="11" x2="14" y2="17"/></svg></button>
           </td>
         </tr>
       `).join('');
@@ -6789,8 +6798,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <td class="border-r border-outline-variant px-3 py-2 text-body-sm text-on-surface whitespace-nowrap"><span data-design-text-token="body-sm">${d.vendor}</span></td>
           <td class="border-r border-outline-variant px-3 py-2 font-mono text-mono-sm text-on-surface text-right tabular-nums whitespace-nowrap"><span data-design-text-token="mono-sm">${d.grandTotal}</span></td>
           <td class="px-3 py-2 text-right whitespace-nowrap">
-            <button type="button" onclick="editPoDraft('${d.id}')" class="text-primary p-1 rounded hover:bg-surface-container-high" aria-label="Edit draft ${d.poNo}"><span class="material-symbols-outlined text-[15px]" aria-hidden="true">edit</span></button>
-            <button type="button" onclick="deletePoDraft('${d.id}')" class="text-error p-1 rounded hover:bg-surface-container-high" aria-label="Delete draft ${d.poNo}"><span class="material-symbols-outlined text-[15px]" aria-hidden="true">delete</span></button>
+            <button type="button" onclick="editPoDraft('${d.id}')" class="text-primary p-1 rounded hover:bg-surface-container-high" aria-label="Edit draft ${d.poNo}"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg></button>
+            <button type="button" onclick="deletePoDraft('${d.id}')" class="text-error p-1 rounded hover:bg-surface-container-high" aria-label="Delete draft ${d.poNo}"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><line x1="10" y1="11" x2="10" y2="17"/><line x1="14" y1="11" x2="14" y2="17"/></svg></button>
           </td>
         </tr>
       `).join('');
@@ -7368,8 +7377,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <td class="border-r border-outline-variant px-3 py-2 text-body-sm text-on-surface whitespace-nowrap"><span data-design-text-token="body-sm">${d.locLabel}</span></td>
           <td class="border-r border-outline-variant px-3 py-2 font-mono text-mono-sm text-on-surface text-right tabular-nums whitespace-nowrap"><span data-design-text-token="mono-sm">${d.invAmt}</span></td>
           <td class="px-3 py-2 text-right whitespace-nowrap">
-            <button type="button" onclick="editInvDraft('${d.id}')" class="text-primary p-1 rounded hover:bg-surface-container-high" aria-label="Edit draft ${d.invNo}"><span class="material-symbols-outlined text-[15px]" aria-hidden="true">edit</span></button>
-            <button type="button" onclick="deleteInvDraft('${d.id}')" class="text-error p-1 rounded hover:bg-surface-container-high" aria-label="Delete draft ${d.invNo}"><span class="material-symbols-outlined text-[15px]" aria-hidden="true">delete</span></button>
+            <button type="button" onclick="editInvDraft('${d.id}')" class="text-primary p-1 rounded hover:bg-surface-container-high" aria-label="Edit draft ${d.invNo}"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg></button>
+            <button type="button" onclick="deleteInvDraft('${d.id}')" class="text-error p-1 rounded hover:bg-surface-container-high" aria-label="Delete draft ${d.invNo}"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><line x1="10" y1="11" x2="10" y2="17"/><line x1="14" y1="11" x2="14" y2="17"/></svg></button>
           </td>
         </tr>
       `).join('');
@@ -8006,8 +8015,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <span class="proj-entity text-body-sm text-on-surface-variant" data-design-text-token="body-sm">${entity}</span>
             </div>
             <div class="flex items-center gap-1">
-              <button type="button" onclick="editProject(this)" aria-label="Edit project" class="text-primary p-1 rounded hover:bg-surface-container-high"><span class="material-symbols-outlined text-[15px]" aria-hidden="true">edit</span></button>
-              <button type="button" onclick="deleteProject(this)" aria-label="Delete project" class="text-error p-1 rounded hover:bg-surface-container-high"><span class="material-symbols-outlined text-[15px]" aria-hidden="true">delete</span></button>
+              <button type="button" onclick="editProject(this)" aria-label="Edit project" class="text-primary p-1 rounded hover:bg-surface-container-high"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg></button>
+              <button type="button" onclick="deleteProject(this)" aria-label="Delete project" class="text-error p-1 rounded hover:bg-surface-container-high"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><line x1="10" y1="11" x2="10" y2="17"/><line x1="14" y1="11" x2="14" y2="17"/></svg></button>
             </div>
           </div>
           <p class="proj-addr text-label-sm text-on-surface-variant" data-design-text-token="label-sm">${address}</p>
@@ -8127,8 +8136,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <div class="flex items-start justify-between gap-2">
             <span class="loc-title text-title-sm text-on-surface" data-design-text-token="title-sm">${projectLabel} — ${name}</span>
             <div class="flex items-center gap-1">
-              <button type="button" onclick="editLocationItem(this)" aria-label="Edit location" class="text-primary p-1 rounded hover:bg-surface-container-high"><span class="material-symbols-outlined text-[15px]" aria-hidden="true">edit</span></button>
-              <button type="button" onclick="deleteLocationItem(this)" aria-label="Delete location" class="text-error p-1 rounded hover:bg-surface-container-high"><span class="material-symbols-outlined text-[15px]" aria-hidden="true">delete</span></button>
+              <button type="button" onclick="editLocationItem(this)" aria-label="Edit location" class="text-primary p-1 rounded hover:bg-surface-container-high"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg></button>
+              <button type="button" onclick="deleteLocationItem(this)" aria-label="Delete location" class="text-error p-1 rounded hover:bg-surface-container-high"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><line x1="10" y1="11" x2="10" y2="17"/><line x1="14" y1="11" x2="14" y2="17"/></svg></button>
             </div>
           </div>
           <p class="loc-addr text-label-sm text-on-surface-variant" data-design-text-token="label-sm">${address}</p>
@@ -8600,7 +8609,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <td class="border-r border-outline-variant px-3 py-2 font-mono text-mono-sm text-on-surface-variant whitespace-nowrap"><span data-design-text-token="mono-sm">${password}</span></td>
           <td class="border-r border-outline-variant px-3 py-2 font-mono text-mono-sm text-on-surface-variant whitespace-nowrap"><span data-design-text-token="mono-sm">${contact}</span></td>
           <td class="border-r border-outline-variant px-3 py-2 whitespace-nowrap">${statusBadge}</td>
-          <td class="px-3 py-2 text-right whitespace-nowrap"><button type="button" onclick="editAdminUser(this)" class="text-primary p-1 rounded hover:bg-surface-container-high" aria-label="Edit ${name}"><span class="material-symbols-outlined text-[15px]" aria-hidden="true">edit</span></button></td>
+          <td class="px-3 py-2 text-right whitespace-nowrap"><button type="button" onclick="editAdminUser(this)" class="text-primary p-1 rounded hover:bg-surface-container-high" aria-label="Edit ${name}"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg></button></td>
         `;
       } else {
         const nextIdx = rows.length + 1;
@@ -8622,7 +8631,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <td class="border-r border-outline-variant px-3 py-2 font-mono text-mono-sm text-on-surface-variant whitespace-nowrap"><span data-design-text-token="mono-sm">${password}</span></td>
           <td class="border-r border-outline-variant px-3 py-2 font-mono text-mono-sm text-on-surface-variant whitespace-nowrap"><span data-design-text-token="mono-sm">${contact}</span></td>
           <td class="border-r border-outline-variant px-3 py-2 whitespace-nowrap">${statusBadge}</td>
-          <td class="px-3 py-2 text-right whitespace-nowrap"><button type="button" onclick="editAdminUser(this)" class="text-primary p-1 rounded hover:bg-surface-container-high" aria-label="Edit ${name}"><span class="material-symbols-outlined text-[15px]" aria-hidden="true">edit</span></button></td>
+          <td class="px-3 py-2 text-right whitespace-nowrap"><button type="button" onclick="editAdminUser(this)" class="text-primary p-1 rounded hover:bg-surface-container-high" aria-label="Edit ${name}"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg></button></td>
         `;
         tbody.appendChild(tr);
       }
@@ -8683,7 +8692,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <td class="border-r border-outline-variant px-3 py-2 font-mono text-mono-sm text-on-surface-variant whitespace-nowrap"><span data-design-text-token="mono-sm">${u.password}</span></td>
             <td class="border-r border-outline-variant px-3 py-2 font-mono text-mono-sm text-on-surface-variant whitespace-nowrap"><span data-design-text-token="mono-sm">${u.contact}</span></td>
             <td class="border-r border-outline-variant px-3 py-2 whitespace-nowrap">${statusBadge}</td>
-            <td class="px-3 py-2 text-right whitespace-nowrap"><button type="button" onclick="editAdminUser(this)" class="text-primary p-1 rounded hover:bg-surface-container-high" aria-label="Edit ${u.name}"><span class="material-symbols-outlined text-[15px]" aria-hidden="true">edit</span></button></td>
+            <td class="px-3 py-2 text-right whitespace-nowrap"><button type="button" onclick="editAdminUser(this)" class="text-primary p-1 rounded hover:bg-surface-container-high" aria-label="Edit ${u.name}"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg></button></td>
           `;
           tbody.appendChild(tr);
         });
@@ -10579,8 +10588,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <span data-design-text-token="body-sm">${labelText}</span>
           <div class="flex items-center gap-2 shrink-0">
             <span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">${unitsFormatted}</span>
-            <button type="button" onclick="editMaterialItem(this)" aria-label="Edit material" class="text-primary p-1 rounded hover:bg-surface-container-high"><span class="material-symbols-outlined text-[15px]" aria-hidden="true">edit</span></button>
-            <button type="button" onclick="deleteMaterialItem(this)" aria-label="Delete material" class="text-error p-1 rounded hover:bg-surface-container-high"><span class="material-symbols-outlined text-[15px]" aria-hidden="true">delete</span></button>
+            <button type="button" onclick="editMaterialItem(this)" aria-label="Edit material" class="text-primary p-1 rounded hover:bg-surface-container-high"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg></button>
+            <button type="button" onclick="deleteMaterialItem(this)" aria-label="Delete material" class="text-error p-1 rounded hover:bg-surface-container-high"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><line x1="10" y1="11" x2="10" y2="17"/><line x1="14" y1="11" x2="14" y2="17"/></svg></button>
           </div>
         `;
         list.appendChild(row);
@@ -10689,8 +10698,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <span class="vendor-title" data-design-text-token="body-sm">${name} · ${city}</span>
             <div class="flex items-center gap-2 shrink-0">
               <span class="vendor-cat text-label-sm text-primary" data-design-text-token="label-sm">${cat}</span>
-              <button type="button" onclick="editVendorItem(this)" aria-label="Edit vendor" class="text-primary p-1 rounded hover:bg-surface-container-high"><span class="material-symbols-outlined text-[15px]" aria-hidden="true">edit</span></button>
-              <button type="button" onclick="deleteVendorItem(this)" aria-label="Delete vendor" class="text-error p-1 rounded hover:bg-surface-container-high"><span class="material-symbols-outlined text-[15px]" aria-hidden="true">delete</span></button>
+              <button type="button" onclick="editVendorItem(this)" aria-label="Edit vendor" class="text-primary p-1 rounded hover:bg-surface-container-high"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg></button>
+              <button type="button" onclick="deleteVendorItem(this)" aria-label="Delete vendor" class="text-error p-1 rounded hover:bg-surface-container-high"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><line x1="10" y1="11" x2="10" y2="17"/><line x1="14" y1="11" x2="14" y2="17"/></svg></button>
             </div>
           </div>
           <div class="flex flex-wrap items-center justify-between gap-2 text-label-sm text-on-surface-variant"><span class="vendor-addr" data-design-text-token="label-sm">${address}</span><span class="vendor-gstin font-mono text-mono-sm" data-design-text-token="mono-sm">GSTIN: ${gstin}</span></div>
@@ -11258,7 +11267,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         _downloadBlob(new Blob(['﻿' + _reportCsvText(ds, rows)], { type: 'text/csv;charset=utf-8' }), _csvName);
         showStatus('Excel (CSV) downloaded: ' + _csvName + ' (' + rows.length + ' row' + (rows.length === 1 ? '' : 's') + rangeTxt + ').');
       };
-      if (typeof XLSX !== 'undefined' && typeof _buildXlsxBlob === 'function') {
+      if (typeof ExcelJS !== 'undefined' && typeof _buildXlsxBlob === 'function') {
         _buildXlsxBlob(ds.title, ds.cols, rows.map(r => r.cells)).then(blob => {
           _reportExportArmed = true;
           _downloadBlob(blob, _xlsxName);
@@ -11539,7 +11548,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       var tb = tr.closest ? tr.closest('tbody') : null;
       if (!tb || PORTAL_DELETE_TBODIES.indexOf(tb.id) === -1) return;
       if (tr.querySelector('[data-portal-delete]')) return;
+      if (tr.querySelector('td[colspan]')) return;
       var tds = tr.querySelectorAll('td');
+      if (tds.length < 2) return;
       var last = tds[tds.length - 1];
       if (!last) return;
       var b = document.createElement('button');
@@ -11548,7 +11559,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       b.setAttribute('onclick', 'portalRemoveRow(this)');
       b.setAttribute('aria-label', 'Delete record');
       b.className = 'text-error p-1 rounded hover:bg-surface-container-high';
-      b.innerHTML = '<span class="material-symbols-outlined text-[15px]" aria-hidden="true">delete</span>';
+      b.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><line x1="10" y1="11" x2="10" y2="17"/><line x1="14" y1="11" x2="14" y2="17"/></svg>';
       last.appendChild(document.createTextNode(' '));
       last.appendChild(b);
     }
