@@ -444,7 +444,9 @@
         pdcNo: cellText(tr, 6), pdcVal: parseNum(cellText(tr, 7)),
         balanceText: cellText(tr, 8), balanceNum: parseNum(cellText(tr, 8)),
         dueDate: tr.dataset.due || prev.dueDate || '', aging: tr.dataset.aging || cellText(tr, 9),
-        status: tr.dataset.status || cellText(tr, 10)
+        status: tr.dataset.status || cellText(tr, 10),
+        amountPaid: parseNum(tr.dataset.paid || '') || prev.amountPaid || 0,
+        payDate: tr.dataset.paydate || prev.payDate || ''
       };
     }).filter(function (r) { return r.invoiceLabel; });
   }
@@ -637,7 +639,7 @@
       var statusBadge = r.status === 'Overdue'
         ? 'bg-surface-container border border-error text-error'
         : 'bg-surface-container border border-outline-variant text-on-surface-variant';
-      return '<tr data-status="' + esc(r.status) + '" data-vendor="' + esc(r.vendor) + '" data-aging="' + esc(r.aging) + '" data-due="' + esc(r.dueDate) + '" class="' + rowAlt(i, 'border-b border-outline-variant hover:bg-surface-container/60') + '">' +
+      return '<tr data-status="' + esc(r.status) + '" data-vendor="' + esc(r.vendor) + '" data-aging="' + esc(r.aging) + '" data-due="' + esc(r.dueDate) + '" data-paid="' + esc(r.amountPaid || '') + '" data-paydate="' + esc(r.payDate || '') + '" class="' + rowAlt(i, 'border-b border-outline-variant hover:bg-surface-container/60') + '">' +
         '<td class="border-r border-outline-variant bg-surface-container px-2 py-2 font-mono text-label-sm text-on-surface-variant text-center tabular-nums"><span data-design-text-token="label-sm">' + (i + 1) + '</span></td>' +
         '<td class="border-r border-outline-variant px-3 py-2 font-mono text-mono-sm text-primary whitespace-nowrap cursor-pointer" title="Click to view payment details"><span data-design-text-token="mono-sm">' + esc(r.invoiceLabel) + '</span></td>' +
         '<td class="border-r border-outline-variant px-3 py-2 text-body-sm text-on-surface whitespace-nowrap"><span data-design-text-token="body-sm">' + esc(r.vendor) + '</span></td>' +
@@ -800,7 +802,46 @@
     qcInv.forEach(function (r) {
       invInboxRows.push({ kind: 'inv', grnNo: r.grnNo, invNo: r.invNo, vendor: r.vendor, qcStatus: r.qcStatus, amount: r.totalAmt || '' });
     });
-    var overdue = pays.filter(function (r) { return r.status === 'Overdue'; });
+    var payByLabel = {};
+    pays.forEach(function (r) { payByLabel[String(r.invoiceLabel || '').trim()] = r; });
+    var _invLabelsSeen = {};
+    var paymentPending = invs.map(function (r) {
+      var label = String(r.invNo || '').trim();
+      if (!label) return null;
+      _invLabelsSeen[label] = 1;
+      var pay = payByLabel[label] || null;
+      var invTotal = parseNum(r.totalNum || r.totalAmt || (pay ? pay.invoiceTotal : 0));
+      var bal = invTotal;
+      if (pay) {
+        bal = parseNum(pay.balanceNum);
+        if (!bal && !(pay.balanceNum === 0 || pay.balanceNum === '0')) {
+          bal = Math.max(0, invTotal - (parseNum(pay.advance) + parseNum(pay.creditNote) + parseNum(pay.debitNote) + parseNum(pay.pdcVal) + parseNum(pay.amountPaid)));
+        }
+      }
+      if (!(bal > 0)) return null;
+      if (pay && pay.status === 'Paid') return null;
+      var due = pay ? (pay.dueDate || '') : '';
+      var dueTs = null;
+      try { dueTs = due && typeof parseDmy === 'function' ? parseDmy(due) : null; } catch (e) {}
+      var _now = new Date(); _now.setHours(0, 0, 0, 0);
+      var isOver = !!((pay && pay.status === 'Overdue') || (dueTs && dueTs < _now.getTime()));
+      var agingText = (pay && pay.aging) || '';
+      if (!agingText && dueTs) {
+        var _days = Math.round((_now.getTime() - dueTs) / 86400000);
+        agingText = _days > 0 ? (_days + ' days overdue') : (_days === 0 ? 'Due today' : ((-_days) + ' days left'));
+      }
+      var statusText = isOver ? 'Overdue' : ((pay && pay.status) ? pay.status : 'Pending');
+      if (r.qcStatus && r.qcStatus !== 'Pass') statusText = 'On Hold (QC)';
+      return { invoiceLabel: label, vendor: (pay && pay.vendor) || r.vendor || '', aging: agingText, balanceNum: bal, status: statusText, _over: isOver ? 1 : 0, _due: due };
+    }).filter(Boolean);
+    pays.forEach(function (r) {
+      var label = String(r.invoiceLabel || '').trim();
+      if (!label || _invLabelsSeen[label]) return;
+      var bal = parseNum(r.balanceNum);
+      if (bal > 0 && r.status !== 'Paid') paymentPending.push({ invoiceLabel: label, vendor: r.vendor || '', aging: r.aging || '', balanceNum: bal, status: r.status === 'Overdue' ? 'Overdue' : (r.status || 'Pending'), _over: r.status === 'Overdue' ? 1 : 0, _due: r.dueDate || '' });
+    });
+    paymentPending.sort(function (a, b) { return (b._over - a._over) || String(a._due || '').localeCompare(String(b._due || '')); });
+    var overdue = paymentPending;
     var enqPending = enqs.filter(function (r) {
       var ref = String(r.prRef || r.prNo || '').trim();
       var prPart = ref.split(' · ')[0].trim();
@@ -859,7 +900,7 @@
         '<td class="border-r border-outline-variant px-2.5 py-1.5 text-label-sm text-error whitespace-nowrap"><span data-design-text-token="label-sm">' + esc(r.aging) + '</span></td>' +
         '<td class="border-r border-outline-variant px-2.5 py-1.5 font-mono text-mono-sm text-error text-right tabular-nums whitespace-nowrap"><span data-design-text-token="mono-sm">' + esc(r.balanceText || fmtInr(r.balanceNum)) + '</span></td>' +
         '<td class="border-r border-outline-variant px-2.5 py-1.5 whitespace-nowrap"><span class="text-label-sm text-error" data-design-text-token="label-sm">' + esc(r.status) + '</span></td>',
-        actionBtn('Settle Payment →', "switchModule('pay')"));
+        actionBtn('Settle Payment →', "openPaymentForInvoice('" + esc(r.invoiceLabel) + "')"));
     }).join('');
 
     var counts = [openPrs.length, enqPending.length, pendingPos.length, invInboxRows.length, overdue.length];
@@ -1627,14 +1668,25 @@
           var sel = $('pay-invoice-select');
           var label = (sel && sel.value && sel.selectedIndex >= 0) ? sel.options[sel.selectedIndex].text.split(' · ')[0].trim() : '';
           if (!label) return null;
-          var invRec = cacheGet('invoices', { invNo: label }) || {};
+          var optVendor = (sel && sel.selectedIndex >= 0) ? sel.options[sel.selectedIndex].text.split(' · ').slice(1).join(' · ').trim() : '';
+          var invRec = (cacheRecords('invoices').filter(function (r) { return String(r.invNo || '').trim() === label && (!optVendor || String(r.vendor || '').trim() === optVendor); })[0]) || cacheGet('invoices', { invNo: label }) || {};
+          if (invRec.qcStatus && invRec.qcStatus !== 'Pass') {
+            toast('Invoice is on QC Hold — payment cannot be saved yet.', true);
+            return null;
+          }
+          var _invTot = parseNum($('pay-inv-total') ? $('pay-inv-total').value : 0);
+          var _adjSum = parseNum($('pay-advance') ? $('pay-advance').value : 0) + parseNum($('pay-credit') ? $('pay-credit').value : 0) + parseNum($('pay-debit') ? $('pay-debit').value : 0) + parseNum($('pay-pdc-val') ? $('pay-pdc-val').value : 0) + parseNum($('pay-amount-paid') ? $('pay-amount-paid').value : 0);
+          if (_invTot > 0 && _adjSum > _invTot + 0.01) {
+            toast('Advance + Credit + Debit + PDC + Amount Paid cannot exceed the invoice total.', true);
+            return null;
+          }
           var balanceText = $('pay-balance') ? $('pay-balance').value : '';
           var status = $('pay-status') ? $('pay-status').value : '';
           var pdcNo = $('pay-pdc-no') ? $('pay-pdc-no').value.trim() : '';
           var pdcVal = $('pay-pdc-val') ? parseNum($('pay-pdc-val').value) : 0;
           var record = {
-            invoiceLabel: label, vendor: invRec.vendor || '',
-            invoiceTotal: parseNum($('pay-inv-total') ? $('pay-inv-total').value : 0),
+            invoiceLabel: label, vendor: invRec.vendor || optVendor || '',
+            invoiceTotal: _invTot,
             advance: parseNum($('pay-advance') ? $('pay-advance').value : 0),
             creditNote: parseNum($('pay-credit') ? $('pay-credit').value : 0),
             debitNote: parseNum($('pay-debit') ? $('pay-debit').value : 0),
@@ -1642,21 +1694,26 @@
             balanceText: balanceText, balanceNum: parseNum(balanceText),
             dueDate: $('pay-due-date') ? $('pay-due-date').value : '',
             aging: $('pay-aging') ? $('pay-aging').value : '',
-            status: status
+            status: status,
+            amountPaid: parseNum($('pay-amount-paid') ? $('pay-amount-paid').value : 0),
+            payDate: $('pay-date') ? $('pay-date').value : ''
           };
           var jobs = [upsertOne('payments', record)];
           if (pdcNo) {
+            var prevPdc = cacheGet('pdcs', { pdcNo: pdcNo, invoiceRef: label }) || {};
             jobs.push(upsertOne('pdcs', {
-              pdcNo: pdcNo, invoiceRef: label, vendor: invRec.vendor || '',
+              pdcNo: pdcNo, invoiceRef: label, vendor: invRec.vendor || optVendor || '',
               poRef: invRec.poRef || '', dueDate: record.dueDate,
               amountText: fmtInr(pdcVal), amountNum: pdcVal,
-              status: status === 'Paid' ? 'Cleared' : 'Issued'
+              status: prevPdc.status || 'Issued'
             }));
           }
           return Promise.all(jobs).then(function () {
             window.__portalPayCount = cacheRecords('payments').length;
             renderPayments(cacheRecords('payments'));
             renderPDCs(cacheRecords('pdcs'));
+            safeCall('refreshPaymentInvoiceDropdown');
+            renderInbox();
             afterSync('Payment saved to Google Sheets.');
           });
         }).catch(function (e) { console.warn('[Portal sync] savePaymentRecord', e); });

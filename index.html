@@ -589,7 +589,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <span class="inbox-cat-badge font-mono text-mono-sm bg-surface-container border border-outline-variant text-error px-2 py-0.5 rounded" data-design-text-token="mono-sm">0 pending</span>
             </div>
             <div class="flex items-center gap-gutter-xs">
-              <span class="text-label-sm text-on-surface-variant hidden sm:inline" data-design-text-token="label-sm">Overdue invoice pending settlement</span>
+              <span class="text-label-sm text-on-surface-variant hidden sm:inline" data-design-text-token="label-sm">Invoices awaiting payment settlement</span>
               <button type="button" onclick="exportTableToCsv(&#39;inbox-tbl-pay&#39;, &#39;inbox-export-status&#39;, &#39;Invoice Payment pending items&#39;)" class="inline-flex items-center gap-1 bg-primary-container text-on-primary-container px-2 py-1 rounded font-title text-label-sm hover:opacity-90">
                 <span class="material-symbols-outlined text-[13px]" aria-hidden="true">table_view</span>
                 <span data-design-text-token="label-sm">Export Excel (CSV)</span>
@@ -2319,7 +2319,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
                 <label data-component-id="select-native" data-component-type="select" data-component-variant="native" class="flex flex-col gap-gutter-xs">
                   <span data-design-text-token="label-md" class="text-label-md text-on-surface">Select Invoice</span>
-                  <select id="pay-invoice-select" onchange="loadPaymentInvoice(this.value)" class="w-full bg-surface-container-lowest text-on-surface border border-outline-variant rounded px-2 py-1.5 text-body-sm focus:border-primary focus:ring-0">
+                  <select id="pay-invoice-select" onchange="loadPaymentInvoice(this.value, this.selectedIndex)" class="w-full bg-surface-container-lowest text-on-surface border border-outline-variant rounded px-2 py-1.5 text-body-sm focus:border-primary focus:ring-0">
                     <option value="" selected>Choose Invoice</option>
                   </select>
                 </label>
@@ -2371,6 +2371,17 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                 <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
                   <span data-design-text-token="label-md" class="text-label-md text-on-surface">Balance (₹)</span>
                   <input id="pay-balance" type="text" readonly placeholder="₹0" class="w-full bg-surface-container text-primary border border-outline-variant rounded px-2 py-1.5 font-mono text-mono-sm tabular-nums focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                </label>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
+                <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+                  <span data-design-text-token="label-md" class="text-label-md text-on-surface">Amount Paid (₹)</span>
+                  <input id="pay-amount-paid" type="number" min="0" placeholder="0" oninput="recalcPaymentBalance()" class="w-full bg-surface-container-lowest text-on-surface border border-outline-variant rounded px-2 py-1.5 font-mono text-mono-sm tabular-nums focus:border-primary focus:ring-0">
+                </label>
+                <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+                  <span data-design-text-token="label-md" class="text-label-md text-on-surface">Payment Date</span>
+                  <input id="pay-date" type="text" placeholder="DD-MM-YYYY" class="w-full bg-surface-container-lowest text-on-surface border border-outline-variant rounded px-2 py-1.5 text-body-sm tabular-nums focus:border-primary focus:ring-0">
                 </label>
               </div>
 
@@ -4469,10 +4480,21 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     function refreshPaymentInvoiceDropdown() {
       var sel = document.getElementById('pay-invoice-select');
       if (!sel) return;
+      var paidKeys = {};
+      document.querySelectorAll('#payment-ledger-tbody tr').forEach(function (tr) {
+        var tds = tr.querySelectorAll('td');
+        var lbl = tds[1] ? tds[1].textContent.trim() : '';
+        var vend = tds[2] ? tds[2].textContent.trim() : '';
+        var st = tr.dataset.status || (tds[10] ? tds[10].textContent.trim() : '');
+        var bal = parseFloat(String(tds[8]?.textContent || '').replace(/[^0-9.\-]/g, '')) || 0;
+        var tot = parseFloat(String(tds[3]?.textContent || '').replace(/[^0-9.\-]/g, '')) || 0;
+        if (lbl && tot > 0 && (st === 'Paid' || bal === 0)) paidKeys[lbl + '|' + vend] = 1;
+      });
       var opts = Array.from(document.querySelectorAll('#received-inv-tbody tr')).map(function (tr) {
         var tds = tr.querySelectorAll('td');
         var invNo = tds[2] ? tds[2].textContent.trim() : '';
         var vendor = tds[5] ? tds[5].textContent.trim() : '';
+        if (invNo && paidKeys[invNo + '|' + vendor]) return null;
         return invNo ? { value: invNo, text: vendor ? (invNo + ' · ' + vendor) : invNo } : null;
       }).filter(Boolean);
       rebuildSelectOptions(sel, opts, 'Choose Invoice');
@@ -7357,52 +7379,83 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     const paymentInvoices = {};
 
     function syncPoPaymentToInvoicePayment() {
-      const advRaw = document.getElementById('po-advance-payment')?.value.trim();
-      const pdcNoRaw = document.getElementById('po-pdc-cheque')?.value.trim();
-      const pdcValRaw = document.getElementById('po-pdc-value')?.value.trim();
+      const advRaw = document.getElementById('po-advance-payment')?.value.trim() || '';
+      const pdcNoRaw = document.getElementById('po-pdc-cheque')?.value.trim() || '';
+      const pdcValRaw = document.getElementById('po-pdc-value')?.value.trim() || '';
       const poNo = document.getElementById('po-number')?.value.trim() || '';
-
+      const prev = window.__poPaySyncPrev || (window.__poPaySyncPrev = { 'pay-advance': '', 'pay-pdc-no': '', 'pay-pdc-val': '' });
       const sel = document.getElementById('pay-invoice-select');
-      if (!sel || !sel.value) {
-        if (advRaw !== '' && advRaw !== undefined) {
-          const payAdv = document.getElementById('pay-advance');
-          if (payAdv) payAdv.value = parseFloat(advRaw) || 0;
-        }
-        if (pdcNoRaw !== '' && pdcNoRaw !== undefined) {
-          const payPdcNo = document.getElementById('pay-pdc-no');
-          if (payPdcNo) payPdcNo.value = pdcNoRaw;
-        }
-        if (pdcValRaw !== '' && pdcValRaw !== undefined) {
-          const payPdcVal = document.getElementById('pay-pdc-val');
-          if (payPdcVal) payPdcVal.value = parseFloat(pdcValRaw) || 0;
-        }
-        const badge = document.getElementById('pay-po-sync-badge');
-        if (badge && (advRaw || pdcNoRaw || pdcValRaw)) {
-          badge.textContent = `Synced from ${poNo} · Editable`;
-          badge.classList.remove('hidden');
-        }
-        recalcPaymentBalance();
+      const hasInv = !!(sel && sel.value);
+      function syncNum(id, raw) {
+        const el = document.getElementById(id);
+        if (!el || raw === '') return;
+        const curN = parseFloat(el.value) || 0;
+        const prevN = parseFloat(prev[id]) || 0;
+        if (!hasInv || el.value === '' || curN === prevN) el.value = parseFloat(raw) || 0;
       }
+      syncNum('pay-advance', advRaw);
+      syncNum('pay-pdc-val', pdcValRaw);
+      const payPdcNo = document.getElementById('pay-pdc-no');
+      if (payPdcNo && pdcNoRaw !== '' && (!hasInv || payPdcNo.value === '' || payPdcNo.value === prev['pay-pdc-no'])) {
+        payPdcNo.value = pdcNoRaw;
+      }
+      prev['pay-advance'] = advRaw;
+      prev['pay-pdc-no'] = pdcNoRaw;
+      prev['pay-pdc-val'] = pdcValRaw;
+      const badge = document.getElementById('pay-po-sync-badge');
+      if (badge && (advRaw || pdcNoRaw || pdcValRaw)) {
+        badge.textContent = `Synced from ${poNo} · Editable`;
+        badge.classList.remove('hidden');
+      }
+      recalcPaymentBalance();
     }
 
     function recalcPaymentBalance() {
-      const total = parseFloat(document.getElementById('pay-inv-total').value) || 0;
-      const adv = parseFloat(document.getElementById('pay-advance').value) || 0;
-      const cn = parseFloat(document.getElementById('pay-credit').value) || 0;
-      const dn = parseFloat(document.getElementById('pay-debit').value) || 0;
-      const pdc = parseFloat(document.getElementById('pay-pdc-val').value) || 0;
-      const bal = Math.max(0, total - adv - cn - dn - pdc);
-      document.getElementById('pay-balance').value = formatInr(bal);
+      const total = parseFloat(document.getElementById('pay-inv-total')?.value) || 0;
+      const adv = parseFloat(document.getElementById('pay-advance')?.value) || 0;
+      const cn = parseFloat(document.getElementById('pay-credit')?.value) || 0;
+      const dn = parseFloat(document.getElementById('pay-debit')?.value) || 0;
+      const pdc = parseFloat(document.getElementById('pay-pdc-val')?.value) || 0;
+      const paid = parseFloat(document.getElementById('pay-amount-paid')?.value) || 0;
+      const bal = Math.max(0, total - adv - cn - dn - pdc - paid);
+      const balEl = document.getElementById('pay-balance');
+      if (balEl) balEl.value = formatInr(bal);
+      const statusEl = document.getElementById('pay-status');
+      const dueRaw = document.getElementById('pay-due-date')?.value.trim() || '';
+      let dueTs = null;
+      try { dueTs = (typeof parseDmy === 'function') ? parseDmy(dueRaw) : null; } catch (e) { dueTs = null; }
+      const agingEl = document.getElementById('pay-aging');
+      if (dueTs && agingEl) {
+        const _now = new Date(); _now.setHours(0, 0, 0, 0);
+        const days = Math.round((_now.getTime() - dueTs) / 86400000);
+        agingEl.value = days > 0 ? (days + (days === 1 ? ' day overdue' : ' days overdue')) : (days === 0 ? 'Due today' : ((-days) + ((-days) === 1 ? ' day left' : ' days left')));
+      }
+      if (statusEl && statusEl.value !== 'On Hold (QC)') {
+        if (total > 0 && bal === 0) statusEl.value = 'Paid';
+        else if (dueTs && bal > 0) {
+          const _now2 = new Date(); _now2.setHours(0, 0, 0, 0);
+          if (dueTs < _now2.getTime()) statusEl.value = 'Overdue';
+        }
+      }
     }
 
-    function loadPaymentInvoice(key) {
+    function loadPaymentInvoice(key, optIdx) {
       const invNo = String(key || '');
-      let total = 0, advance = 0, cn = 0, dn = 0, pdcNo = '', pdcVal = 0, due = '', aging = '', status = 'Pending';
+      let total = 0, advance = 0, cn = 0, dn = 0, pdcNo = '', pdcVal = 0, due = '', aging = '', status = 'Pending', amountPaid = 0, payDate = '';
       const num = (t) => parseFloat(String(t || '').replace(/[^0-9.\-]/g, '')) || 0;
-      const invRow = Array.from(document.querySelectorAll('#received-inv-tbody tr')).find(tr => {
-        const tds = tr.querySelectorAll('td');
-        return tds[2] && tds[2].textContent.trim() === invNo;
-      });
+      const invRowsAll = Array.from(document.querySelectorAll('#received-inv-tbody tr')).filter(tr => (tr.querySelectorAll('td')[2]?.textContent.trim() || ''));
+      let invRow = null;
+      if (optIdx != null && invRowsAll[optIdx - 1] && invRowsAll[optIdx - 1].querySelectorAll('td')[2]?.textContent.trim() === invNo) {
+        invRow = invRowsAll[optIdx - 1];
+      }
+      if (!invRow) {
+        const _selOpt = document.getElementById('pay-invoice-select')?.selectedOptions?.[0];
+        const _optVendor = _selOpt ? _selOpt.textContent.split(' · ').slice(1).join(' · ').trim() : '';
+        invRow = invRowsAll.find(tr => {
+          const tds = tr.querySelectorAll('td');
+          return tds[2]?.textContent.trim() === invNo && (!_optVendor || (tds[5]?.textContent.trim() || '') === _optVendor);
+        }) || invRowsAll.find(tr => tr.querySelectorAll('td')[2]?.textContent.trim() === invNo);
+      }
       if (invRow) {
         total = num(invRow.querySelectorAll('td')[6]?.textContent);
       } else if (paymentInvoices[key]) {
@@ -7410,6 +7463,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         total = d.total; advance = d.adv; cn = d.cn; dn = d.dn;
         pdcNo = d.pdcNo || ''; pdcVal = d.pdcVal || 0;
         due = d.due || ''; aging = d.aging || ''; status = d.status || 'Pending';
+        amountPaid = d.amountPaid || 0; payDate = d.payDate || '';
       }
       const payRow = Array.from(document.querySelectorAll('#payment-ledger-tbody tr')).find(tr => {
         const tds = tr.querySelectorAll('td');
@@ -7426,6 +7480,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         due = payRow.dataset.due || '';
         aging = payRow.dataset.aging || (tds[9]?.textContent || '').trim();
         status = payRow.dataset.status || (tds[10]?.textContent || '').trim() || 'Pending';
+        amountPaid = num(payRow.dataset.paid || '');
+        payDate = payRow.dataset.paydate || '';
       }
       const setVal = (id, v) => { const el = document.getElementById(id); if (el) el.value = v; };
       setVal('pay-inv-total', total || '');
@@ -7434,6 +7490,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       setVal('pay-debit', dn || '');
       setVal('pay-pdc-no', pdcNo);
       setVal('pay-pdc-val', pdcVal || '');
+      setVal('pay-amount-paid', amountPaid || '');
+      setVal('pay-date', payDate || '');
       setVal('pay-due-date', due);
       setVal('pay-aging', aging);
       const statusSel = document.getElementById('pay-status');
@@ -7442,8 +7500,25 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         if (status.indexOf('On Hold') === 0) normalized = 'On Hold (QC)';
         const has = Array.from(statusSel.options).some(o => o.text === normalized || o.value === normalized);
         statusSel.value = has ? normalized : 'Pending';
+        const _invQc = invRow?.dataset.qcStatus || '';
+        if (_invQc && _invQc !== 'Pass' && statusSel.value !== 'Paid') statusSel.value = 'On Hold (QC)';
       }
       recalcPaymentBalance();
+    }
+
+    function openPaymentForInvoice(invNo) {
+      if (typeof switchModule === 'function') switchModule('pay');
+      if (typeof showPayEntryWorkspace === 'function') showPayEntryWorkspace();
+      if (typeof refreshPaymentInvoiceDropdown === 'function') refreshPaymentInvoiceDropdown();
+      const sel = document.getElementById('pay-invoice-select');
+      if (sel && invNo) {
+        const matched = Array.from(sel.options).find(o => o.value === invNo || o.textContent.split(' · ')[0].trim() === invNo);
+        if (matched) {
+          sel.value = matched.value;
+          loadPaymentInvoice(sel.value, sel.selectedIndex);
+        }
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
     function savePaymentRecord() {
@@ -7454,9 +7529,115 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         msg.classList.remove('hidden');
         return;
       }
-      const invLabel = sel.options[sel.selectedIndex].text.split(' · ')[0];
+      const invLabel = sel.options[sel.selectedIndex].text.split(' · ')[0].trim();
+      const optVendor = sel.options[sel.selectedIndex].text.split(' · ').slice(1).join(' · ').trim();
+      const invRowsAll = Array.from(document.querySelectorAll('#received-inv-tbody tr')).filter(tr => (tr.querySelectorAll('td')[2]?.textContent.trim() || ''));
+      let invRow = (sel.selectedIndex > 0 && invRowsAll[sel.selectedIndex - 1] && invRowsAll[sel.selectedIndex - 1].querySelectorAll('td')[2]?.textContent.trim() === invLabel)
+        ? invRowsAll[sel.selectedIndex - 1]
+        : invRowsAll.find(tr => { const tds = tr.querySelectorAll('td'); return tds[2]?.textContent.trim() === invLabel && (!optVendor || (tds[5]?.textContent.trim() || '') === optVendor); });
+      const invQc = invRow?.dataset.qcStatus || '';
+      if (invQc && invQc !== 'Pass') {
+        msg.textContent = 'This invoice is on QC Hold — payment cannot be updated yet.';
+        msg.classList.remove('hidden');
+        return;
+      }
+      const numOf = (id) => parseFloat(document.getElementById(id)?.value) || 0;
+      const total = numOf('pay-inv-total');
+      const adv = numOf('pay-advance'), cn = numOf('pay-credit'), dn = numOf('pay-debit'), pdcVal = numOf('pay-pdc-val');
+      const paid = numOf('pay-amount-paid');
+      const adjSum = adv + cn + dn + pdcVal + paid;
+      if (total > 0 && adjSum > total + 0.01) {
+        msg.textContent = 'Advance + Credit + Debit + PDC + Amount Paid cannot exceed the invoice total.';
+        msg.classList.remove('hidden');
+        return;
+      }
+      const dateEl = document.getElementById('pay-date');
+      if (paid > 0 && dateEl && !dateEl.value.trim()) {
+        const _d = new Date(); const _p = (x) => String(x).padStart(2, '0');
+        dateEl.value = `${_p(_d.getDate())}-${_p(_d.getMonth() + 1)}-${_d.getFullYear()}`;
+      }
+      recalcPaymentBalance();
+      const balNum = Math.max(0, total - adjSum);
+      const statusSel = document.getElementById('pay-status');
+      if (total > 0 && balNum === 0) statusSel.value = 'Paid';
+      else if (statusSel.value === 'Paid') statusSel.value = (paid > 0 || pdcVal > 0 || adv > 0) ? 'Partial / PDC Issued' : 'Pending';
+      const status = statusSel.value;
+      const vendor = invRow ? (invRow.querySelectorAll('td')[5]?.textContent.trim() || '') : optVendor;
+      const due = document.getElementById('pay-due-date')?.value.trim() || '';
+      const aging = document.getElementById('pay-aging')?.value.trim() || '';
+      const pdcNo = document.getElementById('pay-pdc-no')?.value.trim() || '';
+      const balanceText = document.getElementById('pay-balance')?.value || '';
+      const payDate = dateEl?.value.trim() || '';
+      paymentInvoices[invLabel] = { total, adv, cn, dn, pdcNo, pdcVal, due, aging, status, amountPaid: paid, payDate };
+      const esc = (typeof escRecHtml === 'function') ? escRecHtml : (s) => String(s);
+      const fmt = (typeof formatInr === 'function') ? formatInr : (n) => (n || 0);
+      const statusBadge = status === 'Overdue'
+        ? 'bg-surface-container border border-error text-error'
+        : 'bg-surface-container border border-outline-variant text-on-surface-variant';
+      const innerCells =
+        '<td class="border-r border-outline-variant px-3 py-2 font-mono text-mono-sm text-primary whitespace-nowrap cursor-pointer" title="Click to view payment details"><span data-design-text-token="mono-sm">' + esc(invLabel) + '</span></td>' +
+        '<td class="border-r border-outline-variant px-3 py-2 text-body-sm text-on-surface whitespace-nowrap"><span data-design-text-token="body-sm">' + esc(vendor) + '</span></td>' +
+        '<td class="border-r border-outline-variant px-3 py-2 font-mono text-mono-sm text-on-surface text-right tabular-nums whitespace-nowrap"><span data-design-text-token="mono-sm">' + esc(fmt(total)) + '</span></td>' +
+        '<td class="border-r border-outline-variant px-3 py-2 font-mono text-mono-sm text-on-surface text-right tabular-nums whitespace-nowrap"><span data-design-text-token="mono-sm">' + esc(fmt(adv)) + '</span></td>' +
+        '<td class="border-r border-outline-variant px-3 py-2 font-mono text-mono-sm text-on-surface-variant text-right tabular-nums whitespace-nowrap"><span data-design-text-token="mono-sm">' + esc(fmt(cn) + ' / ' + fmt(dn)) + '</span></td>' +
+        '<td class="border-r border-outline-variant px-3 py-2 font-mono text-mono-sm text-on-surface-variant whitespace-nowrap"><span data-design-text-token="mono-sm">' + esc(pdcNo || '—') + '</span></td>' +
+        '<td class="border-r border-outline-variant px-3 py-2 font-mono text-mono-sm text-on-surface text-right tabular-nums whitespace-nowrap"><span data-design-text-token="mono-sm">' + esc(fmt(pdcVal)) + '</span></td>' +
+        '<td class="border-r border-outline-variant px-3 py-2 font-mono text-mono-sm ' + (status === 'Overdue' ? 'text-error' : 'text-primary') + ' text-right tabular-nums whitespace-nowrap"><span data-design-text-token="mono-sm">' + esc(balanceText) + '</span></td>' +
+        '<td class="border-r border-outline-variant px-3 py-2 text-label-sm text-on-surface-variant whitespace-nowrap"><span data-design-text-token="label-sm">' + esc(aging) + '</span></td>' +
+        '<td class="px-3 py-2 whitespace-nowrap"><span class="inline-block text-label-sm ' + statusBadge + ' px-2 py-0.5 rounded" data-design-text-token="label-sm">' + esc(status) + '</span></td>';
+      const tb = document.getElementById('payment-ledger-tbody');
+      if (tb) {
+        let row = Array.from(tb.querySelectorAll('tr')).find(tr => tr.querySelectorAll('td')[1]?.textContent.trim() === invLabel);
+        if (row) {
+          const firstCell = row.querySelectorAll('td')[0]?.outerHTML || '';
+          row.dataset.status = status; row.dataset.vendor = vendor; row.dataset.aging = aging; row.dataset.due = due;
+          row.dataset.paid = String(paid); row.dataset.paydate = payDate;
+          row.innerHTML = firstCell + innerCells;
+        } else {
+          const ntr = document.createElement('tr');
+          ntr.dataset.status = status; ntr.dataset.vendor = vendor; ntr.dataset.aging = aging; ntr.dataset.due = due;
+          ntr.dataset.paid = String(paid); ntr.dataset.paydate = payDate;
+          ntr.className = 'border-b border-outline-variant hover:bg-surface-container/60';
+          const idx = tb.querySelectorAll('tr').length + 1;
+          ntr.innerHTML = '<td class="border-r border-outline-variant bg-surface-container px-2 py-2 font-mono text-label-sm text-on-surface-variant text-center tabular-nums"><span data-design-text-token="label-sm">' + idx + '</span></td>' + innerCells;
+          tb.appendChild(ntr);
+        }
+      }
+      if (pdcNo) {
+        const ptb = document.getElementById('pdc-tracking-tbody');
+        if (ptb) {
+          const poRef = invRow?.dataset.poRef || '';
+          const prow = Array.from(ptb.querySelectorAll('tr')).find(tr => { const tds = tr.querySelectorAll('td'); return tds[1]?.textContent.trim() === pdcNo && (tds[4]?.textContent || '').includes(invLabel); });
+          if (prow) {
+            const tds = prow.querySelectorAll('td');
+            prow.dataset.vendor = vendor; prow.dataset.status = prow.querySelector('select')?.value || 'Issued';
+            if (tds[2]) tds[2].textContent = due;
+            if (tds[3]) tds[3].textContent = vendor;
+            if (tds[4]) tds[4].textContent = [poRef, invLabel].filter(Boolean).join(' · ');
+            if (tds[5]) tds[5].textContent = fmt(pdcVal);
+          } else {
+            const optsHtml = ['Issued', 'Cleared', 'On Hold', 'Bounced'].map(o => '<option value="' + o + '">' + o + '</option>').join('');
+            const ntr = document.createElement('tr');
+            ntr.dataset.vendor = vendor; ntr.dataset.status = 'Issued';
+            ntr.className = 'border-b border-outline-variant hover:bg-surface-container/60';
+            const idx = ptb.querySelectorAll('tr').length + 1;
+            ntr.innerHTML =
+              '<td class="border-r border-outline-variant bg-surface-container px-2 py-2 font-mono text-label-sm text-on-surface-variant text-center tabular-nums"><span data-design-text-token="label-sm">' + idx + '</span></td>' +
+              '<td class="border-r border-outline-variant px-3 py-2 font-mono text-mono-sm text-primary whitespace-nowrap"><span data-design-text-token="mono-sm">' + esc(pdcNo) + '</span></td>' +
+              '<td class="border-r border-outline-variant px-3 py-2 text-body-sm text-on-surface tabular-nums whitespace-nowrap"><span data-design-text-token="body-sm">' + esc(due) + '</span></td>' +
+              '<td class="border-r border-outline-variant px-3 py-2 text-body-sm text-on-surface whitespace-nowrap"><span data-design-text-token="body-sm">' + esc(vendor) + '</span></td>' +
+              '<td class="border-r border-outline-variant px-3 py-2 text-body-sm text-on-surface-variant whitespace-nowrap"><span data-design-text-token="body-sm">' + esc([poRef, invLabel].filter(Boolean).join(' · ')) + '</span></td>' +
+              '<td class="border-r border-outline-variant px-3 py-2 font-mono text-mono-sm text-on-surface text-right tabular-nums whitespace-nowrap"><span data-design-text-token="mono-sm">' + esc(fmt(pdcVal)) + '</span></td>' +
+              '<td class="px-3 py-2 whitespace-nowrap"><select aria-label="Status ' + esc(pdcNo) + '" class="bg-surface-container text-on-surface border border-outline-variant rounded px-2 py-1 text-label-sm focus:border-primary focus:ring-0">' + optsHtml + '</select></td>';
+            ptb.appendChild(ntr);
+          }
+        }
+      }
       msg.textContent = `Payment record updated for ${invLabel}.`;
       msg.classList.remove('hidden');
+      if (typeof refreshPaymentInvoiceDropdown === 'function') refreshPaymentInvoiceDropdown();
+      if (typeof filterPaymentLedger === 'function') filterPaymentLedger();
+      if (typeof updatePdcKpis === 'function') updatePdcKpis();
     }
 
     function filterPaymentLedger(statusOverride) {
@@ -10995,6 +11176,17 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       var _cf = (tbId === 'submitted-pr-tbody') ? 'Delete this PR? Its related enquiry and quotation drafts will also be deleted. This cannot be undone.' : 'Delete this record? This cannot be undone.';
       if (!confirm(_cf)) return;
       function finish() {
+        if (tbId === 'payment-ledger-tbody') {
+          var _payInvLabel = cell(1), _payPdcNo = cell(6);
+          document.querySelectorAll('#pdc-tracking-tbody tr').forEach(function (ptr) {
+            var ptds = ptr.querySelectorAll('td');
+            if (ptds[1] && ptds[1].textContent.trim() === _payPdcNo && (ptds[4]?.textContent || '').includes(_payInvLabel)) ptr.remove();
+          });
+          if (window.__portalApiSyncDelete && _payPdcNo && _payPdcNo !== '—') {
+            try { window.__portalApiSyncDelete('pdcs', { pdcNo: _payPdcNo, invoiceRef: _payInvLabel }).catch(function () {}); } catch (e) {}
+          }
+          try { if (typeof updatePdcKpis === 'function') updatePdcKpis(); } catch (e) {}
+        }
         tr.remove();
         ['filterSubmittedPrs','filterIssuedPos','filterReceivedInvs','filterPaymentLedger','filterPdcRows','filterAdminUsers','updateDashboardKpis'].forEach(function (n) {
           try { if (typeof window[n] === 'function') window[n](); } catch (e) {}
