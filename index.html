@@ -8945,7 +8945,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       'HO': 'HO',
       'HO (Head Office)': 'HO',
       'Admin': 'HO',
-      'Managing Director': 'HO',
+      'Managing Director': 'APPROVER',
       'Procurement Officer': 'PROCUREMENT',
       'Accounts Manager': 'ACCOUNTS',
       'Site Engineer': 'SITE_ENGINEER'
@@ -8966,7 +8966,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       var key = getPermissionRoleKey(roleLabel);
       var label = String(roleLabel || '').trim();
       if (label) roleKeyLabels[key] = label;
-      if ((key === 'HO' || String(label).toLowerCase() === 'admin' || String(label).toLowerCase() === 'managing director')) {
+      if (key === 'HO') {
         rolePermissionsStore[key] = rolePermissionsStore[key] || {};
         permModules.forEach(function (m) {
           if (!rolePermissionsStore[key][m] || !rolePermissionsStore[key][m].length) {
@@ -8995,6 +8995,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       var current = sel.value;
       var inverse = {};
       Object.keys(roleLabelToKey).forEach(function (label) { inverse[roleLabelToKey[label]] = label; });
+      inverse.HO = 'HO (Head Office — All Access)';
+      inverse.APPROVER = 'Managing Director';
+      inverse.PROCUREMENT = 'Procurement Officer';
+      inverse.ACCOUNTS = 'Accounts Manager';
+      inverse.SITE_ENGINEER = 'Site Engineer';
       var opts = [], optSeen = {};
       function addOpt(key, label) {
         if (!optSeen[key]) { optSeen[key] = 1; opts.push({ key: key, label: label || key }); }
