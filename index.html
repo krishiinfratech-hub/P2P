@@ -3240,18 +3240,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               </label>
               <label class="flex flex-col gap-1">
                 <span class="text-label-md text-on-surface" data-design-text-token="label-md">Role *</span>
-                <input id="new-user-role" type="text" list="role-suggestions" required placeholder="Type role, e.g. Site Engineer" class="w-full bg-surface-container-lowest text-on-surface border border-outline-variant rounded px-2.5 py-1.5 text-body-sm focus:border-primary focus:ring-0">
-                <datalist id="role-suggestions">
-                  <option value="HO"></option>
-                  <option value="Site Engineer"></option>
-                  <option value="Procurement Officer"></option>
-                  <option value="Accounts Manager"></option>
-                  <option value="Managing Director"></option>
-                  <option value="Project Manager"></option>
-                  <option value="Store Incharge"></option>
-                  <option value="Auditor"></option>
-                  <option value="Viewer"></option>
-                </datalist>
+                <input id="new-user-role" type="text" required placeholder="Enter role manually, e.g. Site Engineer" class="w-full bg-surface-container-lowest text-on-surface border border-outline-variant rounded px-2.5 py-1.5 text-body-sm focus:border-primary focus:ring-0">
               </label>
               <label class="flex flex-col gap-1">
                 <span class="text-label-md text-on-surface" data-design-text-token="label-md">Assigned Project</span>
@@ -8993,27 +8982,26 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         if (role && !seen[role]) { seen[role] = 1; roles.push(role); }
       });
       var current = sel.value;
-      var inverse = {};
-      Object.keys(roleLabelToKey).forEach(function (label) { inverse[roleLabelToKey[label]] = label; });
-      inverse.HO = 'HO (Head Office — All Access)';
-      inverse.APPROVER = 'Managing Director';
-      inverse.PROCUREMENT = 'Procurement Officer';
-      inverse.ACCOUNTS = 'Accounts Manager';
-      inverse.SITE_ENGINEER = 'Site Engineer';
       var opts = [], optSeen = {};
       function addOpt(key, label) {
         if (!optSeen[key]) { optSeen[key] = 1; opts.push({ key: key, label: label || key }); }
       }
+      // Only roles actually assigned to users (Admin -> Users) appear here.
       roles.forEach(function (r) { addOpt(ensurePermissionRole(r), r); });
-      Object.keys(rolePermissionsStore).forEach(function (k) {
-        addOpt(k, roleKeyLabels[k] || inverse[k] || k);
-      });
       sel.innerHTML = opts.map(function (o) {
         return '<option value="' + o.key.replace(/"/g, '&quot;') + '">' +
           o.label.replace(/</g, '&lt;') + '</option>';
       }).join('');
+      if (!opts.length) {
+        var emptyTb = document.getElementById('perms-matrix-tbody');
+        if (emptyTb) emptyTb.innerHTML = '';
+        return;
+      }
       if (opts.some(function (o) { return o.key === current; })) sel.value = current;
-      else if (opts.length) sel.value = opts[0].key;
+      else {
+        sel.value = opts[0].key;
+        if (typeof loadRolePermissions === 'function') loadRolePermissions(sel.value);
+      }
     }
     refreshPermissionsRoleDropdown();
 
@@ -9913,7 +9901,15 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           return _po > 0;
         }).map((tr, i) => {
           const itemCell = tr.querySelector('td:nth-child(1)');
-          const item = itemCell ? Array.from(itemCell.querySelectorAll('span')).map(s => s.textContent.trim()).filter(Boolean)[0] || itemCell.textContent.trim() : '';
+          let item = '';
+          if (itemCell) {
+            const _clone = itemCell.cloneNode(true);
+            _clone.querySelectorAll('span').forEach(s => {
+              const t = s.textContent.trim();
+              if (/^(STEEL|CEMENT|PIPES?|SAFETY MATERIALS|MATERIALS)$/i.test(t)) s.remove();
+            });
+            item = _clone.textContent.replace(/\s+/g, ' ').trim().replace(/\s*(STEEL|CEMENT|PIPES|SAFETY MATERIALS)$/i, '').trim();
+          }
           const poQty = tr.querySelector('td:nth-child(3)')?.textContent.trim() || '';
           return `
             <tr>
@@ -9923,14 +9919,16 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             </tr>
           `;
         }).join('');
-        const _catRowsHtml = Object.entries(_catRecvMap).map(([catName, info]) => {
+        const _catEntries = Object.entries(_catRecvMap);
+        const _multiCat = _catEntries.length > 1;
+        const _catRowsHtml = _catEntries.map(([catName, info]) => {
           const totalPoTxt = info.po ? `${info.po} ${info.unit}`.trim() : '—';
           const totalRecvTxt = info.qty ? `${info.qty} ${info.unit}`.trim() : '—';
           return `
-            <tr>
+            ${_multiCat ? `<tr>
               <td class="px-2.5 py-1.5 font-title text-surface" style="width:45%">Category</td>
               <td class="px-2.5 py-1.5 font-title text-surface">Total ${escRecHtml(catName)}</td>
-            </tr>
+            </tr>` : ''}
             <tr>
               <td class="px-2.5 py-1.5 text-surface">Total PO Qty</td>
               <td class="px-2.5 py-1.5 text-right tabular-nums text-surface">${escRecHtml(totalPoTxt)}</td>
