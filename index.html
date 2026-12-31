@@ -2630,11 +2630,19 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <span data-design-text-token="body-sm">Track Post-Dated Cheques (PDCs) issued against POs and Invoices, maturity dates, and clearance status.</span>
             </p>
           </div>
-          <button type="button" onclick="switchModule(&#39;pay&#39;)" class="inline-flex items-center gap-1.5 bg-secondary-container text-on-secondary-container border border-outline-variant px-3 py-1.5 rounded font-title text-label-sm hover:bg-surface-container">
-            <span class="material-symbols-outlined text-[14px]" aria-hidden="true">arrow_back</span>
-            <span data-design-text-token="label-sm">Back to Invoice Payment</span>
-          </button>
+          <div class="flex flex-wrap items-center gap-gutter-xs">
+            <button type="button" onclick="exportTableToCsv('pdc-tracking-table', 'pdc-export-status', 'PDC tracking')" class="inline-flex items-center gap-1.5 bg-primary-container text-on-primary-container px-3 py-1.5 rounded font-title text-label-sm hover:opacity-90">
+              <span class="material-symbols-outlined text-[14px]" aria-hidden="true">download</span>
+              <span data-design-text-token="label-sm">Export</span>
+            </button>
+            <button type="button" onclick="switchModule(&#39;pay&#39;)" class="inline-flex items-center gap-1.5 bg-secondary-container text-on-secondary-container border border-outline-variant px-3 py-1.5 rounded font-title text-label-sm hover:bg-surface-container">
+              <span class="material-symbols-outlined text-[14px]" aria-hidden="true">arrow_back</span>
+              <span data-design-text-token="label-sm">Back to Invoice Payment</span>
+            </button>
+          </div>
         </header>
+
+        <p id="pdc-export-status" class="hidden text-label-sm text-primary" data-design-text-token="label-sm"></p>
 
         <!-- PDC Summary KPIs -->
         <div class="grid grid-cols-2 lg:grid-cols-4 gap-gutter-sm">
@@ -4162,30 +4170,114 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       if (countEl) countEl.textContent = `${visible} ${visible === 1 ? 'row' : 'rows'}`;
     }
 
+    function _downloadExportBlob(blob, filename) {
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = filename;
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 4000);
+    }
+    function _downloadCsvText(filename, csvContent) {
+      _downloadExportBlob(new Blob(['﻿' + csvContent], { type: 'text/csv;charset=utf-8' }), filename);
+    }
+    function _xmlEsc(s) { return String(s === undefined || s === null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+    function _xlsxColRef(idx) {
+      let s = ''; let n = idx + 1;
+      while (n > 0) { const r = (n - 1) % 26; s = String.fromCharCode(65 + r) + s; n = Math.floor((n - 1) / 26); }
+      return s;
+    }
+    function _buildXlsxBlob(sheetName, headers, rows) {
+      const zip = new JSZip();
+      const sheetTitle = String(sheetName || 'Sheet1').replace(/[\[\]:*?/\\]/g, ' ').slice(0, 31) || 'Sheet1';
+      let sheetXml = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetData>';
+      [headers].concat(rows).forEach((row, ri) => {
+        sheetXml += '<row r="' + (ri + 1) + '">';
+        (row || []).forEach((val, ci) => {
+          const ref = _xlsxColRef(ci) + (ri + 1);
+          const raw = String(val === undefined || val === null ? '' : val).trim();
+          const numClean = raw.replace(/₹/g, '').replace(/,/g, '').trim();
+          if (/^[+-]?(\d+(\.\d*)?|\.\d+)$/.test(numClean)) {
+            sheetXml += '<c r="' + ref + '"><v>' + numClean + '</v></c>';
+          } else {
+            sheetXml += '<c r="' + ref + '" t="inlineStr"><is><t xml:space="preserve">' + _xmlEsc(raw) + '</t></is></c>';
+          }
+        });
+        sheetXml += '</row>';
+      });
+      sheetXml += '</sheetData></worksheet>';
+      zip.file('[Content_Types].xml', '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/></Types>');
+      zip.folder('_rels').file('.rels', '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>');
+      zip.file('xl/workbook.xml', '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets><sheet name="' + _xmlEsc(sheetTitle) + '" sheetId="1" r:id="rId1"/></sheets></workbook>');
+      zip.folder('xl/_rels').file('workbook.xml.rels', '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheets" Target="worksheets/sheet1.xml"/></Relationships>');
+      zip.folder('xl/worksheets').file('sheet1.xml', sheetXml);
+      return zip.generateAsync({ type: 'blob', mimeType: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+    }
+    function _fmtFileDate(ts) {
+      const d = new Date(ts); const p = (x) => String(x).padStart(2, '0');
+      return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate());
+    }
+    function _exportDateRangeStrs(candidates) {
+      const stamps = (candidates || []).map(v => {
+        try { return (typeof parseDmy === 'function') ? parseDmy(String(v || '').split(' ')[0]) : null; } catch (e) { return null; }
+      }).filter(v => v);
+      if (!stamps.length) { const t = _fmtFileDate(Date.now()); return [t, t]; }
+      return [_fmtFileDate(Math.min.apply(null, stamps)), _fmtFileDate(Math.max.apply(null, stamps))];
+    }
+    function _exportSlug(label) {
+      return String(label || 'export').toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || 'export';
+    }
     function exportTableToCsv(tableId, msgId, label) {
       const table = document.getElementById(tableId);
+      const msgEl = document.getElementById(msgId);
       if (!table) return;
-      const lines = [];
-      const headers = Array.from(table.querySelectorAll('thead th')).map(th => `"${th.textContent.trim().replace(/"/g, '""')}"`);
-      lines.push(headers.join(','));
-
-      let exportedCount = 0;
+      const headerTexts = Array.from(table.querySelectorAll('thead th')).map(th => th.textContent.trim());
+      const dateColMap = { 'submitted-pr-table': 2, 'issued-po-table': 4, 'received-inv-table': 3, 'audit-logs-table': 1, 'pdc-tracking-table': 2, 'inbox-tbl-req': 2, 'inbox-tbl-po': 2 };
+      const dateCandidates = [];
+      const rowsData = [];
       table.querySelectorAll('tbody tr').forEach(tr => {
         if (tr.classList.contains('hidden')) return;
-        const cells = Array.from(tr.querySelectorAll('td')).map(td => `"${td.textContent.trim().replace(/"/g, '""')}"`);
-        lines.push(cells.join(','));
-        exportedCount++;
+        const cells = Array.from(tr.querySelectorAll('td')).map(td => {
+          const selEl = td.querySelector('select');
+          return (selEl ? selEl.value : td.textContent).trim();
+        });
+        rowsData.push(cells);
+        if (tableId === 'payment-ledger-table') {
+          const dv = tr.dataset.paydate || tr.dataset.due || '';
+          if (dv) dateCandidates.push(dv);
+        } else if (dateColMap[tableId] !== undefined) {
+          const dv = cells[dateColMap[tableId]] || '';
+          if (dv) dateCandidates.push(dv);
+        }
       });
-
-      const csvContent = lines.join('\n');
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(csvContent).catch(() => {});
+      if (!rowsData.length) {
+        if (msgEl) {
+          msgEl.textContent = `No ${label} rows to export.`;
+          msgEl.classList.remove('hidden');
+        }
+        return;
       }
-
-      const msgEl = document.getElementById(msgId);
-      if (msgEl) {
-        msgEl.textContent = `Exported ${exportedCount} ${label} (CSV copied to clipboard for Excel).`;
-        msgEl.classList.remove('hidden');
+      const range = _exportDateRangeStrs(dateCandidates);
+      const slug = _exportSlug(label);
+      const finishMsg = (filename) => {
+        if (msgEl) {
+          msgEl.textContent = `Exported ${rowsData.length} ${label} (Excel downloaded: ${filename}).`;
+          msgEl.classList.remove('hidden');
+        }
+      };
+      if (typeof JSZip !== 'undefined') {
+        const filename = `${slug}_${range[0]}_${range[1]}.xlsx`;
+        _buildXlsxBlob(label, headerTexts, rowsData).then(blob => {
+          _downloadExportBlob(blob, filename);
+          finishMsg(filename);
+        }).catch(() => {
+          const csvName = `${slug}_${range[0]}_${range[1]}.csv`;
+          _downloadCsvText(csvName, [headerTexts].concat(rowsData).map(r => r.map(v => '"' + String(v).replace(/"/g, '""') + '"').join(',')).join('\n'));
+          finishMsg(csvName);
+        });
+      } else {
+        const filename = `${slug}_${range[0]}_${range[1]}.csv`;
+        _downloadCsvText(filename, [headerTexts].concat(rowsData).map(r => r.map(v => '"' + String(v).replace(/"/g, '""') + '"').join(',')).join('\n'));
+        finishMsg(filename);
       }
     }
 
@@ -6248,30 +6340,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     }
 
     function exportSubmittedPrs() {
-      const table = document.getElementById('submitted-pr-table');
-      if (!table) return;
-      const lines = [];
-      const headers = Array.from(table.querySelectorAll('thead th')).map(th => `"${th.textContent.trim().replace(/"/g, '""')}"`);
-      lines.push(headers.join(','));
-
-      let exportedCount = 0;
-      table.querySelectorAll('tbody tr').forEach(tr => {
-        if (tr.classList.contains('hidden')) return;
-        const cells = Array.from(tr.querySelectorAll('td')).map(td => `"${td.textContent.trim().replace(/"/g, '""')}"`);
-        lines.push(cells.join(','));
-        exportedCount++;
-      });
-
-      const csvContent = lines.join('\n');
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(csvContent).catch(() => {});
-      }
-
-      const msgEl = document.getElementById('pr-export-status');
-      if (msgEl) {
-        msgEl.textContent = `Exported ${exportedCount} submitted site requirement rows (CSV copied to clipboard for Excel).`;
-        msgEl.classList.remove('hidden');
-      }
+      exportTableToCsv('submitted-pr-table', 'pr-export-status', 'submitted site requirement rows');
     }
 
     // =========================================================================
@@ -11130,10 +11199,37 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         showStatus('Opening print dialog for ' + ds.title + rangeTxt + ' — choose "Save as PDF" to download.');
         return;
       }
-      _reportExportArmed = true;
-      _downloadBlob(new Blob(['﻿' + _reportCsvText(ds, rows)], { type: 'text/csv;charset=utf-8' }),
-        ds.title.replace(/[^A-Za-z0-9]+/g, '_') + rangeTxt.replace(/[^A-Za-z0-9]+/g, '-') + '.csv');
-      showStatus('Excel (CSV) downloaded: ' + ds.title + ' (' + rows.length + ' row' + (rows.length === 1 ? '' : 's') + rangeTxt + ').');
+      const _repSlug = ds.title.replace(/[^A-Za-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || 'report';
+      const _repFromInp = (document.getElementById('rep-from-date')?.value || '').trim();
+      const _repToInp = (document.getElementById('rep-to-date')?.value || '').trim();
+      let _repFrom = '', _repTo = '';
+      try {
+        const _fts = (_repFromInp && typeof parseDmy === 'function') ? parseDmy(_repFromInp) : null;
+        const _tts = (_repToInp && typeof parseDmy === 'function') ? parseDmy(_repToInp) : null;
+        if (_fts && _tts) { _repFrom = _fmtFileDate(_fts); _repTo = _fmtFileDate(_tts); }
+      } catch (e) {}
+      if (!_repFrom) {
+        const _dateCol = ds.cols.findIndex(c => /date/i.test(c));
+        const _cands = _dateCol >= 0 ? rows.map(r => r.cells[_dateCol] || '') : [];
+        const _range = _exportDateRangeStrs(_cands);
+        _repFrom = _range[0]; _repTo = _range[1];
+      }
+      const _xlsxName = `${_repSlug}_${_repFrom}_${_repTo}.xlsx`;
+      const _csvFallback = () => {
+        _reportExportArmed = true;
+        const _csvName = `${_repSlug}_${_repFrom}_${_repTo}.csv`;
+        _downloadBlob(new Blob(['﻿' + _reportCsvText(ds, rows)], { type: 'text/csv;charset=utf-8' }), _csvName);
+        showStatus('Excel (CSV) downloaded: ' + _csvName + ' (' + rows.length + ' row' + (rows.length === 1 ? '' : 's') + rangeTxt + ').');
+      };
+      if (typeof JSZip !== 'undefined' && typeof _buildXlsxBlob === 'function') {
+        _buildXlsxBlob(ds.title, ds.cols, rows.map(r => r.cells)).then(blob => {
+          _reportExportArmed = true;
+          _downloadBlob(blob, _xlsxName);
+          showStatus('Excel downloaded: ' + _xlsxName + ' (' + rows.length + ' row' + (rows.length === 1 ? '' : 's') + rangeTxt + ').');
+        }).catch(() => _csvFallback());
+      } else {
+        _csvFallback();
+      }
     }
 
     // =========================================================================
