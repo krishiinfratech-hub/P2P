@@ -738,6 +738,7 @@
     }).join('');
     // Keep Admin -> Permissions roles in sync with the roles in Users.
     safeCall('refreshPermissionsRoleDropdown');
+    safeCall('refreshUserFilterDropdowns');
   }
   function renderAudit(records) {
     var tb = $('audit-logs-tbody'); if (!tb) return;
@@ -992,6 +993,9 @@
         Object.keys(s.permissions).forEach(function (k) { rolePermissionsStore[k] = s.permissions[k]; });
         safeCall('refreshPermissionsRoleDropdown');
         safeCall('loadRolePermissions', $('perms-role-select') ? $('perms-role-select').value : 'APPROVER');
+        // Saved permissions load AFTER the initial login apply (which used
+        // code defaults) — re-apply so nav/buttons reflect the saved matrix.
+        safeCall('applyRolePermissions', (typeof activeRoleKey !== 'undefined' ? activeRoleKey : undefined));
       }
       if (s.receipt && typeof receiptSettingsStore !== 'undefined') {
         Object.keys(s.receipt).forEach(function (sec) {
