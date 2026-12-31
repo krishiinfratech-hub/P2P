@@ -1569,7 +1569,7 @@
           if (locSel && locSel.selectedOptions && locSel.selectedOptions[0]) locLabel = locSel.selectedOptions[0].textContent.trim();
           var qc = 'Pass';
           document.querySelectorAll('#grn-cat-totals-body .cat-qc-badge').forEach(function (b) {
-            if (/^-\s*[\d.]+\s*QC/.test(b.textContent.trim())) qc = 'QC Hold';
+            if (/^Short\s/.test(b.textContent.trim()) || /^-\s*[\d.]+\s*QC/.test(b.textContent.trim())) qc = 'QC Hold';
           });
           var catReceivedByCat = {};
           Array.from(document.querySelectorAll('#grn-cat-totals-body tr')).forEach(function (tr) {

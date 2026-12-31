@@ -290,35 +290,66 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         </header>
 
         <!-- PR, PO & Invoice Received KPIs -->
-        <section class="grid grid-cols-2 lg:grid-cols-5 gap-gutter-sm">
-          <button type="button" onclick="openSubmittedPrList(&#39;Open&#39;)" class="text-left bg-surface-container-low border border-outline-variant hover:border-primary rounded-lg p-gutter-md flex flex-col gap-1 transition-colors">
+        <section class="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-6 gap-gutter-sm">
+          <button type="button" onclick="openSubmittedPrList('Open')" class="text-left bg-surface-container-low border border-outline-variant hover:border-primary rounded-lg p-gutter-md flex flex-col gap-1 transition-colors">
             <span class="text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Open PR Count</span>
             <span id="dash-open-pr-count" class="font-headline text-headline-sm text-on-surface tabular-nums" data-design-text-token="headline-sm">0</span>
             <span class="text-label-sm text-primary" data-design-text-token="label-sm">View Open PRs →</span>
           </button>
-
-          <button type="button" onclick="openIssuedPoList(&#39;all&#39;)" class="text-left bg-surface-container-low border border-outline-variant hover:border-primary rounded-lg p-gutter-md flex flex-col gap-1 transition-colors">
+          <button type="button" onclick="switchModule('inbox')" class="text-left bg-surface-container-low border border-outline-variant hover:border-primary rounded-lg p-gutter-md flex flex-col gap-1 transition-colors">
+            <span class="text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Quotations Awaiting MD</span>
+            <span id="dash-enq-pending-count" class="font-headline text-headline-sm text-on-surface tabular-nums" data-design-text-token="headline-sm">0</span>
+            <span class="text-label-sm text-primary" data-design-text-token="label-sm">Review quotations →</span>
+          </button>
+          <button type="button" onclick="switchModule('inbox')" class="text-left bg-surface-container-low border border-outline-variant hover:border-primary rounded-lg p-gutter-md flex flex-col gap-1 transition-colors">
+            <span class="text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Pending PO Drafts</span>
+            <span id="dash-pending-draft-count" class="font-headline text-headline-sm text-on-surface tabular-nums" data-design-text-token="headline-sm">0</span>
+            <span class="text-label-sm text-primary" data-design-text-token="label-sm">Awaiting PO details →</span>
+          </button>
+          <button type="button" onclick="openIssuedPoList('all')" class="text-left bg-surface-container-low border border-outline-variant hover:border-primary rounded-lg p-gutter-md flex flex-col gap-1 transition-colors">
             <span class="text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Total PO Issued</span>
             <span id="dash-total-po-count" class="font-headline text-headline-sm text-on-surface tabular-nums" data-design-text-token="headline-sm">0</span>
             <span class="text-label-sm text-primary" data-design-text-token="label-sm">View Issued POs →</span>
           </button>
-
-          <button type="button" onclick="openIssuedPoList(&#39;all&#39;)" class="text-left bg-surface-container-low border border-outline-variant hover:border-primary rounded-lg p-gutter-md flex flex-col gap-1 transition-colors">
+          <button type="button" onclick="openIssuedPoList('all')" class="text-left bg-surface-container-low border border-outline-variant hover:border-primary rounded-lg p-gutter-md flex flex-col gap-1 transition-colors">
             <span class="text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Total PO Value</span>
-            <span id="dash-total-po-value" class="font-headline text-title-md text-primary tabular-nums" data-design-text-token="title-md">₹0</span>
-            <span class="text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Incl. GST</span>
+            <span id="dash-total-po-value" class="font-headline text-title-md text-primary tabular-nums" data-design-text-token="headline-sm">₹0</span>
+            <span class="text-label-sm text-primary" data-design-text-token="label-sm">Incl. GST</span>
           </button>
-
-          <button type="button" onclick="openIssuedPoList(&#39;Pending Delivery&#39;)" class="text-left bg-surface-container-low border border-outline-variant hover:border-primary rounded-lg p-gutter-md flex flex-col gap-1 transition-colors">
+          <button type="button" onclick="openIssuedPoList('Pending Delivery')" class="text-left bg-surface-container-low border border-outline-variant hover:border-primary rounded-lg p-gutter-md flex flex-col gap-1 transition-colors">
             <span class="text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Pending Delivery POs</span>
             <span id="dash-pending-po-count" class="font-headline text-headline-sm text-on-surface tabular-nums" data-design-text-token="headline-sm">0</span>
             <span class="text-label-sm text-primary" data-design-text-token="label-sm">View Pending POs →</span>
           </button>
-
-          <button type="button" onclick="openReceivedInvList()" class="col-span-2 lg:col-span-1 text-left bg-surface-container-low border border-outline-variant hover:border-primary rounded-lg p-gutter-md flex flex-col gap-1 transition-colors">
+          <button type="button" onclick="openIssuedPoList('Partially Delivered')" class="text-left bg-surface-container-low border border-outline-variant hover:border-primary rounded-lg p-gutter-md flex flex-col gap-1 transition-colors">
+            <span class="text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Partially Delivered POs</span>
+            <span id="dash-partial-po-count" class="font-headline text-headline-sm text-on-surface tabular-nums" data-design-text-token="headline-sm">0</span>
+            <span class="text-label-sm text-primary" data-design-text-token="label-sm">View partially delivered →</span>
+          </button>
+          <button type="button" onclick="openIssuedPoList('Pending Delivery')" class="text-left bg-surface-container-low border border-outline-variant hover:border-primary rounded-lg p-gutter-md flex flex-col gap-1 transition-colors">
+            <span class="text-label-sm text-on-surface-variant" data-design-text-token="label-sm">PO Deliveries Overdue</span>
+            <span id="dash-po-overdue-count" class="font-headline text-headline-sm text-error tabular-nums" data-design-text-token="headline-sm">0</span>
+            <span class="text-label-sm text-error" data-design-text-token="label-sm">View overdue deliveries →</span>
+          </button>
+          <button type="button" onclick="openReceivedInvList()" class="text-left bg-surface-container-low border border-outline-variant hover:border-primary rounded-lg p-gutter-md flex flex-col gap-1 transition-colors">
+            <span class="text-label-sm text-on-surface-variant" data-design-text-token="label-sm">GRN Received This Week</span>
+            <span id="dash-grn-week-count" class="font-headline text-headline-sm text-on-surface tabular-nums" data-design-text-token="headline-sm">0</span>
+            <span class="text-label-sm text-on-surface-variant" data-design-text-token="label-sm" id="dash-grn-week-amt">₹0 this week</span>
+          </button>
+          <button type="button" onclick="openReceivedInvList()" class="text-left bg-surface-container-low border border-outline-variant hover:border-primary rounded-lg p-gutter-md flex flex-col gap-1 transition-colors">
+            <span class="text-label-sm text-on-surface-variant" data-design-text-token="label-sm">QC Holds</span>
+            <span id="dash-qc-hold-count" class="font-headline text-headline-sm text-on-surface tabular-nums" data-design-text-token="headline-sm">0</span>
+            <span class="text-label-sm text-primary" data-design-text-token="label-sm">View QC holds →</span>
+          </button>
+          <button type="button" onclick="openReceivedInvList()" class="text-left bg-surface-container-low border border-outline-variant hover:border-primary rounded-lg p-gutter-md flex flex-col gap-1 transition-colors">
             <span class="text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Invoices Received</span>
             <span id="dash-inv-received-count" class="font-headline text-headline-sm text-on-surface tabular-nums" data-design-text-token="headline-sm">0</span>
             <span class="text-label-sm text-primary" data-design-text-token="label-sm">View Invoices →</span>
+          </button>
+          <button type="button" onclick="switchModule('inbox')" class="text-left bg-surface-container-low border border-outline-variant hover:border-primary rounded-lg p-gutter-md flex flex-col gap-1 transition-colors">
+            <span class="text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Approval Inbox Pending</span>
+            <span id="dash-inbox-pending-count" class="font-headline text-headline-sm text-on-surface tabular-nums" data-design-text-token="headline-sm">0</span>
+            <span class="text-label-sm text-primary" data-design-text-token="label-sm">Open Approval Inbox →</span>
           </button>
         </section>
 
@@ -335,7 +366,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           </div>
 
           <!-- Payment Totals -->
-          <div class="grid grid-cols-2 lg:grid-cols-4 gap-gutter-sm">
+          <div class="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-6 gap-gutter-sm">
             <button type="button" onclick="openPayableInvoices()" class="text-left bg-surface-container border border-outline-variant hover:border-primary rounded p-gutter-sm flex flex-col gap-0.5 transition-colors">
               <span class="text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Total Payable Balance</span>
               <span class="font-headline text-title-md text-primary tabular-nums" data-design-text-token="title-md" id="dash-payable-balance">₹0</span>
@@ -359,6 +390,31 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <span class="font-headline text-title-md text-on-surface tabular-nums" data-design-text-token="title-md" id="dash-active-pdc">₹0</span>
               <span class="text-label-sm text-on-surface-variant" data-design-text-token="label-sm" id="dash-active-pdc-count">0 cheques issued</span>
             </div>
+
+            <div class="bg-surface-container border border-outline-variant rounded p-gutter-sm flex flex-col gap-0.5">
+              <span class="text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Invoices Awaiting Payment</span>
+              <span class="font-headline text-title-md text-on-surface tabular-nums" data-design-text-token="title-md" id="dash-awaiting-pay-count">0</span>
+              <span class="text-label-sm text-on-surface-variant" data-design-text-token="label-sm" id="dash-awaiting-pay-amt">₹0 pending</span>
+            </div>
+
+            <div class="bg-surface-container border border-outline-variant rounded p-gutter-sm flex flex-col gap-0.5">
+              <span class="text-label-sm text-on-surface-variant" data-design-text-token="label-sm">PDCs Maturing Soon</span>
+              <span class="font-headline text-title-md text-on-surface tabular-nums" data-design-text-token="title-md" id="dash-pdc-soon">₹0</span>
+              <span class="text-label-sm text-on-surface-variant" data-design-text-token="label-sm" id="dash-pdc-soon-sub">0 cheques · Bounced 0 (₹0)</span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
+            <div class="bg-surface-container border border-outline-variant rounded p-gutter-sm flex flex-col gap-0.5">
+              <span class="text-label-sm text-on-surface-variant" data-design-text-token="label-sm">PO Issued This Month</span>
+              <span class="font-headline text-title-md text-primary tabular-nums" data-design-text-token="title-md" id="dash-month-po-amt">₹0</span>
+              <span class="text-label-sm text-on-surface-variant" data-design-text-token="label-sm" id="dash-month-po-count">0 POs this month</span>
+            </div>
+            <div class="bg-surface-container border border-outline-variant rounded p-gutter-sm flex flex-col gap-0.5">
+              <span class="text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Payments This Month</span>
+              <span class="font-headline text-title-md text-primary tabular-nums" data-design-text-token="title-md" id="dash-month-pay-amt">₹0</span>
+              <span class="text-label-sm text-on-surface-variant" data-design-text-token="label-sm" id="dash-month-pay-count">0 payments this month</span>
+            </div>
           </div>
 
           <!-- Aging & Status Breakdown -->
@@ -366,6 +422,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <div class="bg-surface-container border border-outline-variant rounded p-gutter-sm flex flex-col gap-gutter-xs">
               <span class="font-headline text-title-sm text-on-surface" data-design-text-token="title-sm">Due Date Aging</span>
               <div class="divide-y divide-outline-variant text-body-sm">
+                <div class="py-1.5 flex items-center justify-between">
+                  <span class="text-on-surface-variant" data-design-text-token="body-sm" id="dash-due-week-label">Due Within 7 Days (0 invoices)</span>
+                  <span class="font-mono text-mono-sm text-on-surface tabular-nums" data-design-text-token="mono-sm" id="dash-due-week-amt">₹0</span>
+                </div>
                 <div class="py-1.5 flex items-center justify-between">
                   <span class="text-on-surface-variant" data-design-text-token="body-sm" id="dash-aging-1-label">0–15 Days Due (0 invoices)</span>
                   <span class="font-mono text-mono-sm text-on-surface tabular-nums" data-design-text-token="mono-sm" id="dash-aging-1-amt">₹0</span>
@@ -406,6 +466,48 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                 </div>
               </div>
             </div>
+          </div>
+        </section>
+
+        <section class="bg-surface-container-low border border-outline-variant rounded-lg p-gutter-md flex flex-col gap-gutter-sm">
+          <h2 class="font-headline text-title-md text-on-surface"><span data-design-text-token="title-md">Vendor-wise Pending Payments</span></h2>
+          <div class="w-full overflow-x-auto border border-outline-variant rounded bg-surface-container-lowest">
+            <table class="w-full border-collapse text-left">
+              <thead><tr class="bg-surface-container-high text-on-surface-variant border-b border-outline-variant">
+                <th scope="col" class="px-3 py-2 font-label text-label-sm text-center w-8">#</th>
+                <th scope="col" class="px-3 py-2 font-label text-label-sm whitespace-nowrap">Vendor</th>
+                <th scope="col" class="px-3 py-2 font-label text-label-sm text-right whitespace-nowrap">Invoices</th>
+                <th scope="col" class="px-3 py-2 font-label text-label-sm text-right whitespace-nowrap">Payable (₹)</th>
+              </tr></thead>
+              <tbody id="dash-vendor-pay-tbody" class="text-body-sm">
+                <tr><td colspan="4" class="px-3 py-3 text-center text-label-sm text-on-surface-variant">No pending payments.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="bg-surface-container-low border border-outline-variant rounded-lg p-gutter-md flex flex-col gap-gutter-sm">
+          <h2 class="font-headline text-title-md text-on-surface"><span data-design-text-token="title-md">Project-wise Summary</span></h2>
+          <div class="w-full overflow-x-auto border border-outline-variant rounded bg-surface-container-lowest">
+            <table class="w-full border-collapse text-left">
+              <thead><tr class="bg-surface-container-high text-on-surface-variant border-b border-outline-variant">
+                <th scope="col" class="px-3 py-2 font-label text-label-sm text-center w-8">#</th>
+                <th scope="col" class="px-3 py-2 font-label text-label-sm whitespace-nowrap">Project</th>
+                <th scope="col" class="px-3 py-2 font-label text-label-sm text-right whitespace-nowrap">Open PRs</th>
+                <th scope="col" class="px-3 py-2 font-label text-label-sm text-right whitespace-nowrap">POs Issued</th>
+                <th scope="col" class="px-3 py-2 font-label text-label-sm text-right whitespace-nowrap">PO Value (₹)</th>
+              </tr></thead>
+              <tbody id="dash-project-tbody" class="text-body-sm">
+                <tr><td colspan="5" class="px-3 py-3 text-center text-label-sm text-on-surface-variant">No projects yet.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="bg-surface-container-low border border-outline-variant rounded-lg p-gutter-md flex flex-col gap-gutter-sm">
+          <h2 class="font-headline text-title-md text-on-surface"><span data-design-text-token="title-md">Recent Activity</span></h2>
+          <div id="dash-recent-activity" class="flex flex-col">
+            <p class="text-label-sm text-on-surface-variant py-2">No recent activity yet.</p>
           </div>
         </section>
       </section>
@@ -3838,6 +3940,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       if (modId === 'req') hidePrEntryWorkspace();
       if (modId === 'po') hidePoEntryWorkspace();
       if (modId === 'poprev' && typeof renderPoPreviewReceipt === 'function') renderPoPreviewReceipt();
+      if (modId === 'dash' && typeof updateDashboardKpis === 'function') updateDashboardKpis();
       if (modId === 'inv') hideInvEntryWorkspace();
       if (modId === 'pay') hidePayEntryWorkspace();
 
@@ -7295,23 +7398,38 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           if (typeof refreshPaymentInvoiceDropdown === 'function') refreshPaymentInvoiceDropdown();
         }
       } catch (e) {}
-      // Update the linked PO's delivery status from quantities received here
+      // Update the linked PO's delivery status: Delivered only when every
+      // location on the PO has a submitted invoice.
       try {
+        const _poRef2 = document.getElementById('grn-po')?.value || '';
         const _poRow2 = Array.from(document.querySelectorAll('#issued-po-tbody tr')).find(tr => {
           const tds = tr.querySelectorAll('td');
-          return tds[1] && tds[1].textContent.trim() === (document.getElementById('grn-po')?.value || '');
+          return tds[1] && tds[1].textContent.trim() === _poRef2;
         });
         if (_poRow2) {
-          let _ord = 0, _rec = 0;
-          document.querySelectorAll('#grn-items-body tr').forEach(tr => {
-            _ord += parseFloat(tr.dataset.po || '0') || 0;
+          let _poData2 = null;
+          try { _poData2 = _poRow2.dataset.itemsJson ? JSON.parse(_poRow2.dataset.itemsJson) : null; } catch (e) {}
+          const _locs2 = (_poData2 && _poData2.locations) || [];
+          const _locSel2 = document.getElementById('grn-loc');
+          const _curLocLabel = ((_locSel2?.selectedOptions?.[0]?.textContent || '').trim().replace(/^\d+\.\s*/, ''));
+          window.__poSubmittedLocs = window.__poSubmittedLocs || {};
+          const _set2 = window.__poSubmittedLocs[_poRef2] || (window.__poSubmittedLocs[_poRef2] = new Set());
+          try {
+            Object.values(window.__portalInvItems || {}).forEach(rec => {
+              if (rec && rec.poRef === _poRef2 && rec.location) _set2.add(String(rec.location).trim().replace(/^\d+\.\s*/, ''));
+            });
+          } catch (e) {}
+          if (_curLocLabel) _set2.add(_curLocLabel);
+          let _invCountForPo = 0;
+          document.querySelectorAll('#received-inv-tbody tr').forEach(tr => {
+            const _tds3 = tr.querySelectorAll('td');
+            if ((tr.dataset.po || _tds3[4]?.textContent.trim() || '') === _poRef2) _invCountForPo++;
           });
-          document.querySelectorAll('#grn-cat-totals-body input[type="number"]').forEach(inp => {
-            _rec += parseFloat(inp.value || '0') || 0;
-          });
-          const _locCount = ((_poRow2.dataset.itemsJson ? (JSON.parse(_poRow2.dataset.itemsJson).locations || []).length : 0) || 1);
-          if (_rec > 0) {
-            const _newStatus = (_locCount <= 1 && _ord > 0 && _rec >= _ord) ? 'Delivered' : 'Partially Delivered';
+          let _recAny = 0;
+          document.querySelectorAll('#grn-cat-totals-body input[type="number"]').forEach(inp => { _recAny += parseFloat(inp.value || '0') || 0; });
+          const _allLocDone = _locs2.length > 0 && _locs2.every(l => _set2.has(String(l.site || '').trim()));
+          if (_recAny > 0 || _allLocDone) {
+            const _newStatus = (_allLocDone || (_locs2.length > 0 && _invCountForPo >= _locs2.length) || (_locs2.length === 0 && _invCountForPo >= 1)) ? 'Delivered' : 'Partially Delivered';
             if (_newStatus !== _poRow2.dataset.status) {
               _poRow2.dataset.status = _newStatus;
               const _sc2 = _poRow2.querySelectorAll('td')[7];
@@ -7500,7 +7618,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         if (status.indexOf('On Hold') === 0) normalized = 'On Hold (QC)';
         const has = Array.from(statusSel.options).some(o => o.text === normalized || o.value === normalized);
         statusSel.value = has ? normalized : 'Pending';
-        const _invQc = invRow?.dataset.qcStatus || '';
+        const _qcRaw = invRow?.dataset.qcStatus || invRow?.dataset.status || '';
+        const _invQc = (_qcRaw === 'Pass' || /QC|Hold|Short|Variance/i.test(_qcRaw)) ? _qcRaw : '';
         if (_invQc && _invQc !== 'Pass' && statusSel.value !== 'Paid') statusSel.value = 'On Hold (QC)';
       }
       recalcPaymentBalance();
@@ -7535,7 +7654,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       let invRow = (sel.selectedIndex > 0 && invRowsAll[sel.selectedIndex - 1] && invRowsAll[sel.selectedIndex - 1].querySelectorAll('td')[2]?.textContent.trim() === invLabel)
         ? invRowsAll[sel.selectedIndex - 1]
         : invRowsAll.find(tr => { const tds = tr.querySelectorAll('td'); return tds[2]?.textContent.trim() === invLabel && (!optVendor || (tds[5]?.textContent.trim() || '') === optVendor); });
-      const invQc = invRow?.dataset.qcStatus || '';
+      const _qcRaw2 = invRow?.dataset.qcStatus || invRow?.dataset.status || '';
+      const invQc = (_qcRaw2 === 'Pass' || /QC|Hold|Short|Variance/i.test(_qcRaw2)) ? _qcRaw2 : '';
       if (invQc && invQc !== 'Pass') {
         msg.textContent = 'This invoice is on QC Hold — payment cannot be updated yet.';
         msg.classList.remove('hidden');
@@ -9388,6 +9508,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
     function applyAssignedProjectScope(assignedProject) {
       const proj = (assignedProject || 'All Projects').trim();
+      window.__assignedProjectScope = proj;
       const isAll = !proj || proj.toLowerCase() === 'all projects' || proj.toLowerCase() === 'head office';
       const projCode = proj.split(/\s+/)[0].toLowerCase();
 
@@ -10617,104 +10738,249 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       });
     }
 
-    function updateDashboardKpis() {
-      const prRows = Array.from(document.querySelectorAll('#submitted-pr-tbody tr'));
-      const openPrs = prRows.filter(tr => (tr.dataset.status || '').toLowerCase() === 'open').length;
-      const openPrEl = document.getElementById('dash-open-pr-count');
-      if (openPrEl) openPrEl.textContent = String(openPrs);
-
-      const poRows = Array.from(document.querySelectorAll('#issued-po-tbody tr'));
-      const poCountEl = document.getElementById('dash-total-po-count');
-      if (poCountEl) poCountEl.textContent = String(poRows.length);
-
-      let totalPoVal = 0;
-      let pendingPoCount = 0;
-      poRows.forEach(tr => {
-        if ((tr.dataset.status || '') === 'Pending PO') pendingPoCount++;
-        const moneyCell = Array.from(tr.querySelectorAll('td')).reverse().find(td => td.textContent.includes('₹'));
-        if (moneyCell) {
-          const num = parseFloat(moneyCell.textContent.replace(/[^0-9.]/g, '')) || 0;
-          totalPoVal += num;
-        }
-      });
-      const poValEl = document.getElementById('dash-total-po-value');
-      if (poValEl) poValEl.textContent = '₹' + Math.round(totalPoVal).toLocaleString('en-IN');
-      const pendingPoEl = document.getElementById('dash-pending-po-count');
-      if (pendingPoEl) pendingPoEl.textContent = String(pendingPoCount);
-
-      const invRows = Array.from(document.querySelectorAll('#received-inv-tbody tr'));
-      const invEl = document.getElementById('dash-inv-received-count');
-      if (invEl) invEl.textContent = String(invRows.length);
-
-      if (typeof refreshDashboardPaymentOverview === 'function') refreshDashboardPaymentOverview();
+    function getDashboardScope() {
+      var raw = String(window.__assignedProjectScope || '').trim();
+      var low = raw.toLowerCase();
+      var isAll = !raw || low === 'all projects' || low === 'head office';
+      return { scoped: !isAll, raw: raw, code: isAll ? '' : raw.split(/\s+/)[0].toLowerCase() };
     }
-
-    // Payment overview figures are computed live from the Payment Ledger and
-    // PDC Tracking rows, so they always reflect entered/deleted records.
-    function refreshDashboardPaymentOverview() {
-      const num = (t) => parseFloat(String(t || '').replace(/[^0-9.\-]/g, '')) || 0;
-      const inr = (n) => '₹' + Math.round(n).toLocaleString('en-IN');
-      const setText = (id, txt) => { const el = document.getElementById(id); if (el) el.textContent = txt; };
-      const rows = Array.from(document.querySelectorAll('#payment-ledger-tbody tr'));
-      let payable = 0, advances = 0, cnTotal = 0, dnTotal = 0, payableCount = 0;
-      const aging = { '0-15': { c: 0, amt: 0 }, '16-30': { c: 0, amt: 0 }, 'Overdue': { c: 0, amt: 0 } };
-      const statusMap = {
-        'Pending': { c: 0, amt: 0 }, 'Partial / PDC Issued': { c: 0, amt: 0 },
-        'On Hold — QC': { c: 0, amt: 0 }, 'Paid': { c: 0, amt: 0 }, 'Overdue': { c: 0, amt: 0 }
-      };
-      rows.forEach(tr => {
-        const tds = tr.querySelectorAll('td');
-        if (tds.length < 11) return;
-        const bal = num(tds[8].textContent);
-        advances += num(tds[4].textContent);
-        const cnDn = (tds[5].textContent || '').split('/');
-        cnTotal += num(cnDn[0]); dnTotal += num(cnDn[1] || '');
-        payable += bal;
-        if (bal > 0) payableCount++;
-        const agingTxt = tr.dataset.aging || tds[9].textContent || '';
-        const bucket = agingTxt.indexOf('Overdue') !== -1 ? 'Overdue' : (agingTxt.indexOf('16') !== -1 ? '16-30' : '0-15');
-        aging[bucket].c++; aging[bucket].amt += bal;
-        let st = tr.dataset.status || (tds[10].textContent || '').trim();
-        if (st.indexOf('On Hold') === 0) st = 'On Hold — QC';
-        if (!statusMap[st]) st = 'Pending';
-        statusMap[st].c++;
-        statusMap[st].amt += (st === 'Paid') ? num(tds[3].textContent) : bal;
+    function updateDashboardKpis() {
+      var scope = getDashboardScope();
+      var num = function(t){ return parseFloat(String(t||'').replace(/[^0-9.\-]/g,'')) || 0; };
+      var inr = function(n){ return '₹' + Math.round(n||0).toLocaleString('en-IN'); };
+      var setText = function(id, txt){ var el = document.getElementById(id); if (el) el.textContent = txt; };
+      var escP = function(s){ return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;'); };
+      var today = new Date(); today.setHours(0,0,0,0); var todayTs = today.getTime();
+      var moneyOf = function(tr){ var cells = tr.querySelectorAll('td'); for (var i=cells.length-1;i>=0;i--){ if (cells[i].textContent.indexOf('₹') !== -1) return num(cells[i].textContent); } return 0; };
+      var inScope = function(key){ return !scope.scoped || String(key||'').toLowerCase().indexOf(scope.code) !== -1; };
+      var prRows = Array.from(document.querySelectorAll('#submitted-pr-tbody tr'));
+      var prKeyByNo = {};
+      prRows.forEach(function(tr){
+        var tds = tr.querySelectorAll('td');
+        var prNo = tds[1]?.textContent.trim() || '';
+        var key = (tr.dataset.project || '').trim() || tds[4]?.textContent.trim() || '—';
+        if (prNo) prKeyByNo[prNo] = key;
       });
-      setText('dash-payable-balance', inr(payable));
-      setText('dash-payable-count', 'View ' + payableCount + ' payable invoice' + (payableCount === 1 ? '' : 's') + ' →');
-      setText('dash-advances-paid', inr(advances));
-      setText('dash-cn-dn-total', inr(cnTotal + dnTotal));
-      setText('dash-cn-dn-breakup', 'DN: ' + inr(dnTotal) + ' · CN: ' + inr(cnTotal));
-      let pdcAmt = 0, pdcCnt = 0;
-      Array.from(document.querySelectorAll('#pdc-tracking-tbody tr')).forEach(tr => {
-        const sel = tr.querySelector('select');
-        const st = sel ? sel.value : (tr.dataset.status || '');
-        if (st === 'Issued') {
-          const tds = tr.querySelectorAll('td');
-          pdcAmt += num(tds[5] ? tds[5].textContent : '');
-          pdcCnt++;
+      var scopedPrRows = prRows.filter(function(tr){ var tds = tr.querySelectorAll('td'); return inScope(prKeyByNo[tds[1]?.textContent.trim() || ''] || tr.dataset.project || ''); });
+      var openPrs = scopedPrRows.filter(function(tr){ return (tr.dataset.status || '').toLowerCase() === 'open'; });
+      setText('dash-open-pr-count', String(openPrs.length));
+      var poRows = Array.from(document.querySelectorAll('#issued-po-tbody tr'));
+      var poProjKey = function(tr){ var tds = tr.querySelectorAll('td'); var pr = tr.dataset.pr || tds[3]?.textContent.trim() || ''; return prKeyByNo[pr] || ''; };
+      var poKeyByNo = {};
+      poRows.forEach(function(tr){ var tds = tr.querySelectorAll('td'); var no = tds[1]?.textContent.trim() || ''; if (no) poKeyByNo[no] = poProjKey(tr); });
+      var issuedPos = poRows.filter(function(tr){ return (tr.dataset.status || '') !== 'Pending PO' && inScope(poProjKey(tr)); });
+      var pendingDrafts = poRows.filter(function(tr){ return (tr.dataset.status || '') === 'Pending PO' && inScope(poProjKey(tr)); });
+      setText('dash-total-po-count', String(issuedPos.length));
+      var poVal = 0; issuedPos.forEach(function(tr){ poVal += moneyOf(tr); });
+      setText('dash-total-po-value', inr(poVal));
+      setText('dash-pending-draft-count', String(pendingDrafts.length));
+      var pendDeliv = issuedPos.filter(function(tr){ return (tr.dataset.status || '') === 'Pending Delivery'; });
+      setText('dash-pending-po-count', String(pendDeliv.length));
+      var partialPos = issuedPos.filter(function(tr){ return (tr.dataset.status || '') === 'Partially Delivered'; });
+      setText('dash-partial-po-count', String(partialPos.length));
+      var poOverdue = 0;
+      issuedPos.forEach(function(tr){
+        var st = tr.dataset.status || '';
+        if (st === 'Pending Delivery' || st === 'Partially Delivered') {
+          var del = tr.dataset.deliveryBy || tr.querySelectorAll('td')[5]?.textContent.trim() || '';
+          var ts = (typeof parseDmy === 'function') ? parseDmy(del) : null;
+          if (ts && ts < todayTs) poOverdue++;
         }
+      });
+      setText('dash-po-overdue-count', String(poOverdue));
+      var invRowsAll = Array.from(document.querySelectorAll('#received-inv-tbody tr'));
+      var invRows = invRowsAll.filter(function(tr){
+        var tds = tr.querySelectorAll('td');
+        var poRef = tr.dataset.po || tds[4]?.textContent.trim() || '';
+        return inScope(poKeyByNo[poRef] || '');
+      });
+      setText('dash-inv-received-count', String(invRows.length));
+      var qcOf = function(tr){ var q = tr.dataset.qcStatus || tr.dataset.status || ''; return (q === 'Pass' || /QC|Hold|Short|Variance/i.test(q)) ? q : ''; };
+      var qcHolds = invRows.filter(function(tr){ var q = qcOf(tr); return q && q !== 'Pass'; });
+      setText('dash-qc-hold-count', String(qcHolds.length));
+      var grnCnt = 0, grnAmt = 0;
+      invRows.forEach(function(tr){
+        var ts = (typeof parseDmy === 'function') ? parseDmy(tr.dataset.date || '') : null;
+        if (ts && ts > todayTs - 7*86400000 && ts <= todayTs + 86400000) { grnCnt++; grnAmt += num(tr.querySelectorAll('td')[6]?.textContent); }
+      });
+      setText('dash-grn-week-count', String(grnCnt));
+      setText('dash-grn-week-amt', inr(grnAmt) + ' this week');
+      var payRows = Array.from(document.querySelectorAll('#payment-ledger-tbody tr'));
+      var payBy = {};
+      payRows.forEach(function(tr){
+        var tds = tr.querySelectorAll('td'); if (tds.length < 11) return;
+        var lbl = tds[1]?.textContent.trim() || ''; if (!lbl) return;
+        payBy[lbl] = { status: tr.dataset.status || tds[10]?.textContent.trim() || '', vendor: tr.dataset.vendor || tds[2]?.textContent.trim() || '', bal: num(tds[8]?.textContent), adv: num(tds[4]?.textContent), due: tr.dataset.due || '', paid: num(tr.dataset.paid || ''), paydate: tr.dataset.paydate || '' };
+      });
+      var pendByVendor = {}, awaitingCnt = 0, payableBal = 0, dueWeek = {c:0, amt:0};
+      var agingMap = { '0-15': {c:0,amt:0}, '16-30': {c:0,amt:0}, 'Overdue': {c:0,amt:0} };
+      var statusMap = { 'Pending': {c:0,amt:0}, 'Partial / PDC Issued': {c:0,amt:0}, 'On Hold — QC': {c:0,amt:0}, 'Paid': {c:0,amt:0}, 'Overdue': {c:0,amt:0} };
+      var matchedPayLabels = {};
+      invRows.forEach(function(tr){
+        var tds = tr.querySelectorAll('td');
+        var lbl = tds[2]?.textContent.trim() || ''; if (!lbl) return;
+        var vendor = tds[5]?.textContent.trim() || '';
+        var total = num(tds[6]?.textContent);
+        var pay = payBy[lbl] || null;
+        if (pay) matchedPayLabels[lbl] = 1;
+        var qc = qcOf(tr);
+        if (pay && pay.status === 'Paid') { statusMap['Paid'].c++; statusMap['Paid'].amt += total; return; }
+        var bal = pay ? pay.bal : total;
+        if (!(bal > 0)) return;
+        awaitingCnt++; payableBal += bal;
+        var vkey = vendor || (pay && pay.vendor) || '—';
+        if (!pendByVendor[vkey]) pendByVendor[vkey] = {c:0, amt:0};
+        pendByVendor[vkey].c++; pendByVendor[vkey].amt += bal;
+        var dueTs = (typeof parseDmy === 'function' && pay) ? parseDmy(pay.due || '') : null;
+        var st = 'Pending';
+        if (qc && qc !== 'Pass') st = 'On Hold — QC';
+        else if (pay && pay.status) st = (pay.status.indexOf('On Hold') === 0 ? 'On Hold — QC' : pay.status);
+        if (dueTs && dueTs < todayTs && st !== 'On Hold — QC') st = 'Overdue';
+        if (!statusMap[st]) st = 'Pending';
+        statusMap[st].c++; statusMap[st].amt += bal;
+        if (dueTs) {
+          var days = Math.round((dueTs - todayTs) / 86400000);
+          if (days < 0) { agingMap['Overdue'].c++; agingMap['Overdue'].amt += bal; }
+          else if (days <= 15) { agingMap['0-15'].c++; agingMap['0-15'].amt += bal; }
+          else if (days <= 30) { agingMap['16-30'].c++; agingMap['16-30'].amt += bal; }
+          if (days >= 0 && days <= 7) { dueWeek.c++; dueWeek.amt += bal; }
+        }
+      });
+      if (!scope.scoped) {
+        payRows.forEach(function(tr){
+          var tds = tr.querySelectorAll('td'); if (tds.length < 11) return;
+          var lbl = tds[1]?.textContent.trim() || '';
+          if (!lbl || matchedPayLabels[lbl]) return;
+          var bal = num(tds[8]?.textContent);
+          var st0 = tr.dataset.status || tds[10]?.textContent.trim() || 'Pending';
+          if (st0 === 'Paid') { statusMap['Paid'].c++; statusMap['Paid'].amt += num(tds[3]?.textContent); return; }
+          if (!(bal > 0)) return;
+          awaitingCnt++; payableBal += bal;
+          var vkey2 = tds[2]?.textContent.trim() || '—';
+          if (!pendByVendor[vkey2]) pendByVendor[vkey2] = {c:0, amt:0};
+          pendByVendor[vkey2].c++; pendByVendor[vkey2].amt += bal;
+          var st2 = (st0.indexOf('On Hold') === 0 ? 'On Hold — QC' : (statusMap[st0] ? st0 : 'Pending'));
+          statusMap[st2].c++; statusMap[st2].amt += bal;
+        });
+      }
+      setText('dash-payable-balance', inr(payableBal));
+      setText('dash-payable-count', 'View ' + awaitingCnt + ' payable invoice' + (awaitingCnt===1?'':'s') + ' →');
+      setText('dash-awaiting-pay-count', String(awaitingCnt));
+      setText('dash-awaiting-pay-amt', inr(payableBal) + ' pending');
+      var advSum = 0, cnSum = 0, dnSum = 0, mPayAmt = 0, mPayCnt = 0;
+      payRows.forEach(function(tr){
+        var tds = tr.querySelectorAll('td'); if (tds.length < 11) return;
+        var lbl2 = tds[1]?.textContent.trim() || '';
+        var invMatch = invRowsAll.find(function(ir){ return ir.querySelectorAll('td')[2]?.textContent.trim() === lbl2; });
+        if (scope.scoped) {
+          if (!invMatch) return;
+          var poRef2 = invMatch.dataset.po || invMatch.querySelectorAll('td')[4]?.textContent.trim() || '';
+          if (!inScope(poKeyByNo[poRef2] || '')) return;
+        }
+        advSum += num(tds[4]?.textContent);
+        var parts = (tds[5]?.textContent || '').split('/'); cnSum += num(parts[0]); dnSum += num(parts[1] || '');
+        var paidAmt = num(tr.dataset.paid || '');
+        var pts = (typeof parseDmy === 'function') ? parseDmy(tr.dataset.paydate || '') : null;
+        if (pts && paidAmt > 0) { var d = new Date(pts); if (d.getFullYear()===today.getFullYear() && d.getMonth()===today.getMonth()) { mPayCnt++; mPayAmt += paidAmt; } }
+      });
+      setText('dash-advances-paid', inr(advSum));
+      setText('dash-cn-dn-total', inr(cnSum + dnSum));
+      setText('dash-cn-dn-breakup', 'DN: ' + inr(dnSum) + ' · CN: ' + inr(cnSum));
+      setText('dash-month-pay-amt', inr(mPayAmt));
+      setText('dash-month-pay-count', mPayCnt + ' payment' + (mPayCnt===1?'':'s') + ' this month');
+      var pdcAmt = 0, pdcCnt = 0, pdcSoon = {c:0, amt:0}, pdcBounced = {c:0, amt:0};
+      Array.from(document.querySelectorAll('#pdc-tracking-tbody tr')).forEach(function(tr){
+        var refParts = (tr.querySelectorAll('td')[4]?.textContent || '').split('·').map(function(x){ return x.trim(); });
+        var invLbl = refParts[1] || '';
+        var invRowForPdc = invRowsAll.find(function(ir){ return ir.querySelectorAll('td')[2]?.textContent.trim() === invLbl; });
+        if (scope.scoped) {
+          if (!invRowForPdc) return;
+          var poRef3 = invRowForPdc.dataset.po || invRowForPdc.querySelectorAll('td')[4]?.textContent.trim() || '';
+          if (!inScope(poKeyByNo[poRef3] || '')) return;
+        }
+        var sel = tr.querySelector('select');
+        var st = sel ? sel.value : (tr.dataset.status || '');
+        var tds = tr.querySelectorAll('td');
+        var amt = num(tds[5]?.textContent);
+        if (st === 'Issued') {
+          pdcAmt += amt; pdcCnt++;
+          var dts = (typeof parseDmy === 'function') ? parseDmy(tds[2]?.textContent.trim() || '') : null;
+          if (dts) { var days2 = Math.round((dts - todayTs) / 86400000); if (days2 >= 0 && days2 <= 15) { pdcSoon.c++; pdcSoon.amt += amt; } }
+        }
+        if (st === 'Bounced') { pdcBounced.c++; pdcBounced.amt += amt; }
       });
       setText('dash-active-pdc', inr(pdcAmt));
-      setText('dash-active-pdc-count', pdcCnt + ' cheque' + (pdcCnt === 1 ? '' : 's') + ' issued');
-      const invWord = (c) => c + ' invoice' + (c === 1 ? '' : 's');
-      setText('dash-aging-1-label', '0–15 Days Due (' + invWord(aging['0-15'].c) + ')');
-      setText('dash-aging-1-amt', inr(aging['0-15'].amt));
-      setText('dash-aging-2-label', '16–30 Days Due (' + invWord(aging['16-30'].c) + ')');
-      setText('dash-aging-2-amt', inr(aging['16-30'].amt));
-      setText('dash-aging-3-label', 'Overdue >30 Days (' + invWord(aging['Overdue'].c) + ')');
-      setText('dash-aging-3-amt', inr(aging['Overdue'].amt));
-      setText('dash-status-pending-label', 'Pending (' + statusMap['Pending'].c + ')');
-      setText('dash-status-pending-amt', inr(statusMap['Pending'].amt));
-      setText('dash-status-partial-label', 'Partial / PDC Issued (' + statusMap['Partial / PDC Issued'].c + ')');
-      setText('dash-status-partial-amt', inr(statusMap['Partial / PDC Issued'].amt));
-      setText('dash-status-onhold-label', 'On Hold — QC (' + statusMap['On Hold — QC'].c + ')');
-      setText('dash-status-onhold-amt', inr(statusMap['On Hold — QC'].amt));
-      setText('dash-status-paid-label', 'Paid (' + statusMap['Paid'].c + ')');
-      setText('dash-status-paid-amt', inr(statusMap['Paid'].amt));
-      setText('dash-status-overdue-label', 'Overdue (' + statusMap['Overdue'].c + ')');
-      setText('dash-status-overdue-amt', inr(statusMap['Overdue'].amt));
+      setText('dash-active-pdc-count', pdcCnt + ' cheque' + (pdcCnt===1?'':'s') + ' issued');
+      setText('dash-pdc-soon', inr(pdcSoon.amt));
+      setText('dash-pdc-soon-sub', pdcSoon.c + ' cheques · Bounced ' + pdcBounced.c + ' (' + inr(pdcBounced.amt) + ')');
+      setT_dueWeek(dueWeek, setText, inr);
+      function setT_dueWeek(dw, st2, f2){ st2('dash-due-week-label', 'Due Within 7 Days (' + dw.c + ' invoices)'); st2('dash-due-week-amt', f2(dw.amt)); }
+      setText('dash-aging-1-label', '0–15 Days Due (' + agingMap['0-15'].c + ' invoices)'); setText('dash-aging-1-amt', inr(agingMap['0-15'].amt));
+      setText('dash-aging-2-label', '16–30 Days Due (' + agingMap['16-30'].c + ' invoices)'); setText('dash-aging-2-amt', inr(agingMap['16-30'].amt));
+      setText('dash-aging-3-label', 'Overdue >30 Days / Past Due (' + agingMap['Overdue'].c + ' invoices)'); setText('dash-aging-3-amt', inr(agingMap['Overdue'].amt));
+      setText('dash-status-pending-label', 'Pending (' + statusMap['Pending'].c + ')'); setText('dash-status-pending-amt', inr(statusMap['Pending'].amt));
+      setText('dash-status-partial-label', 'Partial / PDC Issued (' + statusMap['Partial / PDC Issued'].c + ')'); setText('dash-status-partial-amt', inr(statusMap['Partial / PDC Issued'].amt));
+      setText('dash-status-onhold-label', 'On Hold — QC (' + statusMap['On Hold — QC'].c + ')'); setText('dash-status-onhold-amt', inr(statusMap['On Hold — QC'].amt));
+      setText('dash-status-paid-label', 'Paid (' + statusMap['Paid'].c + ')'); setText('dash-status-paid-amt', inr(statusMap['Paid'].amt));
+      setText('dash-status-overdue-label', 'Overdue (' + statusMap['Overdue'].c + ')'); setText('dash-status-overdue-amt', inr(statusMap['Overdue'].amt));
+      var mPoAmt = 0, mPoCnt = 0;
+      issuedPos.forEach(function(tr){
+        var ts = (typeof parseDmy === 'function') ? parseDmy(tr.dataset.date || '') : null;
+        if (ts) { var d = new Date(ts); if (d.getFullYear()===today.getFullYear() && d.getMonth()===today.getMonth()) { mPoCnt++; mPoAmt += moneyOf(tr); } }
+      });
+      setText('dash-month-po-amt', inr(mPoAmt));
+      setText('dash-month-po-count', mPoCnt + ' PO' + (mPoCnt===1?'':'s') + ' this month');
+      var enqDomRows = Array.from(document.querySelectorAll('#inbox-tbl-enq tbody tr'));
+      var enqScoped = enqDomRows.filter(function(tr){
+        var cell = tr.querySelectorAll('td')[1]?.textContent.trim() || '';
+        var prNo = cell.split(' · ')[0].trim();
+        return inScope(prKeyByNo[prNo] || '');
+      });
+      setText('dash-enq-pending-count', String(enqScoped.length));
+      var inboxTotal = openPrs.length + enqScoped.length + pendingDrafts.length + pendDeliv.length + partialPos.length + qcHolds.length + awaitingCnt;
+      setText('dash-inbox-pending-count', String(inboxTotal));
+      var vtb = document.getElementById('dash-vendor-pay-tbody');
+      if (vtb) {
+        var vrows = Object.entries(pendByVendor).sort(function(a,b){ return b[1].amt - a[1].amt; });
+        vtb.innerHTML = vrows.length ? vrows.map(function(en, i){
+          return '<tr class="border-b border-outline-variant hover:bg-surface-container/60"><td class="px-3 py-2 font-mono text-label-sm text-on-surface-variant text-center tabular-nums">' + (i+1) + '</td><td class="px-3 py-2 text-body-sm text-on-surface whitespace-nowrap">' + escP(en[0]) + '</td><td class="px-3 py-2 text-body-sm text-on-surface text-right tabular-nums">' + en[1].c + '</td><td class="px-3 py-2 font-mono text-mono-sm text-on-surface text-right tabular-nums">' + inr(en[1].amt) + '</td></tr>';
+        }).join('') : '<tr><td colspan="4" class="px-3 py-3 text-center text-label-sm text-on-surface-variant">No pending payments.</td></tr>';
+      }
+      var projMap = {};
+      scopedPrRows.forEach(function(tr){
+        var tds = tr.querySelectorAll('td');
+        var key = (tr.dataset.project || '').trim() || tds[4]?.textContent.trim() || '—';
+        if (!projMap[key]) projMap[key] = {open:0, pos:0, val:0};
+        if ((tr.dataset.status || '').toLowerCase() === 'open') projMap[key].open++;
+      });
+      issuedPos.forEach(function(tr){
+        var key = poProjKey(tr) || '—';
+        if (!projMap[key]) projMap[key] = {open:0, pos:0, val:0};
+        projMap[key].pos++; projMap[key].val += moneyOf(tr);
+      });
+      var ptb = document.getElementById('dash-project-tbody');
+      if (ptb) {
+        var prows = Object.entries(projMap).sort(function(a,b){ return b[1].val - a[1].val; });
+        ptb.innerHTML = prows.length ? prows.map(function(en, i){
+          return '<tr class="border-b border-outline-variant hover:bg-surface-container/60"><td class="px-3 py-2 font-mono text-label-sm text-on-surface-variant text-center tabular-nums">' + (i+1) + '</td><td class="px-3 py-2 text-body-sm text-on-surface whitespace-nowrap">' + escP(en[0]) + '</td><td class="px-3 py-2 text-body-sm text-on-surface text-right tabular-nums">' + en[1].open + '</td><td class="px-3 py-2 text-body-sm text-on-surface text-right tabular-nums">' + en[1].pos + '</td><td class="px-3 py-2 font-mono text-mono-sm text-on-surface text-right tabular-nums">' + inr(en[1].val) + '</td></tr>';
+        }).join('') : '<tr><td colspan="5" class="px-3 py-3 text-center text-label-sm text-on-surface-variant">No projects yet.</td></tr>';
+      }
+      var actBox = document.getElementById('dash-recent-activity');
+      if (actBox) {
+        var aRows = Array.from(document.querySelectorAll('#audit-logs-tbody tr')).slice(0, 5);
+        actBox.innerHTML = aRows.length ? aRows.map(function(tr){
+          var tds = tr.querySelectorAll('td');
+          return '<div class="flex items-center justify-between gap-3 py-1.5 border-b border-outline-variant last:border-0"><span class="text-body-sm text-on-surface"><span class="font-medium">' + escP(tds[5]?.textContent.trim() || '') + '</span> <span class="text-on-surface-variant">' + escP(tds[3]?.textContent.trim() || '') + ' · ' + escP(tds[4]?.textContent.trim() || '') + '</span></span><span class="text-label-sm text-on-surface-variant whitespace-nowrap">' + escP(tds[1]?.textContent.trim() || '') + ' · ' + escP(tds[2]?.textContent.trim() || '') + '</span></div>';
+        }).join('') : '<p class="text-label-sm text-on-surface-variant py-2">No recent activity yet.</p>';
+      }
     }
+
+    function refreshDashboardPaymentOverview() {
+      if (window.__dashUpdating) return;
+      window.__dashUpdating = true;
+      try { updateDashboardKpis(); } finally { window.__dashUpdating = false; }
+    }
+
 
     syncMasterVendorsToDropdowns();
     updateDashboardKpis();
