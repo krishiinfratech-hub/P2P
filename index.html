@@ -1967,7 +1967,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             </div>
 
             <div data-component-id="table-standard" data-component-type="table" data-component-variant="standard" class="w-full overflow-x-auto">
-              <table class="w-full border-collapse text-left">
+              <table class="w-full border-collapse text-left" style="table-layout:fixed">
+                <colgroup><col style="width:52%"><col style="width:23%"><col style="width:25%"></colgroup>
                 <thead>
                   <tr class="border-b border-outline-variant text-on-surface-variant">
                     <th scope="col" class="py-1.5 pr-1 font-label text-label-sm"><span data-design-text-token="label-sm">Item</span></th>
@@ -4436,6 +4437,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       if (typeof refreshGrnLocationsForPo === 'function') refreshGrnLocationsForPo(poNo);
       const tb = document.getElementById('grn-items-body');
       if (tb) tb.innerHTML = '';
+      const _cbClear = document.getElementById('grn-cat-totals-body');
+      if (_cbClear) _cbClear.innerHTML = '<tr><td colspan="4" class="px-2.5 py-3 text-center text-label-sm text-on-surface-variant">No category totals yet. Choose a PO and location first.</td></tr>';
+      window.__grnCtxKey = '';
       const sc = document.getElementById('grn-site-contact');
       if (sc) sc.textContent = '';
       const _t = document.getElementById('inv-taxable');
@@ -4542,15 +4546,16 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       const items = Array.from(document.querySelectorAll('#po-items-body tr')).filter(tr => tr.querySelector('.po-rate-input')).map(tr => {
         const tds = tr.querySelectorAll('td');
         const qtyText = (tds[1]?.textContent || '').trim();
-        const rawName = (tds[0]?.textContent || '').trim().replace(/\s+/g, ' ');
+        const rawName = ((tds[0]?.querySelector('span')?.textContent) || (tds[0]?.textContent || '')).trim().replace(/\s+/g, ' ');
         const catSpan = tds[0]?.querySelectorAll('span')[1];
         let catLabel = catSpan ? catSpan.textContent.trim() : '';
         if (!catLabel || catLabel.toLowerCase() === 'material') {
           const low = rawName.toLowerCase();
           catLabel = low.includes('steel') || low.includes('tmt') ? 'Steel' : low.includes('cement') || low.includes('opc') ? 'Cement' : low.includes('pipe') ? 'Pipes' : (catLabel || 'Material');
         }
+        const cleanName = catLabel ? rawName.replace(new RegExp('\\s*' + catLabel.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '$', 'i'), '').trim() : rawName;
         return {
-          name: rawName,
+          name: cleanName,
           cat: catLabel,
           qty: qtyText,
           unit: (qtyText.match(/[A-Za-z]+$/) || [])[0] || 'Nos',
@@ -6723,15 +6728,16 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         const items = Array.from(document.querySelectorAll('#po-items-body tr')).filter(tr => tr.querySelector('.po-rate-input')).map(tr => {
           const tds = tr.querySelectorAll('td');
           const qtyText = (tds[1]?.textContent || '').trim();
-          const rawName = (tds[0]?.textContent || '').trim().replace(/\s+/g, ' ');
+          const rawName = ((tds[0]?.querySelector('span')?.textContent) || (tds[0]?.textContent || '')).trim().replace(/\s+/g, ' ');
           const catSpan = tds[0]?.querySelectorAll('span')[1];
           let catLabel = catSpan ? catSpan.textContent.trim() : '';
           if (!catLabel || catLabel.toLowerCase() === 'material') {
             const low = rawName.toLowerCase();
             catLabel = low.includes('steel') || low.includes('tmt') ? 'Steel' : low.includes('cement') || low.includes('opc') ? 'Cement' : low.includes('pipe') ? 'Pipes' : (catLabel || 'Material');
           }
+          const cleanName = catLabel ? rawName.replace(new RegExp('\\s*' + catLabel.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '$', 'i'), '').trim() : rawName;
           return {
-            name: rawName,
+            name: cleanName,
             cat: catLabel,
             qty: qtyText,
             unit: (qtyText.match(/[A-Za-z]+$/) || [])[0] || 'Nos',
@@ -6886,14 +6892,14 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
     let qcTolerancePct = 5;
 
-    function getQcStatus(po, rec) {
+    function getQcStatus(po, rec, unit) {
       if (rec >= po) return { text: 'Pass', cls: 'qc-badge text-label-sm text-primary' };
       const diff = (po - rec).toFixed(1).replace(/\.0$/, '');
       const pct = po > 0 ? ((po - rec) / po) * 100 : 0;
       if (pct <= qcTolerancePct) {
         return { text: `Pass (±${qcTolerancePct}%)`, cls: 'qc-badge text-label-sm text-primary' };
       }
-      return { text: `-${diff} QC`, cls: 'qc-badge text-label-sm text-error' };
+      return { text: `Short ${diff}${unit ? ' ' + unit : ''}`, cls: 'qc-badge text-label-sm text-error' };
     }
 
     function recalcGrnCategoryTotals() {
@@ -6920,7 +6926,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         groups[cat].rec = prev !== undefined && prev !== '' ? (parseFloat(prev) || 0) : 0;
       });
       catTbody.innerHTML = Object.entries(groups).map(([cat, g]) => {
-        const status = getQcStatus(g.po, g.rec);
+        const status = getQcStatus(g.po, g.rec, g.unit);
         const step = g.unit === 'MT' ? '0.5' : '1';
         return `
           <tr>
@@ -6938,7 +6944,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       const rec = parseFloat(inp.value) || 0;
       const badge = inp.closest('tr').querySelector('.cat-qc-badge');
       if (!badge) return;
-      const status = getQcStatus(po, rec);
+      const status = getQcStatus(po, rec, inp.dataset.unit || '');
       badge.textContent = status.text;
       badge.className = `cat-qc-badge ${status.cls.replace('qc-badge ', '')}`;
     }
@@ -6947,7 +6953,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       const po = parseFloat(inp.dataset.po) || 0;
       const rec = parseFloat(inp.value) || 0;
       const badge = inp.closest('tr').querySelector('.qc-badge');
-      const status = getQcStatus(po, rec);
+      const status = getQcStatus(po, rec, inp.dataset.unit || inp.closest('tr')?.dataset.unit || '');
       badge.textContent = status.text;
       badge.className = status.cls;
       recalcGrnCategoryTotals();
@@ -6955,6 +6961,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
     function switchGrnLocation(key) {
       const _poNo = document.getElementById('grn-po')?.value || '';
+      const _locCtx = _poNo + '|' + (key || '');
+      if (window.__grnCtxKey && window.__grnCtxKey !== _locCtx) {
+        const _cb = document.getElementById('grn-cat-totals-body');
+        if (_cb) _cb.innerHTML = '<tr><td colspan="4" class="px-2.5 py-3 text-center text-label-sm text-on-surface-variant">No category totals yet. Choose a PO and location first.</td></tr>';
+      }
+      window.__grnCtxKey = _locCtx;
       const _poData = _poNo ? getPoItemsData(_poNo) : null;
       const _locSel = document.getElementById('grn-loc');
       const _locIdx = _locSel ? _locSel.selectedIndex - 1 : -1;
@@ -6972,8 +6984,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               const low = String(it.name || '').toLowerCase();
               _catLabel = low.includes('steel') || low.includes('tmt') ? 'Steel' : low.includes('cement') || low.includes('opc') ? 'Cement' : low.includes('pipe') ? 'Pipes' : (_catLabel || 'Material');
             }
+            const _dispName = String(it.name || '').trim().replace(new RegExp('\\s*' + _catLabel.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '$', 'i'), '').trim();
             return '<tr data-cat="' + escRecHtml(_catLabel) + '" data-unit="' + escRecHtml(it.unit || 'Nos') + '" data-po="' + ordered + '">' +
-              '<td class="py-1.5 pr-1 text-body-sm text-on-surface"><span data-design-text-token="body-sm">' + escRecHtml(it.name || '') + '</span></td>' +
+              '<td class="py-1.5 pr-1 text-body-sm text-on-surface"><span data-design-text-token="body-sm">' + escRecHtml(_dispName) + '</span></td>' +
               '<td class="py-1.5 px-1 text-body-sm text-on-surface-variant"><span data-design-text-token="body-sm">' + escRecHtml(_catLabel) + '</span></td>' +
               '<td class="py-1.5 pl-1 text-body-sm text-on-surface-variant text-right tabular-nums"><span data-design-text-token="body-sm">' + escRecHtml(ordered + ' ' + (it.unit || 'Nos')) + '</span></td></tr>';
           }).filter(Boolean).join('') || '<tr><td colspan="3" class="py-1.5 text-center text-label-sm text-on-surface-variant">No ordered items for this location in the selected PO.</td></tr>';
@@ -7003,8 +7016,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       tbody.innerHTML = d.rows.map((r, i) => {
         const cat = r[0].includes('Steel') ? 'Steel' : r[0].includes('Cement') ? 'Cement' : r[0].includes('Pipe') ? 'Pipes' : 'Material';
         const unit = r[1].split(' ').slice(1).join(' ') || 'Nos';
+        const _dispNameF = String(r[0] || '').trim().replace(new RegExp('\\s*' + cat.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '$', 'i'), '').trim();
         return '<tr data-cat="' + escRecHtml(cat) + '" data-unit="' + escRecHtml(unit) + '" data-po="' + r[2] + '">' +
-          '<td class="py-1.5 pr-1 text-body-sm text-on-surface"><span data-design-text-token="body-sm">' + escRecHtml(r[0]) + '</span></td>' +
+          '<td class="py-1.5 pr-1 text-body-sm text-on-surface"><span data-design-text-token="body-sm">' + escRecHtml(_dispNameF) + '</span></td>' +
           '<td class="py-1.5 px-1 text-body-sm text-on-surface-variant"><span data-design-text-token="body-sm">' + escRecHtml(cat) + '</span></td>' +
           '<td class="py-1.5 pl-1 text-body-sm text-on-surface-variant text-right tabular-nums"><span data-design-text-token="body-sm">' + escRecHtml(r[1]) + '</span></td></tr>';
       }).join('');
@@ -7231,7 +7245,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           const _vendorLbl = (document.getElementById('grn-vendor-label')?.textContent || '').replace(/^Vendor:\s*/, '').trim();
           const _totalTxt = document.getElementById('inv-amt')?.value || '';
           let _qc = 'Pass';
-          document.querySelectorAll('#grn-cat-totals-body .cat-qc-badge').forEach(b => { if (/^-\s*[\d.]+\s*QC/.test(b.textContent.trim())) _qc = 'QC Hold'; });
+          document.querySelectorAll('#grn-cat-totals-body .cat-qc-badge').forEach(b => { if (/^Short\s/.test(b.textContent.trim()) || /^-\s*[\d.]+\s*QC/.test(b.textContent.trim())) _qc = 'QC Hold'; });
           const _pdfName = (typeof selectedInvPdfRenamedFile !== 'undefined' && selectedInvPdfRenamedFile) ? selectedInvPdfRenamedFile.name : ((typeof selectedInvPdfRawFile !== 'undefined' && selectedInvPdfRawFile) ? selectedInvPdfRawFile.name : '');
           const _nextIdx = _tb.querySelectorAll('tr').length + 1;
           const _grnNo = 'GRN/' + String(_nextIdx).padStart(4, '0');
@@ -8271,7 +8285,33 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     }
     restoreAdminUsersFromStorage();
 
+    function refreshUserFilterDropdowns() {
+      function rebuildFilter(selId, allValue, allText, values) {
+        var sel = document.getElementById(selId);
+        if (!sel) return;
+        var wanted = [allValue].concat(values);
+        var currentVals = Array.from(sel.options).map(function (o) { return o.value; });
+        if (JSON.stringify(currentVals) === JSON.stringify(wanted)) return;
+        var current = sel.value;
+        sel.innerHTML = wanted.map(function (v) {
+          return '<option value="' + String(v).replace(/"/g, '&quot;') + '">' + (v === allValue ? allText : String(v).replace(/</g, '&lt;')) + '</option>';
+        }).join('');
+        sel.value = wanted.indexOf(current) !== -1 ? current : allValue;
+      }
+      var roles = [], seenR = {}, projs = [], seenP = {};
+      document.querySelectorAll('#admin-users-tbody tr').forEach(function (tr) {
+        var tds = tr.querySelectorAll('td');
+        var role = (tr.dataset.role || (tds[3] ? tds[3].textContent : '') || '').trim();
+        if (role && !seenR[role]) { seenR[role] = 1; roles.push(role); }
+        var proj = (tr.dataset.project || (tds[4] ? tds[4].textContent : '') || '').trim();
+        if (proj && !seenP[proj]) { seenP[proj] = 1; projs.push(proj); }
+      });
+      rebuildFilter('user-role-filter', 'all', 'All roles', roles);
+      rebuildFilter('user-project-filter', 'all', 'All projects', projs);
+    }
+
     function filterAdminUsers() {
+      if (typeof refreshUserFilterDropdowns === 'function') refreshUserFilterDropdowns();
       const search = (document.getElementById('user-search-input')?.value || '').trim().toLowerCase();
       const role = document.getElementById('user-role-filter')?.value || 'all';
       const project = document.getElementById('user-project-filter')?.value || 'all';
