@@ -5,6 +5,7 @@
   <link rel="icon" type="image/svg+xml" href="./favicon.svg">
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
   <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
 globalThis.tailwind = globalThis.tailwind || {};
 globalThis.tailwind.config = {
@@ -4187,30 +4188,59 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       return s;
     }
     function _buildXlsxBlob(sheetName, headers, rows) {
-      const zip = new JSZip();
-      const sheetTitle = String(sheetName || 'Sheet1').replace(/[\[\]:*?/\\]/g, ' ').slice(0, 31) || 'Sheet1';
-      let sheetXml = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetData>';
-      [headers].concat(rows).forEach((row, ri) => {
-        sheetXml += '<row r="' + (ri + 1) + '">';
-        (row || []).forEach((val, ci) => {
-          const ref = _xlsxColRef(ci) + (ri + 1);
-          const raw = String(val === undefined || val === null ? '' : val).trim();
-          const numClean = raw.replace(/₹/g, '').replace(/,/g, '').trim();
-          if (/^[+-]?(\d+(\.\d*)?|\.\d+)$/.test(numClean)) {
-            sheetXml += '<c r="' + ref + '"><v>' + numClean + '</v></c>';
-          } else {
-            sheetXml += '<c r="' + ref + '" t="inlineStr"><is><t xml:space="preserve">' + _xmlEsc(raw) + '</t></is></c>';
-          }
-        });
-        sheetXml += '</row>';
+      if (typeof XLSX === 'undefined') return Promise.reject(new Error('Excel library unavailable'));
+      const dateColIdx = new Set();
+      const amtColIdx = new Set();
+      (headers || []).forEach((h, ci) => {
+        if (/date/i.test(String(h || ''))) dateColIdx.add(ci);
+        if (/₹|amount|value|balance|total/i.test(String(h || ''))) amtColIdx.add(ci);
       });
-      sheetXml += '</sheetData></worksheet>';
-      zip.file('[Content_Types].xml', '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/></Types>');
-      zip.folder('_rels').file('.rels', '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>');
-      zip.file('xl/workbook.xml', '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets><sheet name="' + _xmlEsc(sheetTitle) + '" sheetId="1" r:id="rId1"/></sheets></workbook>');
-      zip.folder('xl/_rels').file('workbook.xml.rels', '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheets" Target="worksheets/sheet1.xml"/></Relationships>');
-      zip.folder('xl/worksheets').file('sheet1.xml', sheetXml);
-      return zip.generateAsync({ type: 'blob', mimeType: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+      const transformed = (rows || []).map(row => (row || []).map((val, ci) => {
+        const raw = String(val === undefined || val === null ? '' : val).trim();
+        if (dateColIdx.has(ci)) {
+          const m = raw.match(/^(\d{2})-(\d{2})-(\d{4})/);
+          if (m) return new Date(+m[3], +m[2] - 1, +m[1]);
+          return raw;
+        }
+        if (amtColIdx.has(ci)) {
+          const numClean = raw.replace(/₹/g, '').replace(/,/g, '').trim();
+          if (/^[+-]?(\d+(\.\d*)?|\.\d+)$/.test(numClean)) return Number(numClean);
+        }
+        return val;
+      }));
+      const ws = XLSX.utils.aoa_to_sheet([headers].concat(transformed));
+      ws['!cols'] = (headers || []).map((h, ci) => {
+        let w = String(h || '').length;
+        (rows || []).forEach(r => { w = Math.max(w, String((r || [])[ci] === undefined || (r || [])[ci] === null ? '' : (r || [])[ci]).length); });
+        return { wch: Math.min(60, Math.max(12, w + 2)) };
+      });
+      const thinBorder = { style: 'thin', color: { rgb: 'CBD5E1' } };
+      const allBorders = { top: thinBorder, bottom: thinBorder, left: thinBorder, right: thinBorder };
+      Object.keys(ws).forEach(ref => {
+        if (ref[0] === '!') return;
+        const cell = ws[ref];
+        if (!cell) return;
+        const parsed = XLSX.utils.decode_cell(ref);
+        const isHeader = parsed.r === 0;
+        cell.s = {
+          font: isHeader ? { bold: true, color: { rgb: 'FFFFFF' }, sz: 11 } : { sz: 11 },
+          fill: isHeader ? { patternType: 'solid', fgColor: { rgb: '334155' }, bgColor: { rgb: '334155' } } : undefined,
+          alignment: isHeader ? { horizontal: 'center', vertical: 'center', wrapText: true } : { vertical: 'center' },
+          border: allBorders
+        };
+        if (!isHeader && amtColIdx.has(parsed.c) && cell.t === 'n') cell.z = '#,##0';
+        if (!isHeader && dateColIdx.has(parsed.c) && cell.t === 'd') cell.z = 'DD-MM-YYYY';
+      });
+      ws['!views'] = [{ state: 'frozen', ySplit: 1, topLeftCell: 'A2', activePane: 'bottomLeft' }];
+      ws['!rows'] = [{ hpt: 30 }];
+      if ((headers || []).length) {
+        ws['!autofilter'] = { ref: XLSX.utils.encode_range({ s: { r: 0, c: 0 }, e: { r: (rows || []).length, c: headers.length - 1 } }) };
+      }
+      const wb = XLSX.utils.book_new();
+      const sheetTitle = String(sheetName || 'Sheet1').replace(/[\[\]:*?/\\]/g, ' ').slice(0, 31) || 'Sheet1';
+      XLSX.utils.book_append_sheet(wb, ws, sheetTitle);
+      const out = XLSX.write(wb, { bookType: 'xlsx', type: 'array', cellStyles: true, cellDates: true });
+      return Promise.resolve(new Blob([out], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }));
     }
     function _fmtFileDate(ts) {
       const d = new Date(ts); const p = (x) => String(x).padStart(2, '0');
@@ -4238,7 +4268,14 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         if (tr.classList.contains('hidden')) return;
         const cells = Array.from(tr.querySelectorAll('td')).map(td => {
           const selEl = td.querySelector('select');
-          return (selEl ? selEl.value : td.textContent).trim();
+          if (selEl) return selEl.value.trim();
+          const clone = td.cloneNode(true);
+          clone.querySelectorAll('.material-symbols-outlined').forEach(el => el.remove());
+          clone.querySelectorAll('button').forEach(b => {
+            const bt = b.textContent.trim().toLowerCase();
+            if (!bt || bt === 'edit' || bt === 'delete' || bt === 'editdelete') b.remove();
+          });
+          return clone.textContent.trim();
         });
         rowsData.push(cells);
         if (tableId === 'payment-ledger-table') {
@@ -4264,7 +4301,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           msgEl.classList.remove('hidden');
         }
       };
-      if (typeof JSZip !== 'undefined') {
+      if (typeof XLSX !== 'undefined') {
         const filename = `${slug}_${range[0]}_${range[1]}.xlsx`;
         _buildXlsxBlob(label, headerTexts, rowsData).then(blob => {
           _downloadExportBlob(blob, filename);
@@ -11221,7 +11258,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         _downloadBlob(new Blob(['﻿' + _reportCsvText(ds, rows)], { type: 'text/csv;charset=utf-8' }), _csvName);
         showStatus('Excel (CSV) downloaded: ' + _csvName + ' (' + rows.length + ' row' + (rows.length === 1 ? '' : 's') + rangeTxt + ').');
       };
-      if (typeof JSZip !== 'undefined' && typeof _buildXlsxBlob === 'function') {
+      if (typeof XLSX !== 'undefined' && typeof _buildXlsxBlob === 'function') {
         _buildXlsxBlob(ds.title, ds.cols, rows.map(r => r.cells)).then(blob => {
           _reportExportArmed = true;
           _downloadBlob(blob, _xlsxName);
