@@ -406,11 +406,17 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             </div>
           </div>
 
-          <div class="bg-surface-container border border-outline-variant rounded p-gutter-sm flex flex-wrap items-center gap-x-6 gap-y-1">
-            <span class="text-[11px] font-semibold uppercase tracking-wider text-on-surface-variant">This Month</span>
-            <span class="text-[12px]"><span class="text-on-surface-variant">PO Issued</span> <span id="dash-month-po-amt" class="font-headline text-base text-primary tabular-nums">₹0</span> <span id="dash-month-po-count" class="text-on-surface-variant">(0 POs)</span></span>
-            <span class="text-on-surface-variant">·</span>
-            <span class="text-[12px]"><span class="text-on-surface-variant">Payments</span> <span id="dash-month-pay-amt" class="font-headline text-base text-primary tabular-nums">₹0</span> <span id="dash-month-pay-count" class="text-on-surface-variant">(0 payments)</span></span>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
+            <div class="bg-surface-container border border-outline-variant rounded p-gutter-sm flex flex-col gap-0.5">
+              <span class="text-label-sm text-on-surface-variant">PO Issued This Month</span>
+              <span id="dash-month-po-amt" class="font-headline text-title-md text-primary tabular-nums">₹0</span>
+              <span id="dash-month-po-count" class="text-label-sm text-on-surface-variant">0 POs this month</span>
+            </div>
+            <div class="bg-surface-container border border-outline-variant rounded p-gutter-sm flex flex-col gap-0.5">
+              <span class="text-label-sm text-on-surface-variant">Payments This Month</span>
+              <span id="dash-month-pay-amt" class="font-headline text-title-md text-primary tabular-nums">₹0</span>
+              <span id="dash-month-pay-count" class="text-label-sm text-on-surface-variant">0 payments this month</span>
+            </div>
           </div>
 
           <!-- Aging & Status Breakdown -->
@@ -465,7 +471,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           </div>
         </section>
 
-        <section class="bg-surface-container-low border border-outline-variant rounded-lg p-gutter-md flex flex-col gap-gutter-sm lg:col-span-2 lg:self-start min-w-0">
+        <section class="bg-surface-container-low border border-outline-variant rounded-lg p-gutter-md flex flex-col gap-gutter-sm lg:col-span-2 h-full min-w-0">
           <h2 class="font-headline text-title-md text-on-surface"><span data-design-text-token="title-md">Vendor-wise Pending Payments</span></h2>
           <div class="w-full overflow-x-auto border border-outline-variant rounded bg-surface-container-lowest">
             <table class="w-full border-collapse text-left">
@@ -485,7 +491,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <section class="bg-surface-container-low border border-outline-variant rounded-lg p-gutter-md flex flex-col gap-gutter-sm lg:col-span-3 min-w-0">
           <h2 class="font-headline text-title-md text-on-surface"><span data-design-text-token="title-md">Project-wise Summary</span></h2>
           <div class="w-full overflow-x-auto border border-outline-variant rounded bg-surface-container-lowest">
-            <table class="w-full border-collapse text-left" style="table-layout:fixed"><colgroup><col style="width:30%"><col style="width:17%"><col style="width:17%"><col style="width:18%"><col style="width:18%"></colgroup>
+            <table class="w-full border-collapse text-left">
               <thead><tr class="bg-surface-container-high text-on-surface-variant border-b border-outline-variant">
                 <th scope="col" class="px-3 py-2 font-label text-label-sm text-center w-8">#</th>
                 <th scope="col" class="px-3 py-2 font-label text-label-sm whitespace-nowrap">Project</th>
@@ -11003,7 +11009,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       setText('dash-cn-dn-total', inr(cnSum + dnSum));
       setText('dash-cn-dn-breakup', 'DN: ' + inr(dnSum) + ' · CN: ' + inr(cnSum));
       setText('dash-month-pay-amt', inr(mPayAmt));
-      setText('dash-month-pay-count', '(' + mPayCnt + ' payment' + (mPayCnt===1?'':'s') + ')');
+      setText('dash-month-pay-count', mPayCnt + ' payment' + (mPayCnt===1?'':'s') + ' this month');
       var pdcAmt = 0, pdcCnt = 0, pdcSoon = {c:0, amt:0}, pdcBounced = {c:0, amt:0};
       Array.from(document.querySelectorAll('#pdc-tracking-tbody tr')).forEach(function(tr){
         var refParts = (tr.querySelectorAll('td')[4]?.textContent || '').split('·').map(function(x){ return x.trim(); });
@@ -11045,7 +11051,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         if (ts) { var d = new Date(ts); if (d.getFullYear()===today.getFullYear() && d.getMonth()===today.getMonth()) { mPoCnt++; mPoAmt += moneyOf(tr); } }
       });
       setText('dash-month-po-amt', inr(mPoAmt));
-      setText('dash-month-po-count', '(' + mPoCnt + ' PO' + (mPoCnt===1?'':'s') + ')');
+      setText('dash-month-po-count', mPoCnt + ' PO' + (mPoCnt===1?'':'s') + ' this month');
       var enqDomRows = Array.from(document.querySelectorAll('#inbox-tbl-enq tbody tr'));
       var enqScoped = enqDomRows.filter(function(tr){
         var cell = tr.querySelectorAll('td')[1]?.textContent.trim() || '';
