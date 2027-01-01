@@ -293,64 +293,64 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <!-- PR, PO & Invoice Received KPIs -->
         <section class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6 2xl:grid-cols-12 gap-gutter-sm lg:col-span-full">
           <button type="button" onclick="openSubmittedPrList('Open')" class="text-left bg-surface-container-low border border-outline-variant hover:border-primary rounded-lg p-3 flex flex-col gap-0.5 transition-colors min-w-0">
-            <span class="text-[11px] leading-tight text-on-surface-variant">Open PR Count</span>
+            <span class="text-[11px] leading-tight text-on-surface-variant min-h-[28px]">Open PR Count</span>
             <span id="dash-open-pr-count" class="font-headline text-base text-on-surface tabular-nums">0</span>
-            <span class="text-[11px] leading-tight text-primary">View Open PRs →</span>
+            <span class="mt-auto text-[11px] leading-tight text-primary whitespace-nowrap">View Open PRs →</span>
           </button>
           <button type="button" onclick="switchModule('inbox')" class="text-left bg-surface-container-low border border-outline-variant hover:border-primary rounded-lg p-3 flex flex-col gap-0.5 transition-colors min-w-0">
-            <span class="text-[11px] leading-tight text-on-surface-variant">Quotations Awaiting MD</span>
+            <span class="text-[11px] leading-tight text-on-surface-variant min-h-[28px]">Quotations Awaiting MD</span>
             <span id="dash-enq-pending-count" class="font-headline text-base text-on-surface tabular-nums">0</span>
-            <span class="text-[11px] leading-tight text-primary">Review quotations →</span>
+            <span class="mt-auto text-[11px] leading-tight text-primary whitespace-nowrap">Review →</span>
           </button>
           <button type="button" onclick="switchModule('inbox')" class="text-left bg-surface-container-low border border-outline-variant hover:border-primary rounded-lg p-3 flex flex-col gap-0.5 transition-colors min-w-0">
-            <span class="text-[11px] leading-tight text-on-surface-variant">Pending PO Drafts</span>
+            <span class="text-[11px] leading-tight text-on-surface-variant min-h-[28px]">Pending PO Drafts</span>
             <span id="dash-pending-draft-count" class="font-headline text-base text-on-surface tabular-nums">0</span>
-            <span class="text-[11px] leading-tight text-primary">Awaiting PO details →</span>
+            <span class="mt-auto text-[11px] leading-tight text-primary whitespace-nowrap">Open drafts →</span>
           </button>
           <button type="button" onclick="openIssuedPoList('all')" class="text-left bg-surface-container-low border border-outline-variant hover:border-primary rounded-lg p-3 flex flex-col gap-0.5 transition-colors min-w-0">
-            <span class="text-[11px] leading-tight text-on-surface-variant">Total PO Issued</span>
+            <span class="text-[11px] leading-tight text-on-surface-variant min-h-[28px]">Total PO Issued</span>
             <span id="dash-total-po-count" class="font-headline text-base text-on-surface tabular-nums">0</span>
-            <span class="text-[11px] leading-tight text-primary">View Issued POs →</span>
+            <span class="mt-auto text-[11px] leading-tight text-primary whitespace-nowrap">View POs →</span>
           </button>
           <button type="button" onclick="openIssuedPoList('all')" class="text-left bg-surface-container-low border border-outline-variant hover:border-primary rounded-lg p-3 flex flex-col gap-0.5 transition-colors min-w-0">
-            <span class="text-[11px] leading-tight text-on-surface-variant">Total PO Value</span>
-            <span id="dash-total-po-value" class="font-headline text-title-md text-primary tabular-nums" data-design-text-token="headline-sm">₹0</span>
-            <span class="text-[11px] leading-tight text-primary">Incl. GST</span>
+            <span class="text-[11px] leading-tight text-on-surface-variant min-h-[28px]">Total PO Value</span>
+            <span id="dash-total-po-value" class="font-headline text-base text-primary tabular-nums">₹0</span>
+            <span class="mt-auto text-[11px] leading-tight text-primary whitespace-nowrap">Incl. GST</span>
           </button>
           <button type="button" onclick="openIssuedPoList('Pending Delivery')" class="text-left bg-surface-container-low border border-outline-variant hover:border-primary rounded-lg p-3 flex flex-col gap-0.5 transition-colors min-w-0">
-            <span class="text-[11px] leading-tight text-on-surface-variant">Pending Delivery POs</span>
+            <span class="text-[11px] leading-tight text-on-surface-variant min-h-[28px]">Pending Delivery POs</span>
             <span id="dash-pending-po-count" class="font-headline text-base text-on-surface tabular-nums">0</span>
-            <span class="text-[11px] leading-tight text-primary">View Pending POs →</span>
+            <span class="mt-auto text-[11px] leading-tight text-primary whitespace-nowrap">View list →</span>
           </button>
           <button type="button" onclick="openIssuedPoList('Partially Delivered')" class="text-left bg-surface-container-low border border-outline-variant hover:border-primary rounded-lg p-3 flex flex-col gap-0.5 transition-colors min-w-0">
-            <span class="text-[11px] leading-tight text-on-surface-variant">Partially Delivered POs</span>
+            <span class="text-[11px] leading-tight text-on-surface-variant min-h-[28px]">Partially Delivered POs</span>
             <span id="dash-partial-po-count" class="font-headline text-base text-on-surface tabular-nums">0</span>
-            <span class="text-[11px] leading-tight text-primary">View partially delivered →</span>
+            <span class="mt-auto text-[11px] leading-tight text-primary whitespace-nowrap">View list →</span>
           </button>
           <button type="button" onclick="openIssuedPoList('Pending Delivery')" class="text-left bg-surface-container-low border border-outline-variant hover:border-primary rounded-lg p-3 flex flex-col gap-0.5 transition-colors min-w-0">
-            <span class="text-[11px] leading-tight text-on-surface-variant">PO Deliveries Overdue</span>
-            <span id="dash-po-overdue-count" class="font-headline text-base text-error tabular-nums">0</span>
-            <span class="text-[11px] leading-tight text-error">View overdue deliveries →</span>
+            <span class="text-[11px] leading-tight text-on-surface-variant min-h-[28px]">PO Deliveries Overdue</span>
+            <span id="dash-po-overdue-count" class="font-headline text-base text-on-surface tabular-nums">0</span>
+            <span id="dash-po-overdue-sub" class="mt-auto text-[11px] leading-tight whitespace-nowrap text-on-surface-variant">View list →</span>
           </button>
           <button type="button" onclick="openReceivedInvList()" class="text-left bg-surface-container-low border border-outline-variant hover:border-primary rounded-lg p-3 flex flex-col gap-0.5 transition-colors min-w-0">
-            <span class="text-[11px] leading-tight text-on-surface-variant">GRN Received This Week</span>
+            <span class="text-[11px] leading-tight text-on-surface-variant min-h-[28px]">GRN Received This Week</span>
             <span id="dash-grn-week-count" class="font-headline text-base text-on-surface tabular-nums">0</span>
-            <span class="text-[11px] leading-tight text-on-surface-variant" id="dash-grn-week-amt">₹0 this week</span>
+            <span class="mt-auto text-[11px] leading-tight text-on-surface-variant whitespace-nowrap" id="dash-grn-week-amt">₹0 this week</span>
           </button>
           <button type="button" onclick="openReceivedInvList()" class="text-left bg-surface-container-low border border-outline-variant hover:border-primary rounded-lg p-3 flex flex-col gap-0.5 transition-colors min-w-0">
-            <span class="text-[11px] leading-tight text-on-surface-variant">QC Holds</span>
+            <span class="text-[11px] leading-tight text-on-surface-variant min-h-[28px]">QC Holds</span>
             <span id="dash-qc-hold-count" class="font-headline text-base text-on-surface tabular-nums">0</span>
-            <span class="text-[11px] leading-tight text-primary">View QC holds →</span>
+            <span class="mt-auto text-[11px] leading-tight text-primary whitespace-nowrap">View holds →</span>
           </button>
           <button type="button" onclick="openReceivedInvList()" class="text-left bg-surface-container-low border border-outline-variant hover:border-primary rounded-lg p-3 flex flex-col gap-0.5 transition-colors min-w-0">
-            <span class="text-[11px] leading-tight text-on-surface-variant">Invoices Received</span>
+            <span class="text-[11px] leading-tight text-on-surface-variant min-h-[28px]">Invoices Received</span>
             <span id="dash-inv-received-count" class="font-headline text-base text-on-surface tabular-nums">0</span>
-            <span class="text-[11px] leading-tight text-primary">View Invoices →</span>
+            <span class="mt-auto text-[11px] leading-tight text-primary whitespace-nowrap">View Invoices →</span>
           </button>
           <button type="button" onclick="switchModule('inbox')" class="text-left bg-surface-container-low border border-outline-variant hover:border-primary rounded-lg p-3 flex flex-col gap-0.5 transition-colors min-w-0">
-            <span class="text-[11px] leading-tight text-on-surface-variant">Approval Inbox Pending</span>
+            <span class="text-[11px] leading-tight text-on-surface-variant min-h-[28px]">Approval Inbox Pending</span>
             <span id="dash-inbox-pending-count" class="font-headline text-base text-on-surface tabular-nums">0</span>
-            <span class="text-[11px] leading-tight text-primary">Open Approval Inbox →</span>
+            <span class="mt-auto text-[11px] leading-tight text-primary whitespace-nowrap">Open inbox →</span>
           </button>
         </section>
 
@@ -406,17 +406,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             </div>
           </div>
 
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
-            <div class="bg-surface-container border border-outline-variant rounded p-gutter-sm flex flex-col gap-0.5">
-              <span class="text-label-sm text-on-surface-variant" data-design-text-token="label-sm">PO Issued This Month</span>
-              <span class="font-headline text-title-md text-primary tabular-nums" data-design-text-token="title-md" id="dash-month-po-amt">₹0</span>
-              <span class="text-label-sm text-on-surface-variant" data-design-text-token="label-sm" id="dash-month-po-count">0 POs this month</span>
-            </div>
-            <div class="bg-surface-container border border-outline-variant rounded p-gutter-sm flex flex-col gap-0.5">
-              <span class="text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Payments This Month</span>
-              <span class="font-headline text-title-md text-primary tabular-nums" data-design-text-token="title-md" id="dash-month-pay-amt">₹0</span>
-              <span class="text-label-sm text-on-surface-variant" data-design-text-token="label-sm" id="dash-month-pay-count">0 payments this month</span>
-            </div>
+          <div class="bg-surface-container border border-outline-variant rounded p-gutter-sm flex flex-wrap items-center gap-x-6 gap-y-1">
+            <span class="text-[11px] font-semibold uppercase tracking-wider text-on-surface-variant">This Month</span>
+            <span class="text-[12px]"><span class="text-on-surface-variant">PO Issued</span> <span id="dash-month-po-amt" class="font-headline text-base text-primary tabular-nums">₹0</span> <span id="dash-month-po-count" class="text-on-surface-variant">(0 POs)</span></span>
+            <span class="text-on-surface-variant">·</span>
+            <span class="text-[12px]"><span class="text-on-surface-variant">Payments</span> <span id="dash-month-pay-amt" class="font-headline text-base text-primary tabular-nums">₹0</span> <span id="dash-month-pay-count" class="text-on-surface-variant">(0 payments)</span></span>
           </div>
 
           <!-- Aging & Status Breakdown -->
@@ -471,7 +465,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           </div>
         </section>
 
-        <section class="bg-surface-container-low border border-outline-variant rounded-lg p-gutter-md flex flex-col gap-gutter-sm lg:col-span-2 h-full min-w-0">
+        <section class="bg-surface-container-low border border-outline-variant rounded-lg p-gutter-md flex flex-col gap-gutter-sm lg:col-span-2 lg:self-start min-w-0">
           <h2 class="font-headline text-title-md text-on-surface"><span data-design-text-token="title-md">Vendor-wise Pending Payments</span></h2>
           <div class="w-full overflow-x-auto border border-outline-variant rounded bg-surface-container-lowest">
             <table class="w-full border-collapse text-left">
@@ -491,7 +485,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <section class="bg-surface-container-low border border-outline-variant rounded-lg p-gutter-md flex flex-col gap-gutter-sm lg:col-span-3 min-w-0">
           <h2 class="font-headline text-title-md text-on-surface"><span data-design-text-token="title-md">Project-wise Summary</span></h2>
           <div class="w-full overflow-x-auto border border-outline-variant rounded bg-surface-container-lowest">
-            <table class="w-full border-collapse text-left">
+            <table class="w-full border-collapse text-left" style="table-layout:fixed"><colgroup><col style="width:30%"><col style="width:17%"><col style="width:17%"><col style="width:18%"><col style="width:18%"></colgroup>
               <thead><tr class="bg-surface-container-high text-on-surface-variant border-b border-outline-variant">
                 <th scope="col" class="px-3 py-2 font-label text-label-sm text-center w-8">#</th>
                 <th scope="col" class="px-3 py-2 font-label text-label-sm whitespace-nowrap">Project</th>
@@ -10904,6 +10898,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         }
       });
       setText('dash-po-overdue-count', String(poOverdue));
+      var _ovEl = document.getElementById('dash-po-overdue-count');
+      if (_ovEl) { _ovEl.classList.toggle('text-error', poOverdue > 0); _ovEl.classList.toggle('text-on-surface', !(poOverdue > 0)); }
+      var _ovSub = document.getElementById('dash-po-overdue-sub');
+      if (_ovSub) { _ovSub.classList.toggle('text-error', poOverdue > 0); _ovSub.classList.toggle('text-on-surface-variant', !(poOverdue > 0)); }
       var invRowsAll = Array.from(document.querySelectorAll('#received-inv-tbody tr'));
       var invRows = invRowsAll.filter(function(tr){
         var tds = tr.querySelectorAll('td');
@@ -10914,6 +10912,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       var qcOf = function(tr){ var q = tr.dataset.qcStatus || tr.dataset.status || ''; return (q === 'Pass' || /QC|Hold|Short|Variance/i.test(q)) ? q : ''; };
       var qcHolds = invRows.filter(function(tr){ var q = qcOf(tr); return q && q !== 'Pass'; });
       setText('dash-qc-hold-count', String(qcHolds.length));
+      var _qcEl = document.getElementById('dash-qc-hold-count');
+      if (_qcEl) { _qcEl.classList.toggle('text-error', qcHolds.length > 0); _qcEl.classList.toggle('text-on-surface', !(qcHolds.length > 0)); }
       var grnCnt = 0, grnAmt = 0;
       invRows.forEach(function(tr){
         var ts = (typeof parseDmy === 'function') ? parseDmy(tr.dataset.date || '') : null;
@@ -11003,7 +11003,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       setText('dash-cn-dn-total', inr(cnSum + dnSum));
       setText('dash-cn-dn-breakup', 'DN: ' + inr(dnSum) + ' · CN: ' + inr(cnSum));
       setText('dash-month-pay-amt', inr(mPayAmt));
-      setText('dash-month-pay-count', mPayCnt + ' payment' + (mPayCnt===1?'':'s') + ' this month');
+      setText('dash-month-pay-count', '(' + mPayCnt + ' payment' + (mPayCnt===1?'':'s') + ')');
       var pdcAmt = 0, pdcCnt = 0, pdcSoon = {c:0, amt:0}, pdcBounced = {c:0, amt:0};
       Array.from(document.querySelectorAll('#pdc-tracking-tbody tr')).forEach(function(tr){
         var refParts = (tr.querySelectorAll('td')[4]?.textContent || '').split('·').map(function(x){ return x.trim(); });
@@ -11045,7 +11045,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         if (ts) { var d = new Date(ts); if (d.getFullYear()===today.getFullYear() && d.getMonth()===today.getMonth()) { mPoCnt++; mPoAmt += moneyOf(tr); } }
       });
       setText('dash-month-po-amt', inr(mPoAmt));
-      setText('dash-month-po-count', mPoCnt + ' PO' + (mPoCnt===1?'':'s') + ' this month');
+      setText('dash-month-po-count', '(' + mPoCnt + ' PO' + (mPoCnt===1?'':'s') + ')');
       var enqDomRows = Array.from(document.querySelectorAll('#inbox-tbl-enq tbody tr'));
       var enqScoped = enqDomRows.filter(function(tr){
         var cell = tr.querySelectorAll('td')[1]?.textContent.trim() || '';
