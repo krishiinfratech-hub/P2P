@@ -272,13 +272,13 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     </header>
 
     <!-- Main Unified Workspace -->
-    <main class="flex-1 w-full max-w-5xl mx-auto px-page-margin py-gutter-md lg:py-gutter-lg flex flex-col gap-gutter-md">
+    <main class="flex-1 w-full min-w-0 px-page-margin py-gutter-md lg:py-gutter-lg flex flex-col gap-gutter-md">
 
       <!-- ===================================================================== -->
       <!-- MODULE 0: PROCUREMENT DASHBOARD                                       -->
       <!-- ===================================================================== -->
       <section id="panel-dash" class="portal-panel flex flex-col gap-gutter-md">
-        <header class="flex flex-wrap items-center justify-between gap-2">
+        <header class="flex flex-wrap items-center justify-between gap-2 lg:col-span-full">
           <div class="flex flex-col gap-0.5">
             <h1 class="font-headline text-headline-sm text-on-surface">
               <span data-design-text-token="headline-sm">Procurement Dashboard</span>
@@ -291,71 +291,72 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         </header>
 
         <!-- PR, PO & Invoice Received KPIs -->
-        <section class="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-6 gap-gutter-sm">
-          <button type="button" onclick="openSubmittedPrList('Open')" class="text-left bg-surface-container-low border border-outline-variant hover:border-primary rounded-lg p-gutter-md flex flex-col gap-1 transition-colors">
-            <span class="text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Open PR Count</span>
-            <span id="dash-open-pr-count" class="font-headline text-headline-sm text-on-surface tabular-nums" data-design-text-token="headline-sm">0</span>
-            <span class="text-label-sm text-primary" data-design-text-token="label-sm">View Open PRs →</span>
+        <section class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6 2xl:grid-cols-12 gap-gutter-sm lg:col-span-full">
+          <button type="button" onclick="openSubmittedPrList('Open')" class="text-left bg-surface-container-low border border-outline-variant hover:border-primary rounded-lg p-3 flex flex-col gap-0.5 transition-colors min-w-0">
+            <span class="text-[11px] leading-tight text-on-surface-variant">Open PR Count</span>
+            <span id="dash-open-pr-count" class="font-headline text-base text-on-surface tabular-nums">0</span>
+            <span class="text-[11px] leading-tight text-primary">View Open PRs →</span>
           </button>
-          <button type="button" onclick="switchModule('inbox')" class="text-left bg-surface-container-low border border-outline-variant hover:border-primary rounded-lg p-gutter-md flex flex-col gap-1 transition-colors">
-            <span class="text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Quotations Awaiting MD</span>
-            <span id="dash-enq-pending-count" class="font-headline text-headline-sm text-on-surface tabular-nums" data-design-text-token="headline-sm">0</span>
-            <span class="text-label-sm text-primary" data-design-text-token="label-sm">Review quotations →</span>
+          <button type="button" onclick="switchModule('inbox')" class="text-left bg-surface-container-low border border-outline-variant hover:border-primary rounded-lg p-3 flex flex-col gap-0.5 transition-colors min-w-0">
+            <span class="text-[11px] leading-tight text-on-surface-variant">Quotations Awaiting MD</span>
+            <span id="dash-enq-pending-count" class="font-headline text-base text-on-surface tabular-nums">0</span>
+            <span class="text-[11px] leading-tight text-primary">Review quotations →</span>
           </button>
-          <button type="button" onclick="switchModule('inbox')" class="text-left bg-surface-container-low border border-outline-variant hover:border-primary rounded-lg p-gutter-md flex flex-col gap-1 transition-colors">
-            <span class="text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Pending PO Drafts</span>
-            <span id="dash-pending-draft-count" class="font-headline text-headline-sm text-on-surface tabular-nums" data-design-text-token="headline-sm">0</span>
-            <span class="text-label-sm text-primary" data-design-text-token="label-sm">Awaiting PO details →</span>
+          <button type="button" onclick="switchModule('inbox')" class="text-left bg-surface-container-low border border-outline-variant hover:border-primary rounded-lg p-3 flex flex-col gap-0.5 transition-colors min-w-0">
+            <span class="text-[11px] leading-tight text-on-surface-variant">Pending PO Drafts</span>
+            <span id="dash-pending-draft-count" class="font-headline text-base text-on-surface tabular-nums">0</span>
+            <span class="text-[11px] leading-tight text-primary">Awaiting PO details →</span>
           </button>
-          <button type="button" onclick="openIssuedPoList('all')" class="text-left bg-surface-container-low border border-outline-variant hover:border-primary rounded-lg p-gutter-md flex flex-col gap-1 transition-colors">
-            <span class="text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Total PO Issued</span>
-            <span id="dash-total-po-count" class="font-headline text-headline-sm text-on-surface tabular-nums" data-design-text-token="headline-sm">0</span>
-            <span class="text-label-sm text-primary" data-design-text-token="label-sm">View Issued POs →</span>
+          <button type="button" onclick="openIssuedPoList('all')" class="text-left bg-surface-container-low border border-outline-variant hover:border-primary rounded-lg p-3 flex flex-col gap-0.5 transition-colors min-w-0">
+            <span class="text-[11px] leading-tight text-on-surface-variant">Total PO Issued</span>
+            <span id="dash-total-po-count" class="font-headline text-base text-on-surface tabular-nums">0</span>
+            <span class="text-[11px] leading-tight text-primary">View Issued POs →</span>
           </button>
-          <button type="button" onclick="openIssuedPoList('all')" class="text-left bg-surface-container-low border border-outline-variant hover:border-primary rounded-lg p-gutter-md flex flex-col gap-1 transition-colors">
-            <span class="text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Total PO Value</span>
+          <button type="button" onclick="openIssuedPoList('all')" class="text-left bg-surface-container-low border border-outline-variant hover:border-primary rounded-lg p-3 flex flex-col gap-0.5 transition-colors min-w-0">
+            <span class="text-[11px] leading-tight text-on-surface-variant">Total PO Value</span>
             <span id="dash-total-po-value" class="font-headline text-title-md text-primary tabular-nums" data-design-text-token="headline-sm">₹0</span>
-            <span class="text-label-sm text-primary" data-design-text-token="label-sm">Incl. GST</span>
+            <span class="text-[11px] leading-tight text-primary">Incl. GST</span>
           </button>
-          <button type="button" onclick="openIssuedPoList('Pending Delivery')" class="text-left bg-surface-container-low border border-outline-variant hover:border-primary rounded-lg p-gutter-md flex flex-col gap-1 transition-colors">
-            <span class="text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Pending Delivery POs</span>
-            <span id="dash-pending-po-count" class="font-headline text-headline-sm text-on-surface tabular-nums" data-design-text-token="headline-sm">0</span>
-            <span class="text-label-sm text-primary" data-design-text-token="label-sm">View Pending POs →</span>
+          <button type="button" onclick="openIssuedPoList('Pending Delivery')" class="text-left bg-surface-container-low border border-outline-variant hover:border-primary rounded-lg p-3 flex flex-col gap-0.5 transition-colors min-w-0">
+            <span class="text-[11px] leading-tight text-on-surface-variant">Pending Delivery POs</span>
+            <span id="dash-pending-po-count" class="font-headline text-base text-on-surface tabular-nums">0</span>
+            <span class="text-[11px] leading-tight text-primary">View Pending POs →</span>
           </button>
-          <button type="button" onclick="openIssuedPoList('Partially Delivered')" class="text-left bg-surface-container-low border border-outline-variant hover:border-primary rounded-lg p-gutter-md flex flex-col gap-1 transition-colors">
-            <span class="text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Partially Delivered POs</span>
-            <span id="dash-partial-po-count" class="font-headline text-headline-sm text-on-surface tabular-nums" data-design-text-token="headline-sm">0</span>
-            <span class="text-label-sm text-primary" data-design-text-token="label-sm">View partially delivered →</span>
+          <button type="button" onclick="openIssuedPoList('Partially Delivered')" class="text-left bg-surface-container-low border border-outline-variant hover:border-primary rounded-lg p-3 flex flex-col gap-0.5 transition-colors min-w-0">
+            <span class="text-[11px] leading-tight text-on-surface-variant">Partially Delivered POs</span>
+            <span id="dash-partial-po-count" class="font-headline text-base text-on-surface tabular-nums">0</span>
+            <span class="text-[11px] leading-tight text-primary">View partially delivered →</span>
           </button>
-          <button type="button" onclick="openIssuedPoList('Pending Delivery')" class="text-left bg-surface-container-low border border-outline-variant hover:border-primary rounded-lg p-gutter-md flex flex-col gap-1 transition-colors">
-            <span class="text-label-sm text-on-surface-variant" data-design-text-token="label-sm">PO Deliveries Overdue</span>
-            <span id="dash-po-overdue-count" class="font-headline text-headline-sm text-error tabular-nums" data-design-text-token="headline-sm">0</span>
-            <span class="text-label-sm text-error" data-design-text-token="label-sm">View overdue deliveries →</span>
+          <button type="button" onclick="openIssuedPoList('Pending Delivery')" class="text-left bg-surface-container-low border border-outline-variant hover:border-primary rounded-lg p-3 flex flex-col gap-0.5 transition-colors min-w-0">
+            <span class="text-[11px] leading-tight text-on-surface-variant">PO Deliveries Overdue</span>
+            <span id="dash-po-overdue-count" class="font-headline text-base text-error tabular-nums">0</span>
+            <span class="text-[11px] leading-tight text-error">View overdue deliveries →</span>
           </button>
-          <button type="button" onclick="openReceivedInvList()" class="text-left bg-surface-container-low border border-outline-variant hover:border-primary rounded-lg p-gutter-md flex flex-col gap-1 transition-colors">
-            <span class="text-label-sm text-on-surface-variant" data-design-text-token="label-sm">GRN Received This Week</span>
-            <span id="dash-grn-week-count" class="font-headline text-headline-sm text-on-surface tabular-nums" data-design-text-token="headline-sm">0</span>
-            <span class="text-label-sm text-on-surface-variant" data-design-text-token="label-sm" id="dash-grn-week-amt">₹0 this week</span>
+          <button type="button" onclick="openReceivedInvList()" class="text-left bg-surface-container-low border border-outline-variant hover:border-primary rounded-lg p-3 flex flex-col gap-0.5 transition-colors min-w-0">
+            <span class="text-[11px] leading-tight text-on-surface-variant">GRN Received This Week</span>
+            <span id="dash-grn-week-count" class="font-headline text-base text-on-surface tabular-nums">0</span>
+            <span class="text-[11px] leading-tight text-on-surface-variant" id="dash-grn-week-amt">₹0 this week</span>
           </button>
-          <button type="button" onclick="openReceivedInvList()" class="text-left bg-surface-container-low border border-outline-variant hover:border-primary rounded-lg p-gutter-md flex flex-col gap-1 transition-colors">
-            <span class="text-label-sm text-on-surface-variant" data-design-text-token="label-sm">QC Holds</span>
-            <span id="dash-qc-hold-count" class="font-headline text-headline-sm text-on-surface tabular-nums" data-design-text-token="headline-sm">0</span>
-            <span class="text-label-sm text-primary" data-design-text-token="label-sm">View QC holds →</span>
+          <button type="button" onclick="openReceivedInvList()" class="text-left bg-surface-container-low border border-outline-variant hover:border-primary rounded-lg p-3 flex flex-col gap-0.5 transition-colors min-w-0">
+            <span class="text-[11px] leading-tight text-on-surface-variant">QC Holds</span>
+            <span id="dash-qc-hold-count" class="font-headline text-base text-on-surface tabular-nums">0</span>
+            <span class="text-[11px] leading-tight text-primary">View QC holds →</span>
           </button>
-          <button type="button" onclick="openReceivedInvList()" class="text-left bg-surface-container-low border border-outline-variant hover:border-primary rounded-lg p-gutter-md flex flex-col gap-1 transition-colors">
-            <span class="text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Invoices Received</span>
-            <span id="dash-inv-received-count" class="font-headline text-headline-sm text-on-surface tabular-nums" data-design-text-token="headline-sm">0</span>
-            <span class="text-label-sm text-primary" data-design-text-token="label-sm">View Invoices →</span>
+          <button type="button" onclick="openReceivedInvList()" class="text-left bg-surface-container-low border border-outline-variant hover:border-primary rounded-lg p-3 flex flex-col gap-0.5 transition-colors min-w-0">
+            <span class="text-[11px] leading-tight text-on-surface-variant">Invoices Received</span>
+            <span id="dash-inv-received-count" class="font-headline text-base text-on-surface tabular-nums">0</span>
+            <span class="text-[11px] leading-tight text-primary">View Invoices →</span>
           </button>
-          <button type="button" onclick="switchModule('inbox')" class="text-left bg-surface-container-low border border-outline-variant hover:border-primary rounded-lg p-gutter-md flex flex-col gap-1 transition-colors">
-            <span class="text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Approval Inbox Pending</span>
-            <span id="dash-inbox-pending-count" class="font-headline text-headline-sm text-on-surface tabular-nums" data-design-text-token="headline-sm">0</span>
-            <span class="text-label-sm text-primary" data-design-text-token="label-sm">Open Approval Inbox →</span>
+          <button type="button" onclick="switchModule('inbox')" class="text-left bg-surface-container-low border border-outline-variant hover:border-primary rounded-lg p-3 flex flex-col gap-0.5 transition-colors min-w-0">
+            <span class="text-[11px] leading-tight text-on-surface-variant">Approval Inbox Pending</span>
+            <span id="dash-inbox-pending-count" class="font-headline text-base text-on-surface tabular-nums">0</span>
+            <span class="text-[11px] leading-tight text-primary">Open Approval Inbox →</span>
           </button>
         </section>
 
         <!-- 5. Invoice Payment Summary -->
-        <section class="bg-surface-container-low border border-outline-variant rounded-lg p-gutter-md flex flex-col gap-gutter-md">
+        <div class="flex flex-col gap-gutter-md lg:grid lg:grid-cols-5 lg:items-start">
+        <section class="bg-surface-container-low border border-outline-variant rounded-lg p-gutter-md flex flex-col gap-gutter-md lg:col-span-3 min-w-0">
           <div class="flex flex-wrap items-center justify-between gap-2 border-b border-outline-variant pb-gutter-xs">
             <h2 class="font-headline text-title-md text-on-surface">
               <span data-design-text-token="title-md">Invoice Payment Overview</span>
@@ -470,7 +471,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           </div>
         </section>
 
-        <section class="bg-surface-container-low border border-outline-variant rounded-lg p-gutter-md flex flex-col gap-gutter-sm">
+        <section class="bg-surface-container-low border border-outline-variant rounded-lg p-gutter-md flex flex-col gap-gutter-sm lg:col-span-2 h-full min-w-0">
           <h2 class="font-headline text-title-md text-on-surface"><span data-design-text-token="title-md">Vendor-wise Pending Payments</span></h2>
           <div class="w-full overflow-x-auto border border-outline-variant rounded bg-surface-container-lowest">
             <table class="w-full border-collapse text-left">
@@ -487,7 +488,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           </div>
         </section>
 
-        <section class="bg-surface-container-low border border-outline-variant rounded-lg p-gutter-md flex flex-col gap-gutter-sm">
+        <section class="bg-surface-container-low border border-outline-variant rounded-lg p-gutter-md flex flex-col gap-gutter-sm lg:col-span-3 min-w-0">
           <h2 class="font-headline text-title-md text-on-surface"><span data-design-text-token="title-md">Project-wise Summary</span></h2>
           <div class="w-full overflow-x-auto border border-outline-variant rounded bg-surface-container-lowest">
             <table class="w-full border-collapse text-left">
@@ -497,20 +498,16 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                 <th scope="col" class="px-3 py-2 font-label text-label-sm text-right whitespace-nowrap">Open PRs</th>
                 <th scope="col" class="px-3 py-2 font-label text-label-sm text-right whitespace-nowrap">POs Issued</th>
                 <th scope="col" class="px-3 py-2 font-label text-label-sm text-right whitespace-nowrap">PO Value (₹)</th>
+                <th scope="col" class="px-3 py-2 font-label text-label-sm text-right whitespace-nowrap">Invoice Value (₹)</th>
               </tr></thead>
               <tbody id="dash-project-tbody" class="text-body-sm">
-                <tr><td colspan="5" class="px-3 py-3 text-center text-label-sm text-on-surface-variant">No projects yet.</td></tr>
+                <tr><td colspan="6" class="px-3 py-3 text-center text-label-sm text-on-surface-variant">No projects yet.</td></tr>
               </tbody>
             </table>
           </div>
         </section>
+        </div>
 
-        <section class="bg-surface-container-low border border-outline-variant rounded-lg p-gutter-md flex flex-col gap-gutter-sm">
-          <h2 class="font-headline text-title-md text-on-surface"><span data-design-text-token="title-md">Recent Activity</span></h2>
-          <div id="dash-recent-activity" class="flex flex-col">
-            <p class="text-label-sm text-on-surface-variant py-2">No recent activity yet.</p>
-          </div>
-        </section>
       </section>
 
       <!-- ===================================================================== -->
@@ -4295,6 +4292,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           if (dv) dateCandidates.push(dv);
         }
       });
+      if (headerTexts.length && headerTexts[0].trim() === '#') {
+        headerTexts.shift();
+        rowsData.forEach(r => r.shift());
+      }
       if (!rowsData.length) {
         if (msgEl) {
           msgEl.textContent = `No ${label} rows to export.`;
@@ -5417,13 +5418,14 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         _catItems[cat].push({ it: it, idx: idx });
       });
       const _projText = _prRow ? ((_prRow.querySelectorAll('td')[4] || {}).textContent || '').trim() : '';
+      const _fmtQty = (n) => String(Math.round((Number(n) || 0) * 100) / 100);
       const _catSummary = _catOrder.map(c => {
         const byUnit = {};
         _catItems[c].forEach(x => {
           const u = x.it.unit || 'Nos';
           byUnit[u] = (byUnit[u] || 0) + (parseFloat(x.it.qty) || 0);
         });
-        const parts = Object.keys(byUnit).map(u => byUnit[u] + ' ' + u);
+        const parts = Object.keys(byUnit).map(u => _fmtQty(byUnit[u]) + ' ' + u);
         return c + ' (' + parts.join(', ') + ')';
       }).join(', ');
       const _num = (n) => (n || 0).toLocaleString('en-IN');
@@ -5457,10 +5459,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           const cellMap = {};
           rows.forEach(r => {
             const q = _draftQuoteForItem(d, r.idx);
-            const amt = q.qty * q.rate;
-            const g = amt * (q.gst / 100);
-            basic += amt; gst += g;
-            cellMap[r.idx] = { rate: q.rate, amt: amt, qty: q.qty, gstPct: q.gst };
+            const amtR = Math.round(q.qty * q.rate);
+            const gstR = Math.round((q.qty * q.rate) * (q.gst / 100));
+            basic += amtR; gst += gstR;
+            cellMap[r.idx] = { rate: q.rate, amt: amtR, qty: q.qty, gstPct: q.gst };
           });
           const freight = parseFloat(String(((d && d.values) || [])[3] || '').replace(/[^0-9.\-]/g, '')) || 0;
           const landed = basic + gst + freight;
@@ -5489,12 +5491,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           }).join('');
           const diffCell = perVendor.length > 1
             ? '<td class="py-2 px-3 text-[13px] text-slate-600 text-right tabular-nums border-b border-slate-200 border-l border-slate-300">' + (() => {
-                const _c0 = perVendor[0].cells[r.idx];
-                return _c0 && _c0.amt > 0 ? _diff(_c0.amt, _minAmt) : '—';
+                return _amts.length ? _diff(Math.max.apply(null, _amts), _minAmt) : '—';
               })() + '</td>'
             : '';
           return '<tr' + ((ri % 2) ? ' class="bg-slate-50"' : '') + '><td class="py-2 px-3 text-[13px] font-medium text-slate-800 border-b border-slate-200">' + escRecHtml(name) + '</td>' +
-            '<td class="py-2 px-3 text-[13px] text-slate-600 text-right tabular-nums border-b border-slate-200">' + escRecHtml(enquired) + '</td>' +
+            '<td class="py-2 px-3 text-[13px] text-slate-600 text-right tabular-nums whitespace-nowrap border-b border-slate-200">' + escRecHtml(enquired) + '</td>' +
             cellsHtml + diffCell + '</tr>';
         }).join('');
         const _gstPctOf = (v) => {
@@ -5520,7 +5521,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               '<td class="py-2 px-3 text-[13px] text-right tabular-nums border-t border-slate-300 border-b border-slate-200 border-l border-slate-200 ' + rowBg + ' ' + amtCls + '">' + txt + '</td>';
           }).join('');
           const diffCell = perVendor.length > 1
-            ? '<td class="py-2 px-3 text-[13px] text-right tabular-nums border-t border-slate-300 border-b border-slate-200 border-l border-slate-300 ' + (strong ? 'bg-slate-100 font-bold text-slate-900' : 'bg-slate-50 text-slate-600') + '">' + _diff(perVendor[0][key], minVal === Infinity ? 0 : minVal) + '</td>'
+            ? '<td class="py-2 px-3 text-[13px] text-right tabular-nums border-t border-slate-300 border-b border-slate-200 border-l border-slate-300 ' + (strong ? 'bg-slate-100 font-bold text-slate-900' : 'bg-slate-50 text-slate-600') + '">' + _diff(perVendor.reduce((m2, v2) => Math.max(m2, v2[key] || 0), 0), minVal === Infinity ? 0 : minVal) + '</td>'
             : '';
           return '<tr><td colspan="2" class="py-2 px-3 text-[13px] border-t border-slate-300 border-b border-slate-200 ' + (strong ? 'bg-slate-100 font-bold text-slate-900' : 'bg-slate-50 font-medium text-slate-700') + '">' + escRecHtml(label) + '</td>' + cellsHtml + diffCell + '</tr>';
         };
@@ -5532,7 +5533,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               '<td class="py-2 px-3 text-[13px] text-slate-700 text-right border-b border-slate-200 border-l border-slate-200 bg-slate-50">' + escRecHtml(txt) + '</td>';
           }).join('');
           const diffCell = perVendor.length > 1
-            ? '<td class="py-2 px-3 text-[13px] text-slate-600 text-right border-b border-slate-200 border-l border-slate-300 bg-slate-50">' + _diffLead(perVendor[0].d.leadTime || '', _minLead === Infinity ? '' : String(_minLead)) + '</td>'
+            ? '<td class="py-2 px-3 text-[13px] text-slate-600 text-right border-b border-slate-200 border-l border-slate-300 bg-slate-50">' + _diffLead(String(perVendor.reduce((m2, v2) => { const _n = parseInt(String(v2.d.leadTime || '').replace(/\D/g, ''), 10); return isNaN(_n) ? m2 : Math.max(m2, _n); }, 0) || ''), _minLead === Infinity ? '' : String(_minLead)) + '</td>'
             : '';
           return '<tr><td colspan="2" class="py-2 px-3 text-[13px] font-medium text-slate-700 border-b border-slate-200 bg-slate-50">Delivery</td>' + cellsHtml + diffCell + '</tr>';
         })();
@@ -5560,12 +5561,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           '</tr>';
         const _catByUnit = {};
         rows.forEach(r => { const u = r.it.unit || 'Nos'; _catByUnit[u] = (_catByUnit[u] || 0) + (parseFloat(r.it.qty) || 0); });
-        const _catTotalParts = Object.keys(_catByUnit).map(u => _catByUnit[u] + ' ' + u).join(', ');
+        const _catTotalParts = Object.keys(_catByUnit).map(u => _fmtQty(_catByUnit[u]) + ' ' + u).join(', ');
         const catTitle = 'Category ' + (ci + 1) + ': ' + cat + (_catTotalParts ? ' — Total ' + _catTotalParts : '');
         const _nV = perVendor.length || 1;
         const _diffW = _nV > 1 ? 12 : 0;
-        const _perVendorW = (100 - 28 - 8 - _diffW) / _nV;
-        const _colgroupHtml = '<colgroup><col style="width:28%"><col style="width:8%">' +
+        const _perVendorW = (100 - 26 - 11 - _diffW) / _nV;
+        const _colgroupHtml = '<colgroup><col style="width:26%"><col style="width:11%">' +
           perVendor.map(() => '<col style="width:' + (_perVendorW * 0.42).toFixed(1) + '%"><col style="width:' + (_perVendorW * 0.58).toFixed(1) + '%">').join('') +
           (_nV > 1 ? '<col style="width:' + _diffW + '%">' : '') + '</colgroup>';
         return '<div class="flex flex-col gap-2' + (ci > 0 ? ' border-t border-slate-200 pt-4' : '') + '">' +
@@ -11073,12 +11074,19 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         if (!projMap[key]) projMap[key] = {open:0, pos:0, val:0};
         projMap[key].pos++; projMap[key].val += moneyOf(tr);
       });
+      invRows.forEach(function(tr){
+        var tdsInv = tr.querySelectorAll('td');
+        var poRefInv = tr.dataset.po || tdsInv[4]?.textContent.trim() || '';
+        var keyInv = poKeyByNo[poRefInv] || '—';
+        if (!projMap[keyInv]) projMap[keyInv] = {open:0, pos:0, val:0};
+        projMap[keyInv].inv = (projMap[keyInv].inv || 0) + num(tdsInv[6]?.textContent);
+      });
       var ptb = document.getElementById('dash-project-tbody');
       if (ptb) {
         var prows = Object.entries(projMap).sort(function(a,b){ return b[1].val - a[1].val; });
         ptb.innerHTML = prows.length ? prows.map(function(en, i){
-          return '<tr class="border-b border-outline-variant hover:bg-surface-container/60"><td class="px-3 py-2 font-mono text-label-sm text-on-surface-variant text-center tabular-nums">' + (i+1) + '</td><td class="px-3 py-2 text-body-sm text-on-surface whitespace-nowrap">' + escP(en[0]) + '</td><td class="px-3 py-2 text-body-sm text-on-surface text-right tabular-nums">' + en[1].open + '</td><td class="px-3 py-2 text-body-sm text-on-surface text-right tabular-nums">' + en[1].pos + '</td><td class="px-3 py-2 font-mono text-mono-sm text-on-surface text-right tabular-nums">' + inr(en[1].val) + '</td></tr>';
-        }).join('') : '<tr><td colspan="5" class="px-3 py-3 text-center text-label-sm text-on-surface-variant">No projects yet.</td></tr>';
+          return '<tr class="border-b border-outline-variant hover:bg-surface-container/60"><td class="px-3 py-2 font-mono text-label-sm text-on-surface-variant text-center tabular-nums">' + (i+1) + '</td><td class="px-3 py-2 text-body-sm text-on-surface whitespace-nowrap">' + escP(en[0]) + '</td><td class="px-3 py-2 text-body-sm text-on-surface text-right tabular-nums">' + en[1].open + '</td><td class="px-3 py-2 text-body-sm text-on-surface text-right tabular-nums">' + en[1].pos + '</td><td class="px-3 py-2 font-mono text-mono-sm text-on-surface text-right tabular-nums">' + inr(en[1].val) + '</td><td class="px-3 py-2 font-mono text-mono-sm text-on-surface text-right tabular-nums">' + inr(en[1].inv || 0) + '</td></tr>';
+        }).join('') : '<tr><td colspan="6" class="px-3 py-3 text-center text-label-sm text-on-surface-variant">No projects yet.</td></tr>';
       }
       var actBox = document.getElementById('dash-recent-activity');
       if (actBox) {
